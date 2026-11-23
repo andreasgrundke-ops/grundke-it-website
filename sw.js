@@ -157,11 +157,13 @@
  *                        RUNTIME_CACHE v49.
  *   2.3.4 / 2026-11-17 — /empfehlungen/: Dell-Notebook neu, Link zum USB-Kabel repariert;
  *                        RUNTIME_CACHE v50.
+ *   2.3.5 / 2026-11-23 — /fernwartung/: vierter Reiter Android (App „Grundke Support“), fernwartung.js 1.2.0;
+ *                        Asset-Version 2026.11.c, RUNTIME_CACHE v51.
  */
 
-const CACHE_NAME    = 'grundke-it-v2.3.4';
-const RUNTIME_CACHE = 'grundke-it-runtime-v50';
-const ASSET_VER     = '2026.11.b';   // muss ASSET_VER im Generator entsprechen
+const CACHE_NAME    = 'grundke-it-v2.3.5';
+const RUNTIME_CACHE = 'grundke-it-runtime-v51';
+const ASSET_VER     = '2026.11.c';   // muss ASSET_VER im Generator entsprechen
 
 /* Pre-Cache: minimaler Kern fuer Offline-First-Boot */
 const PRECACHE_URLS = [

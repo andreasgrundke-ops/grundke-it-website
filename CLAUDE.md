@@ -98,8 +98,13 @@ geaendert hat, nicht wegen eines neuen Footer-Links.
 - **Release 2.3.4 (17.11.2026):** /empfehlungen/ mit Karte Dell 16 (Anker `#notebook`, Partnerlink mit Tag), toter Kurzlink
   zum USB-Kabel durch Direktlink ersetzt, Produkttexte gekuerzt (Laengenbudget 390 px bei 7.858 von 8.000). Amazon-Empfehlungen
   fuer Kunden kommen immer zuerst hierher, die Mail verlinkt nur die Seite (Gehirn-Regel amazon-partnerlinks-ueber-empfehlungsseite).
-- **Versionen jetzt (Release 2.3.4):** `sw.js` `CACHE_NAME` `grundke-it-v2.3.4`, `RUNTIME_CACHE` `grundke-it-runtime-v50`,
-  `ASSET_VER` 2026.11.b, `SITE_VERSION` 2.3.4 (Fuss "Version x.y.z · Stand TT.MM.JJJJ" aus dem Generator).
+- **Release 2.3.5 (23.11.2026, Branch `feat/fernwartung-android`, nicht ausgerollt):** /fernwartung/ mit viertem Reiter
+  Android (`#android`, App „Grundke Support“, Download `msp.grundke-it.de/dist/grundke-support-android.apk`), acht
+  Bild-Platzhalter unter `assets/img/fernwartung-android/` (README dort), fernwartung.js 1.2.0 waehlt Android am Handy vor.
+  **Go-Live-Halt:** erst nach Rechtspruefung (Kommentare `RECHTSPRUEFUNG`), echten Bildschirmfotos und Abgleich der
+  Texte am Handy (Kommentare `PRUEFEN`); die Datenschutzerklaerung nennt die App noch nicht.
+- **Versionen jetzt (Release 2.3.5):** `sw.js` `CACHE_NAME` `grundke-it-v2.3.5`, `RUNTIME_CACHE` `grundke-it-runtime-v51`,
+  `ASSET_VER` 2026.11.c, `SITE_VERSION` 2.3.5 (Fuss "Version x.y.z · Stand TT.MM.JJJJ" aus dem Generator).
   `SITE_VERSION` bei jedem Release mit dem `CACHE_NAME`-Suffix gleichziehen, `check_static.py` prueft das.
   `check_static.py --ci` laeuft im Deploy und stoppt ihn bei Fehlern.
 - **Kontaktleiste (Dock):** kommt aus einer Quelle im Generator (`STICKY`-Marken), nur bis 1279 px sichtbar,

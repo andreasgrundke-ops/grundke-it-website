@@ -147,12 +147,12 @@ NEW_DATE_DISP = "7. Oktober 2026"
 # prueft das gegen origin/main), zusammen mit CACHE_NAME/RUNTIME_CACHE in sw.js. Neue URLs
 # laufen am alten Cache des Service Workers vorbei, ein wiederkehrender Besucher bekommt nie neues
 # HTML mit altem CSS.
-ASSET_VER = "2026.11.b"
+ASSET_VER = "2026.11.c"
 # Sichtbare Website-Version im Fuss (seit 17.10.2026): gleicht dem Suffix von CACHE_NAME in sw.js
 # (check_static prueft das). SITE_DATE_DISP = Stand dieser Version im Fuss, Form TT.MM.JJJJ.
-SITE_VERSION = "2.3.4"
-SITE_DATE = "2026-11-17"
-SITE_DATE_DISP = "17.11.2026"
+SITE_VERSION = "2.3.5"
+SITE_DATE = "2026-11-23"
+SITE_DATE_DISP = "23.11.2026"
 # Stand der Seiten, deren sichtbarer Inhalt zuletzt geaendert wurde (dateModified, Sitemap, Abschluss).
 CONTENT_DATE = "2026-10-18"
 CONTENT_DATE_DISP = "18. Oktober 2026"
@@ -410,12 +410,12 @@ FW_HEAD_JS_RE = re.compile(r'src="(?:\.\./)*/?assets/js/fernwartung-head\.js(?:\
 # Abschluss auf den Handseiten: sync_shared ersetzt einen vorhandenen Abschluss
 # (CLOSING_RE) oder setzt ihn vor </main>. Pfad -> (Seitenname fuer den WhatsApp-Satz nach den freigegebenen Texten, None:
 # allgemeiner Abschluss-Satz; Datum der Autorzeile, None: ohne „Zuletzt aktualisiert“). Kontakt traegt das Datum
-# seiner Textaenderung, Fernwartung das der letzten Anleitung (09.10.2026); Rechtsseiten fuehren ihren Stand im
+# seiner Textaenderung, Fernwartung das der letzten Anleitung (23.11.2026, Android); Rechtsseiten fuehren ihren Stand im
 # Text, die 404 hat keinen. Nicht hier: die Startseite (eigener Abschluss). Empfehlungen seit 11.10.2026.
 HAND_CLOSING = {
     "kontakt/index.html": ("Kontakt", KONTAKT_DATE_DISP),
     "empfehlungen/index.html": ("Empfehlungen", EMPF_DATE_DISP),
-    "fernwartung/index.html": ("Fernwartung", "9. Oktober 2026"),
+    "fernwartung/index.html": ("Fernwartung", "23. November 2026"),
     "impressum/index.html": (None, None),
     "datenschutz/index.html": (None, None),
     "agb/index.html": (None, None),

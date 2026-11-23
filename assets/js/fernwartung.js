@@ -1,16 +1,16 @@
 /**
  * ═══════════════════════════════════════════════════════════
  * Grundke IT-Service · fernwartung.js
- * Version: 1.1.0
+ * Version: 1.2.0
  * Autor: Andreas Grundke / Grundke IT-Service
- * Datum: 2026-10-11
+ * Datum: 2026-11-23
  * Beschreibung: Betriebssystem-Umschalter auf /fernwartung/ (Windows, Linux,
- *   macOS) und Kopierknopf fuer die Linux-Befehlszeile. Ohne JS stehen alle
- *   drei Anleitungen untereinander.
+ *   macOS, Android) und Kopierknopf fuer die Linux-Befehlszeile. Ohne JS stehen
+ *   alle Anleitungen untereinander.
  * Ablauf:
  *   1. Umschalter und Bereiche suchen, ohne sie sofort Abbruch.
  *   2. Startsystem bestimmen: Sprungmarke in der Adresse (#windows, #linux,
- *      #mac) vor erkanntem Geraet vor Windows.
+ *      #mac, #android) vor erkanntem Geraet vor Windows.
  *   3. Umschalter einblenden, nur den gewaehlten Bereich zeigen.
  *   4. Klick und Pfeiltasten (WAI-ARIA Tabs) wechseln das System und schreiben
  *      die Sprungmarke in die Adresse, damit sich der Link weitergeben laesst.
@@ -26,12 +26,14 @@
  *                      Kopier-Rueckmeldung auch fuer Screenreader.
  *   1.1.0 (2026-10-11) Meldung data-fw-ready fuer den Rueckfall im Kopf der
  *                      Seite (sonst blieb ohne dieses Skript nur Windows sichtbar).
+ *   1.2.0 (2026-11-23) Vierter Reiter Android; Android-Geraete waehlen ihn vor,
+ *                      iPhone/iPad weiter ohne Vorauswahl.
  * ═══════════════════════════════════════════════════════════
  */
 (function () {
   'use strict';
 
-  /* Fehlt etwas, alle drei Anleitungen zeigen (die Klasse js im Kopf blendet sie sonst aus) */
+  /* Fehlt etwas, alle Anleitungen zeigen (die Klasse js im Kopf blendet sie sonst aus) */
   function rueckfall() { document.documentElement.classList.remove('js'); }
 
   var box = document.querySelector('[data-fw-os]');
@@ -45,13 +47,14 @@
 
   function panelOf(tab) { return document.getElementById(tab.getAttribute('aria-controls')); }
 
-  /* Geraet erkennen. iPad meldet sich als Mac, hat aber Touch - dort nichts vorwaehlen,
-     ebenso bei Android und anderen Handys */
+  /* Geraet erkennen. Android waehlt den Android-Reiter vor (falls vorhanden). iPad meldet
+     sich als Mac, hat aber Touch - dort nichts vorwaehlen, ebenso bei iPhone und anderen Handys */
   function detectOs() {
     var ua = navigator.userAgent || '';
     var plat = (navigator.userAgentData && navigator.userAgentData.platform) || navigator.platform || '';
     var probe = plat + ' ' + ua;
-    if (/Android|iPhone|iPad|iPod|CrOS/i.test(ua)) return null;
+    if (/Android/i.test(ua)) return OS_LIST.indexOf('android') >= 0 ? 'android' : null;
+    if (/iPhone|iPad|iPod|CrOS/i.test(ua)) return null;
     if (/Win/i.test(probe)) return 'windows';
     if (/Mac/i.test(probe)) return navigator.maxTouchPoints > 1 ? null : 'mac';
     if (/Linux|X11/i.test(probe)) return 'linux';

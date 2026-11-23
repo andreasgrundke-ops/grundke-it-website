@@ -4,7 +4,7 @@
   <meta charset="UTF-8"/>
   <meta name="viewport" content="width=device-width,initial-scale=1.0,viewport-fit=cover"/>
   <title>Fernwartung starten – Grundke IT-Service</title>
-  <meta name="description" content="Fernwartung mit Grundke IT-Service starten. Lade das Programm herunter und folge der Anleitung, dann kann ich mich mit deinem Rechner verbinden."/>
+  <meta name="description" content="Fernwartung mit Grundke IT-Service starten. Lade das Programm oder die Android-App herunter und folge der Anleitung, dann kann ich mich mit deinem Rechner oder Handy verbinden."/>
   <meta name="author" content="Andreas Grundke"/>
   <meta name="robots" content="noindex, follow"/>
   <link rel="canonical" href="https://grundke-it.de/fernwartung/"/>
@@ -32,9 +32,9 @@
   <link rel="preload" as="font" type="font/woff2" crossorigin href="../assets/fonts/Manrope-latin.woff2"/>
   <link rel="preload" as="font" type="font/woff2" crossorigin href="../assets/fonts/SpaceGrotesk-latin.woff2"/>
   <style id="fonts-css">@font-face { font-family: 'Space Grotesk'; font-style: normal; font-weight: 400 700; font-display: swap; src: url('/assets/fonts/SpaceGrotesk-latin.woff2') format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;}@font-face { font-family: 'Manrope'; font-style: normal; font-weight: 400 700; font-display: swap; src: url('/assets/fonts/Manrope-latin.woff2') format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;}@font-face { font-family: 'JetBrains Mono'; font-style: normal; font-weight: 400 600; font-display: swap; src: url('/assets/fonts/JetBrainsMono-latin.woff2') format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;}</style>
-  <link rel="stylesheet" href="/assets/css/style.css?v=2026.11.b"/>
+  <link rel="stylesheet" href="/assets/css/style.css?v=2026.11.c"/>
   <!-- Vor dem ersten Bild, deshalb synchron und ohne defer: Klasse js setzen, Rueckfall nach 3 s (siehe Datei) -->
-  <script src="/assets/js/fernwartung-head.js?v=2026.11.b"></script>
+  <script src="/assets/js/fernwartung-head.js?v=2026.11.c"></script>
   <style>
     /* Huelle wie die uebrigen Seiten: section.sec mit Krumen, H1 (.page-h1) und
        s-sub, Knoepfe und Abschluss aus style.css. Eigene Klassen nur dort, wo die Seite wirklich
@@ -216,9 +216,10 @@
     /* Mit JS den Platz des Umschalters vor dem Skript schon freihalten (sonst rutscht die Anleitung um ~170 px, CLS) */
     .js .fw-os[hidden] { display: block; visibility: hidden; }
     .fw-os-label { margin: 0 0 .6rem; font-size: var(--fs-sm); font-weight: 600; color: var(--text2); }
+    /* Vier Reiter seit 23.11.2026 (Android): am Handy 2 x 2, damit jeder Reiter gross genug zum Tippen bleibt */
     .fw-os-tabs {
       display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
+      grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: .35rem;
       padding: .35rem;
       background: var(--bg2);
@@ -238,6 +239,7 @@
       cursor: pointer;
       transition: background .2s, border-color .2s, color .2s;
     }
+    @media (min-width: 600px) { .fw-os-tabs { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
     .fw-os-tab:hover { background: var(--bg3); color: var(--text); }
     .fw-os-tab:focus-visible { outline: 2px solid var(--cyan); outline-offset: 2px; }
     .fw-os-tab[aria-selected="true"] {
@@ -328,6 +330,64 @@
       background: var(--bg2); color: var(--text);
     }
 
+
+    /* ── Android (seit 23.11.2026) ──
+       Jeder Schritt bekommt rechts (Desktop) bzw. darunter (Handy) einen echten Bildschirm des Handys.
+       Bis die Bilder da sind, steht dort ein Platzhalter in Handyform in derselben Groesse (9:20),
+       damit die Seite beim Austausch nicht springt. */
+    .fw-step-body { min-width: 0; }
+    .fw-shot { margin: 1rem 0 0; width: 180px; }
+    .fw-shot img,
+    .fw-shot-ph {
+      display: block;
+      width: 100%;
+      height: auto;
+      aspect-ratio: 9 / 20;
+      border-radius: 22px;
+      border: 1px solid var(--border);
+      background: var(--bg2);
+    }
+    .fw-shot-ph {
+      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .55rem;
+      padding: 1rem;
+      text-align: center;
+      color: var(--text3);
+      font-size: var(--fs-sm);
+      line-height: 1.45;
+      /* Lautsprecherschlitz oben, damit der Platzhalter als Handy lesbar ist */
+      background:
+        linear-gradient(var(--border), var(--border)) center 12px / 38px 4px no-repeat,
+        var(--bg2);
+    }
+    .fw-shot-ph svg { color: var(--text3); }
+    .fw-shot-ph strong { color: var(--text2); font-weight: 600; }
+    @media (min-width: 720px) {
+      .fw-step.has-shot { display: grid; grid-template-columns: minmax(0,1fr) 200px; column-gap: 1.75rem; align-items: start; }
+      .fw-step.has-shot .fw-shot { margin: 0; width: 200px; }
+    }
+    .fw-perm { margin: .2rem 0 .6rem 1.15rem; padding: 0; font-size: 1.0667rem; color: var(--text2); line-height: var(--lh-body); }
+    .fw-perm li + li { margin-top: .35rem; }
+    .fw-perm strong { color: var(--text); }
+    /* QR-Code: nur am Computer sinnvoll, am Handy ist man schon am Ziel */
+    .fw-qr { display: none; }
+    @media (min-width: 768px) {
+      .fw-qr { display: flex; align-items: center; gap: 1.1rem; margin: 1.25rem 0 0; padding-top: 1.1rem; border-top: 1px solid var(--border); }
+      .fw-qr img { flex-shrink: 0; width: 112px; height: 112px; border-radius: 8px; background: #fff; }
+      .fw-qr p { margin: 0; font-size: var(--fs-sm); color: var(--text2); line-height: 1.6; }
+      .fw-qr strong { color: var(--text); }
+    }
+    .fw-note {
+      margin: 2.5rem 0 0;
+      padding: clamp(1.25rem,4vw,1.75rem);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+    }
+    .fw-note + .fw-note { margin-top: 1rem; }
+    .fw-note h2 { margin-top: 0; font-size: clamp(1.15rem,2.4vw,1.4rem); }
+    .fw-note p { margin: 0 0 .8rem; color: var(--text2); line-height: var(--lh-body); }
+    .fw-note p:last-child { margin-bottom: 0; }
+    .fw-note strong { color: var(--text); }
+    .fw-note ul { margin: 0 0 .8rem 1.15rem; padding: 0; color: var(--text2); line-height: var(--lh-body); }
 
     /* Ruhiger Auftritt beim Laden — ein Effekt, gestaffelt, sonst nichts. */
     @media (prefers-reduced-motion: no-preference) {
@@ -422,16 +482,17 @@
 
       <nav class="lp-crumbs" aria-label="Brotkrumen"><ol><li><a href="/">Startseite</a></li><li aria-current="page">Fernwartung</li></ol></nav>
       <h1 class="page-h1 fw-rise">Fernwartung starten</h1>
-      <p class="s-sub fw-rise">Ich schalte mich direkt auf deinen Rechner und löse das Problem, während du zusiehst. Wähl unten dein System, dann führt dich die Anleitung Schritt für Schritt.</p>
+      <p class="s-sub fw-rise">Ich schalte mich direkt auf deinen Rechner oder dein Android-Handy und löse das Problem, während du zusiehst. Wähl unten dein System, dann führt dich die Anleitung Schritt für Schritt.</p>
 
-      <!-- Betriebssystem-Umschalter (seit 09.10.2026). Ohne JS bleibt er verborgen und alle
-           drei Anleitungen stehen untereinander; assets/js/fernwartung.js schaltet um. -->
+      <!-- Betriebssystem-Umschalter (seit 09.10.2026, Android seit 23.11.2026). Ohne JS bleibt er
+           verborgen und alle vier Anleitungen stehen untereinander; assets/js/fernwartung.js schaltet um. -->
       <div class="fw-os fw-rise" data-fw-os hidden>
-        <p class="fw-os-label" id="fwOsLabel">Welches System läuft auf deinem Rechner?</p>
+        <p class="fw-os-label" id="fwOsLabel">Welches Gerät soll ich übernehmen?</p>
         <div class="fw-os-tabs" role="tablist" aria-labelledby="fwOsLabel">
           <button type="button" class="fw-os-tab" role="tab" id="fwTabWindows" aria-controls="fw-windows" aria-selected="true" data-os="windows"><span class="fw-os-name">Windows</span><span class="fw-os-sub">10 und 11</span></button>
           <button type="button" class="fw-os-tab" role="tab" id="fwTabLinux" aria-controls="fw-linux" aria-selected="false" tabindex="-1" data-os="linux"><span class="fw-os-name">Linux</span><span class="fw-os-sub">Mint, Ubuntu, Debian</span></button>
           <button type="button" class="fw-os-tab" role="tab" id="fwTabMac" aria-controls="fw-mac" aria-selected="false" tabindex="-1" data-os="mac"><span class="fw-os-name">macOS</span><span class="fw-os-sub">MacBook, iMac, Mac mini</span></button>
+          <button type="button" class="fw-os-tab" role="tab" id="fwTabAndroid" aria-controls="fw-android" aria-selected="false" tabindex="-1" data-os="android"><span class="fw-os-name">Android</span><span class="fw-os-sub">Handy oder Tablet</span></button>
         </div>
         <p class="fw-os-auto" data-fw-os-auto hidden>Passend zu deinem Gerät vorausgewählt.</p>
       </div>
@@ -627,6 +688,194 @@
         </ol>
       </section>
 
+      <!-- Android (seit 23.11.2026): App „Grundke Support“, ein RustDesk-Fork, fest auf den eigenen Server eingestellt
+           (git-platform docs/wiki/fernwartung.md, Abschnitt Android). Quelle des Textes: git-platform
+           docs/android-fernwartung-webseite-entwurf.md und Ablauf Andreas 23.11.2026.
+           GO-LIVE-HALT (git-platform Spec §5a): nicht veroeffentlichen, bevor Datenschutz-Kurzinfo, Hinweis zu Apps
+           ausserhalb des Play Stores und Haftung von Andreas (extern) geprueft sind, und bevor die echten Bildschirmfotos
+           eingesetzt und die Meldungstexte am echten Handy (mindestens ein Samsung, ein Pixel) gegengelesen sind.
+           Kommentare „PRUEFEN“ markieren Texte, die gegen den echten Bildschirm zu pruefen sind. -->
+      <section class="fw-panel" id="fw-android" data-tab="fwTabAndroid">
+        <div class="fw-action">
+          <p class="fw-badge"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>Neu: noch in Erprobung</p>
+          <p class="fw-action-text">Am Android-Handy oder -Tablet installierst du einmal die App <strong>„Grundke Support“</strong>. Ein Passwort legst du nicht fest, das erzeugt die App selbst. <strong>Installier sie nur, wenn du mich vorher selbst angerufen oder angeschrieben hast.</strong></p>
+          <a href="https://msp.grundke-it.de/dist/grundke-support-android.apk" class="btn-p fw-dl" type="application/vnd.android.package-archive">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 11 5 5 5-5"/><path d="M5 21h14"/></svg>
+            App für Android herunterladen
+          </a>
+          <p class="fw-meta">
+            <span>Datei grundke-support-android.apk</span>
+            <span>Direkt von meinem Server, nicht aus dem Play Store</span>
+          </p>
+          <div class="fw-qr">
+            <img src="/assets/img/fernwartung-android/qr-fernwartung-android.svg" alt="QR-Code: diese Android-Anleitung auf dem Handy öffnen" width="112" height="112" loading="lazy" decoding="async"/>
+            <p><strong>Liest du das gerade am Computer?</strong><br/>Scann den Code mit der Kamera deines Handys. Dann hast du diese Anleitung samt Download direkt dort.</p>
+          </div>
+        </div>
+
+        <p class="fw-action-text">Auf dem iPhone und dem iPad geht Fernwartung leider nicht, dort kann ich nur am Telefon helfen.</p>
+
+        <h2>So geht's am Android-Handy</h2>
+
+        <ol class="fw-steps">
+
+          <li class="fw-step has-shot">
+            <div class="fw-step-body">
+              <h3>App herunterladen</h3>
+              <p>Tipp oben auf <strong>„App für Android herunterladen“</strong>. Dein Browser warnt, dass diese Art von Datei schädlich sein kann. Tipp auf <strong>„Trotzdem herunterladen“</strong> und danach auf <strong>„Öffnen“</strong>.</p>
+              <!-- PRUEFEN: Wortlaut der Download-Warnung in Chrome (je nach Version auch „OK“ oder „Behalten“) -->
+              <p>Ist die Meldung schon weg: In der App <strong>„Dateien“</strong> oder <strong>„Downloads“</strong> auf grundke-support-android.apk tippen.</p>
+            </div>
+            <figure class="fw-shot" data-shot="/assets/img/fernwartung-android/schritt-01-download.webp">
+              <!-- BILD FOLGT, dann den Platzhalter ersetzen durch:
+                   <img src="/assets/img/fernwartung-android/schritt-01-download.webp" alt="Chrome auf einem Android-Handy: Warnung, dass die Datei grundke-support-android.apk schädlich sein könnte, mit den Schaltflächen „Abbrechen“ und „Trotzdem herunterladen“" width="400" height="889" loading="lazy" decoding="async"/> -->
+              <div class="fw-shot-ph" role="img" aria-label="Bild folgt: Schritt 1, App herunterladen"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="20" x="5" y="2" rx="2"/><path d="M12 18h.01"/></svg><span><strong>Bild folgt</strong><br/>Schritt 1 – App herunterladen</span></div>
+            </figure>
+          </li>
+
+          <li class="fw-step has-shot">
+            <div class="fw-step-body">
+              <h3>Installation aus dieser Quelle erlauben</h3>
+              <!-- PRUEFEN: „Einstellungen“ / „Aus dieser Quelle zulassen“ / „Unbekannte Apps installieren“ je Hersteller -->
+              <p>Android fragt, ob dein Browser Apps installieren darf. Tipp auf <strong>„Einstellungen“</strong>, schalte <strong>„Aus dieser Quelle zulassen“</strong> ein und geh mit dem Pfeil oben links zurück.</p>
+              <p>Diese Freigabe sperrst du nach der Fernwartung wieder (Schritt 8).</p>
+            </div>
+            <figure class="fw-shot" data-shot="/assets/img/fernwartung-android/schritt-02-unbekannte-apps.webp">
+              <!-- BILD FOLGT, dann den Platzhalter ersetzen durch:
+                   <img src="/assets/img/fernwartung-android/schritt-02-unbekannte-apps.webp" alt="Android-Einstellungen für Chrome unter „Unbekannte Apps installieren“: der Schalter „Aus dieser Quelle zulassen“ ist eingeschaltet" width="400" height="889" loading="lazy" decoding="async"/> -->
+              <div class="fw-shot-ph" role="img" aria-label="Bild folgt: Schritt 2, Installation erlauben"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="20" x="5" y="2" rx="2"/><path d="M12 18h.01"/></svg><span><strong>Bild folgt</strong><br/>Schritt 2 – Installation erlauben</span></div>
+            </figure>
+          </li>
+
+          <li class="fw-step has-shot">
+            <div class="fw-step-body">
+              <h3>Play Protect: „Trotzdem installieren“</h3>
+              <!-- PRUEFEN: Wortlaut Play Protect („Weitere Details“, „Trotzdem installieren“) -->
+              <p>Google Play Protect kennt die App nicht und warnt. Tipp auf <strong>„Weitere Details“</strong> und dann auf <strong>„Trotzdem installieren“</strong>, nicht auf „Nicht installieren“.</p>
+              <div class="fw-hint">
+                <div class="fw-hint-title"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg>Samsung meldet eine „Malware-App“?</div>
+                <!-- PRUEFEN: McAfee-Meldung auf Samsung (Spec §5a Punkt 5), Wortlaut aus dem Geraetetest uebernehmen -->
+                Auf manchen Samsung-Handys schlägt der eingebaute App-Schutz bei Apps außerhalb des Play Stores an. Ruf mich in dem Fall kurz an, bevor du weitermachst.
+              </div>
+            </div>
+            <figure class="fw-shot" data-shot="/assets/img/fernwartung-android/schritt-03-play-protect.webp">
+              <!-- BILD FOLGT, dann den Platzhalter ersetzen durch:
+                   <img src="/assets/img/fernwartung-android/schritt-03-play-protect.webp" alt="Meldung von Google Play Protect zur App „Grundke Support“, aufgeklappt über „Weitere Details“, mit dem Link „Trotzdem installieren“" width="400" height="889" loading="lazy" decoding="async"/> -->
+              <div class="fw-shot-ph" role="img" aria-label="Bild folgt: Schritt 3, Play Protect"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="20" x="5" y="2" rx="2"/><path d="M12 18h.01"/></svg><span><strong>Bild folgt</strong><br/>Schritt 3 – Play Protect</span></div>
+            </figure>
+          </li>
+
+          <li class="fw-step has-shot">
+            <div class="fw-step-body">
+              <h3>„Grundke Support“ öffnen und zulassen</h3>
+              <p>Tipp nach der Installation auf <strong>„Öffnen“</strong>. Die App fragt nach ein paar Berechtigungen. Erlaube, was sie anfragt:</p>
+              <!-- PRUEFEN: jede der vier Berechtigungen und ihre Reihenfolge gegen den echten Bildschirm pruefen -->
+              <ul class="fw-perm">
+                <li><strong>Benachrichtigungen</strong>, damit du siehst, wann die Fernwartung läuft.</li>
+                <li><strong>Über anderen Apps einblenden</strong>, falls gefragt.</li>
+                <li><strong>Bedienungshilfe für „Grundke Support“</strong>, falls gefragt. Ohne sie kann ich auf deinem Bildschirm nur zusehen, aber nichts antippen.</li>
+                <li><strong>Akku: „Nicht eingeschränkt“</strong>, falls gefragt. Sonst beendet Android die App im Hintergrund.</li>
+              </ul>
+              <div class="fw-hint">
+                <div class="fw-hint-title"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>Der Schalter für die Bedienungshilfe ist grau?</div>
+                <!-- PRUEFEN: Weg zu „Eingeschränkte Einstellungen zulassen“ je Android-Version -->
+                Öffne <strong>Einstellungen → Apps → Grundke Support</strong>, tipp oben rechts auf die drei Punkte und wähl <strong>„Eingeschränkte Einstellungen zulassen“</strong>. Danach lässt sich der Schalter umlegen.
+              </div>
+            </div>
+            <figure class="fw-shot" data-shot="/assets/img/fernwartung-android/schritt-04-berechtigungen.webp">
+              <!-- BILD FOLGT, dann den Platzhalter ersetzen durch:
+                   <img src="/assets/img/fernwartung-android/schritt-04-berechtigungen.webp" alt="Die App „Grundke Support“ beim ersten Start mit der Android-Abfrage, ob sie Benachrichtigungen senden darf, Schaltflächen „Zulassen“ und „Nicht zulassen“" width="400" height="889" loading="lazy" decoding="async"/> -->
+              <div class="fw-shot-ph" role="img" aria-label="Bild folgt: Schritt 4, Berechtigungen"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="20" x="5" y="2" rx="2"/><path d="M12 18h.01"/></svg><span><strong>Bild folgt</strong><br/>Schritt 4 – Berechtigungen</span></div>
+            </figure>
+          </li>
+
+          <li class="fw-step has-shot">
+            <div class="fw-step-body">
+              <h3>Hinweis auf eine neue Version schließen</h3>
+              <!-- PRUEFEN: vorlaeufig, Andreas bestaetigt (Hinweis auf neuere RustDesk-Version einfach schliessen) -->
+              <p>Zeigt die App einen Hinweis, dass es eine neuere RustDesk-Version gibt, schließ ihn einfach. Du brauchst sie nicht.</p>
+            </div>
+            <figure class="fw-shot" data-shot="/assets/img/fernwartung-android/schritt-05-hinweis-version.webp">
+              <!-- BILD FOLGT, dann den Platzhalter ersetzen durch:
+                   <img src="/assets/img/fernwartung-android/schritt-05-hinweis-version.webp" alt="Hinweis in der App „Grundke Support“ auf eine neuere RustDesk-Version, mit der Schaltfläche zum Schließen" width="400" height="889" loading="lazy" decoding="async"/> -->
+              <div class="fw-shot-ph" role="img" aria-label="Bild folgt: Schritt 5, Versionshinweis schließen"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="20" x="5" y="2" rx="2"/><path d="M12 18h.01"/></svg><span><strong>Bild folgt</strong><br/>Schritt 5 – Versionshinweis schließen</span></div>
+            </figure>
+          </li>
+
+          <li class="fw-step has-shot">
+            <div class="fw-step-body">
+              <h3>Bildschirm freigeben</h3>
+              <!-- PRUEFEN: Beschriftung „Bildschirm freigeben“ in der App, Android-Abfrage „Gesamter Bildschirm“ / „Starten“,
+                   Name „Vermittlungsdienst“ und dass er nach der Freigabe von selbst startet -->
+              <p>Tipp unten auf <strong>„Bildschirm freigeben“</strong>. Android fragt, ob die App deinen Bildschirm aufnehmen darf: Wähl <strong>„Gesamter Bildschirm“</strong> und tipp auf <strong>„Starten“</strong>.</p>
+              <p>Der Vermittlungsdienst startet dann von selbst. In der App stehen jetzt deine <strong>ID</strong> und ein <strong>Passwort</strong>. Lies mir beides am Telefon vor, dann verbinde ich mich.</p>
+              <div class="fw-hint">
+                <div class="fw-hint-title"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>Ohne Bildschirmfreigabe</div>
+                <!-- PRUEFEN: Alternative laut Andreas 23.11.2026; Beschriftung der Knoepfe zum Starten und Stoppen des Vermittlungsdienstes -->
+                Du kannst den Vermittlungsdienst auch von Hand starten, ohne den Bildschirm freizugeben. Dann denk daran, ihn am Ende wieder zu stoppen.
+                <p class="fw-hint-fine">Android fragt bei jeder Freigabe neu nach. Das ist eine Vorgabe von Android, kein Fehler.</p>
+              </div>
+            </div>
+            <figure class="fw-shot" data-shot="/assets/img/fernwartung-android/schritt-06-bildschirm-freigeben.webp">
+              <!-- BILD FOLGT, dann den Platzhalter ersetzen durch:
+                   <img src="/assets/img/fernwartung-android/schritt-06-bildschirm-freigeben.webp" alt="Android-Abfrage, ob „Grundke Support“ den Bildschirm aufnehmen darf: ausgewählt ist „Gesamter Bildschirm“, darunter die Schaltfläche „Starten“" width="400" height="889" loading="lazy" decoding="async"/> -->
+              <div class="fw-shot-ph" role="img" aria-label="Bild folgt: Schritt 6, Bildschirm freigeben"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="20" x="5" y="2" rx="2"/><path d="M12 18h.01"/></svg><span><strong>Bild folgt</strong><br/>Schritt 6 – Bildschirm freigeben</span></div>
+            </figure>
+          </li>
+
+          <li class="fw-step has-shot">
+            <div class="fw-step-body">
+              <h3>Fertig: Dienst stoppen</h3>
+              <!-- PRUEFEN: Knopf zum Stoppen des Dienstes in der App -->
+              <p>Du siehst die ganze Zeit, was ich auf deinem Handy mache. Sind wir fertig, stoppst du in der App den <strong>Vermittlungsdienst</strong> oder schließt die App. Danach kann ich mich nicht mehr verbinden.</p>
+            </div>
+            <figure class="fw-shot" data-shot="/assets/img/fernwartung-android/schritt-07-beenden.webp">
+              <!-- BILD FOLGT, dann den Platzhalter ersetzen durch:
+                   <img src="/assets/img/fernwartung-android/schritt-07-beenden.webp" alt="Die App „Grundke Support“ mit laufendem Vermittlungsdienst, angezeigter ID und Passwort und der Schaltfläche zum Stoppen des Dienstes" width="400" height="889" loading="lazy" decoding="async"/> -->
+              <div class="fw-shot-ph" role="img" aria-label="Bild folgt: Schritt 7, Fernwartung beenden"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="20" x="5" y="2" rx="2"/><path d="M12 18h.01"/></svg><span><strong>Bild folgt</strong><br/>Schritt 7 – Fernwartung beenden</span></div>
+            </figure>
+          </li>
+
+          <li class="fw-step has-shot" id="android-wieder-sperren">
+            <div class="fw-step-body">
+              <h3>Unbekannte Apps wieder sperren</h3>
+              <!-- RECHTSPRUEFUNG Andreas: Pflichtblock „Unbekannte Apps wieder sperren“ (Spec §5a) -->
+              <p>Öffne <strong>Einstellungen → Apps → Chrome</strong> (bzw. deinen Browser) <strong>→ Unbekannte Apps installieren</strong> und schalte <strong>„Aus dieser Quelle zulassen“</strong> wieder aus.</p>
+              <p>„Grundke Support“ bleibt installiert. Brauchst du die App nicht mehr, deinstallierst du sie wie jede andere App.</p>
+            </div>
+            <figure class="fw-shot" data-shot="/assets/img/fernwartung-android/schritt-08-wieder-sperren.webp">
+              <!-- BILD FOLGT, dann den Platzhalter ersetzen durch:
+                   <img src="/assets/img/fernwartung-android/schritt-08-wieder-sperren.webp" alt="Android-Einstellungen für Chrome unter „Unbekannte Apps installieren“: der Schalter „Aus dieser Quelle zulassen“ ist wieder ausgeschaltet" width="400" height="889" loading="lazy" decoding="async"/> -->
+              <div class="fw-shot-ph" role="img" aria-label="Bild folgt: Schritt 8, Wieder sperren"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="20" x="5" y="2" rx="2"/><path d="M12 18h.01"/></svg><span><strong>Bild folgt</strong><br/>Schritt 8 – Wieder sperren</span></div>
+            </figure>
+          </li>
+
+        </ol>
+
+        <!-- RECHTSPRUEFUNG Andreas (Datenschutz-Kurzinfo, Spec §5a Punkt 2): Datenkatalog aus git-platform
+             docs/wiki/fernwartung.md (Abschnitt Android, Tabelle Datenschutz). Die Datenschutzerklaerung nennt die
+             Android-App noch nicht; vor Go-live dort ergaenzen (Rechtstext nur mit Andreas' OK, check_static AK14). -->
+        <div class="fw-note" id="android-datenschutz">
+          <h2>Was die App überträgt</h2>
+          <p>Solange der Vermittlungsdienst läuft, meldet sich die App bei meinem Server. Sie überträgt dabei:</p>
+          <ul>
+            <li>Gerätename, Modell und Android-Version</li>
+            <li>die Fernwartungs-ID und das Passwort, das die App selbst erzeugt</li>
+            <li>die öffentliche IP-Adresse deines Anschlusses</li>
+          </ul>
+          <p>Das brauche ich, um dein Gerät zu erkennen und mich zu verbinden. Du legst kein Passwort fest. <strong>Ich rufe nie unaufgefordert an</strong> und bitte nie von mir aus darum, eine App zu installieren. Mehr dazu in der <a href="/datenschutz/">Datenschutzerklärung</a>.</p>
+        </div>
+
+        <!-- RECHTSPRUEFUNG Andreas (Haftung / Installation ausserhalb des Play Stores, Spec §5a Punkt 3):
+             Haftungssatz bewusst nicht formuliert, Wortlaut nach externer Pruefung hier einsetzen.
+             AGPL: Hinweis auf RustDesk und Quelltext-Angebot vor Go-live klaeren (Spec §5a). -->
+        <div class="fw-note" id="android-hinweis">
+          <h2>Apps außerhalb des Play Stores</h2>
+          <p>„Grundke Support“ kommt nicht aus dem Play Store, sondern direkt von meinem Server. Deshalb warnt Android in den Schritten 1 bis 3. Die App ist eine angepasste Fassung der freien Fernwartung RustDesk und fest auf meinen Server eingestellt.</p>
+          <p>Lade sie nur über den Knopf auf dieser Seite, die Datei liegt unter msp.grundke-it.de. Bekommst du die App von woanders angeboten, installier sie nicht und ruf mich an.</p>
+        </div>
+      </section>
+
     </div>
     <aside class="fw-side">
       <div class="fw-help">
@@ -665,7 +914,7 @@
     </div>
     <div class="cta-author">
       <span class="ava" aria-hidden="true">AG</span>
-      <p><strong>Andreas Grundke</strong> · Fachinformatiker für Systemintegration · über 20 Jahre IT<br><span class="cta-date">Zuletzt aktualisiert: 9. Oktober 2026</span></p>
+      <p><strong>Andreas Grundke</strong> · Fachinformatiker für Systemintegration · über 20 Jahre IT<br><span class="cta-date">Zuletzt aktualisiert: 23. November 2026</span></p>
     </div>
     <p class="cta-ki">Texte mit Hilfe von KI entworfen, von Andreas Grundke geprüft und verantwortet.</p>
   </div>
@@ -747,13 +996,13 @@
         <a href="/barrierefreiheit/">Barrierefreiheit</a>
       </nav>
       <span>© 2026 Grundke IT-Service · Andreas Grundke · Beethovenring 16 · 85630 Grasbrunn</span>
-      <span class="foot-ci">CI 2026.01 · grundke-it.de · Version 2.3.4 · Stand 17.11.2026</span>
+      <span class="foot-ci">CI 2026.01 · grundke-it.de · Version 2.3.5 · Stand 23.11.2026</span>
     </div>
   </div>
 </footer>
 
-<script src="/assets/js/main.js?v=2026.11.b"></script>
-<script src="/assets/js/fernwartung.js?v=2026.11.b" defer></script>
+<script src="/assets/js/main.js?v=2026.11.c"></script>
+<script src="/assets/js/fernwartung.js?v=2026.11.c" defer></script>
 
 <!-- STICKY:START -->
 <div class="sticky-contact" id="stickyContact" role="navigation" aria-label="Kontakt-Optionen">
