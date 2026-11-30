@@ -1,6 +1,6 @@
 # CLAUDE.md — Grundke-IT-Website
 
-> Teil des Workspace `00_KI_Work` · Strang **02_GIT** · Router + globaler Kontext: Root-Master `00_KI_Work\CLAUDE.md` (§0 Projekt-Router).
+> Teil des Workspace `00_KI_Work` · Bereich **40_grundke-it\marketing** · Router + globaler Kontext: Root-Master `00_KI_Work\CLAUDE.md` (§0 Projekt-Router).
 
 ## Zweck
 Eigene Firmen-Website Grundke IT-Service, live unter https://grundke-it.de.
