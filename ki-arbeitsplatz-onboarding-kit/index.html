@@ -1,0 +1,1021 @@
+<!DOCTYPE html>
+<html lang="de" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KI-Arbeitsplatz einrichten — Onboarding | Grundke IT-Service</title>
+<meta name="author" content="Grundke IT-Service · www.grundke-it.de">
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="Arbeitsbuch zum Einrichten eines KI-Arbeitsplatzes mit Claude.">
+<link rel="icon" type="image/x-icon" href="/favicon.ico">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+<meta name="theme-color" content="#0c4da2">
+<style id="fonts-css">@font-face { font-family: 'Space Grotesk'; font-style: normal; font-weight: 400 700; font-display: swap; src: url('/assets/fonts/SpaceGrotesk-latin.woff2') format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;}@font-face { font-family: 'Manrope'; font-style: normal; font-weight: 400 700; font-display: swap; src: url('/assets/fonts/Manrope-latin.woff2') format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;}@font-face { font-family: 'JetBrains Mono'; font-style: normal; font-weight: 400 600; font-display: swap; src: url('/assets/fonts/JetBrainsMono-latin.woff2') format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;}</style>
+<style>
+/*
+  Titel:       START-HIER.html — Onboarding-Kit, Einstiegsblatt
+  Version:     2.0.0
+  Autor:       Grundke IT-Service · www.grundke-it.de
+  Datum:       2026-12-07
+  Beschreibung: Abhakbarer Onboarding-Plan für einen neuen Claude-Arbeitsplatz.
+               Single-File, läuft ohne Internet (Webschriften fallen dann auf
+               die Systemschrift zurück). Fortschritt in localStorage.
+  Gestaltung:  CI 2026.01 — #0c4da2 / #26bdef, CTA #0000FE, Syne + Manrope +
+               JetBrains Mono, Light Mode als Vorgabe mit Dark-Mode-Schalter.
+  Änderungshistorie:
+    v1.0.0  2026-08-29  Erstfassung (neutral)
+    v1.1.0  2026-08-29  Volles Branding Grundke IT-Service, CI 2026.01
+    v1.1.1  2026-08-29  Verweisfarbe gesetzt (Standardblau war im Dunkelmodus
+                        unlesbar), Sprungziele unter der Kopfzeile korrigiert
+    v2.0.0  2026-12-07  Inhalt neu: Windows gleichberechtigt, Desktop-App mit
+                        Bereich Code als Einstieg, Wissensebenen, Kontextfenster,
+                        Modellwahl, Berechtigungsmodi, Skills/Plugins, Konnektoren,
+                        Arbeitsregeln; AVV und Tarife auf Stand 12/2026
+*/
+:root{
+  --bg:#f4f7fc; --bg2:#ffffff; --bg3:#eaf0f9;
+  --text:#111111; --muted:#666f7d; --border:#d0daea;
+  --akzent:#0c4da2; --akzent2:#26bdef; --cta:#0000FE;
+  --ok:#1a7a5e; --warn:#cc8800; --stop:#c0392b;
+  --radius:12px;
+  --font:'Manrope',-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;
+  --font-ui:'Space Grotesk','Manrope',-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;
+  --mono:'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+}
+html[data-theme="dark"]{
+  --bg:#0f1117; --bg2:#1a1f2e; --bg3:#1e2538;
+  --text:#f1f5f9; --muted:#94a3b8; --border:#2d3748;
+  --akzent:#26bdef; --akzent2:#26bdef; --cta:#2b2bff;
+  --ok:#22c55e; --warn:#f59e0b; --stop:#ef4444;
+  --font-ui:'Manrope',Arial,sans-serif;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:var(--font);font-size:15px;line-height:1.55}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px 80px}
+h1,h2,h3,.pnum{font-family:var(--font-ui)}
+/* Ohne diese Regel erben Verweise das Standardblau des Browsers und sind
+   im Dunkelmodus auf dunklem Grund praktisch unlesbar. */
+a{color:var(--akzent);text-decoration:none}
+a:hover{text-decoration:underline}
+/* Sprungziele nicht unter die feststehende Kopfzeile schieben. */
+[id]{scroll-margin-top:78px}
+
+header{background:var(--bg2);border-bottom:1px solid var(--border);position:sticky;top:0;z-index:20}
+.hd{max-width:1080px;margin:0 auto;padding:14px 20px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.logo{width:40px;height:40px;flex:0 0 auto;border-radius:10px;background:#fff;padding:3px;
+  box-shadow:0 0 0 1px var(--border)}
+.logo i{display:flex;width:100%;height:100%;border-radius:8px;align-items:center;justify-content:center;
+  background:linear-gradient(135deg,#0c4da2,#26bdef);color:#fff;font-family:var(--font-ui);
+  font-weight:800;font-size:1.15rem;font-style:normal;line-height:1}
+.hd h1{font-size:1.05rem;margin:0;font-weight:800;letter-spacing:-.01em}
+.hd .sub{color:var(--muted);font-size:.78rem;margin-top:1px;font-family:var(--mono)}
+.hdr{margin-left:auto;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.btn{font:inherit;font-size:.82rem;padding:6px 12px;border-radius:7px;border:1px solid var(--border);
+  background:var(--bg3);color:var(--text);cursor:pointer}
+.btn:hover{border-color:var(--akzent2)}
+.btn.prim{background:var(--cta);color:#fff;border-color:var(--cta)}
+.btn.prim:hover{filter:brightness(1.12);border-color:var(--cta)}
+
+.fortschritt{background:var(--bg2);border:1px solid var(--border);border-radius:var(--radius);padding:16px 18px;margin:22px 0}
+.balken{height:9px;border-radius:9px;background:var(--bg3);overflow:hidden;margin:10px 0 6px}
+.balken i{display:block;height:100%;background:linear-gradient(90deg,var(--akzent),var(--akzent2));width:0;transition:width .3s}
+.fz{display:flex;justify-content:space-between;font-size:.82rem;color:var(--muted)}
+
+.intro{background:var(--bg2);border:1px solid var(--border);border-left:3px solid var(--akzent);
+  border-radius:var(--radius);padding:16px 18px;margin:20px 0}
+.intro h2{margin:0 0 8px;font-size:1rem}
+.intro p{margin:0 0 8px}
+.intro p:last-child{margin-bottom:0}
+
+.phase{background:var(--bg2);border:1px solid var(--border);border-radius:var(--radius);margin:14px 0;overflow:hidden}
+.pkopf{display:flex;align-items:center;gap:12px;padding:13px 16px;cursor:pointer;user-select:none}
+.pkopf:hover{background:var(--bg3)}
+.pnum{width:30px;height:30px;flex:0 0 auto;border-radius:8px;background:var(--bg3);color:var(--akzent);
+  display:flex;align-items:center;justify-content:center;font-weight:700;font-size:.85rem}
+.phase.fertig .pnum{background:var(--ok);color:#fff}
+.ptitel{font-weight:650;font-size:.98rem}
+.pmeta{color:var(--muted);font-size:.78rem;margin-top:1px}
+.pzahl{margin-left:auto;font-size:.78rem;color:var(--muted);white-space:nowrap}
+.pfeil{transition:transform .2s;color:var(--muted);font-size:.8rem}
+.phase.auf .pfeil{transform:rotate(90deg)}
+.pkoerper{display:none;border-top:1px solid var(--border);padding:6px 16px 14px}
+.phase.auf .pkoerper{display:block}
+
+.pkt{display:flex;gap:11px;padding:11px 0;border-bottom:1px solid var(--border)}
+.pkt:last-child{border-bottom:0}
+.pkt input{margin-top:3px;width:17px;height:17px;flex:0 0 auto;accent-color:var(--akzent);cursor:pointer}
+.pkt .txt{flex:1;min-width:0}
+.pkt .t1{font-weight:600;font-size:.92rem}
+.pkt.ab .t1{text-decoration:line-through;color:var(--muted)}
+.pkt .t2{color:var(--muted);font-size:.86rem;margin-top:3px}
+.pkt .t2 code{font-family:var(--mono);font-size:.85em;background:var(--bg3);padding:1px 5px;border-radius:4px}
+.pkt .t2 a{color:var(--akzent)}
+.mark{display:inline-block;font-size:.68rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;
+  padding:2px 7px;border-radius:5px;margin-left:7px;vertical-align:1px}
+.mark.pflicht{background:rgba(176,52,44,.13);color:var(--stop)}
+.mark.opt{background:var(--bg3);color:var(--muted)}
+.mark.spaeter{background:rgba(178,106,0,.15);color:var(--warn)}
+
+.hinweis{border-left:3px solid var(--warn);background:var(--bg3);border-radius:0 7px 7px 0;
+  padding:9px 12px;margin:9px 0 2px;font-size:.85rem}
+.hinweis.stop{border-left-color:var(--stop)}
+.hinweis b{color:var(--text)}
+
+pre{background:var(--bg3);border:1px solid var(--border);border-radius:7px;padding:10px 12px;
+  overflow-x:auto;font-family:var(--mono);font-size:.82rem;margin:8px 0 2px;line-height:1.5}
+
+.abschnitt{margin:34px 0 10px;font-size:.76rem;font-weight:700;letter-spacing:.09em;
+  text-transform:uppercase;color:var(--muted)}
+
+.dl{background:var(--bg2);border:1px solid var(--border);border-radius:var(--radius);padding:18px 20px;margin:14px 0}
+.dl h2{margin:0 0 6px;font-size:1.15rem}
+.dlgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px;margin-top:14px}
+.dlk{display:block;background:var(--bg3);border:1px solid var(--border);border-radius:9px;
+  padding:12px 14px;text-decoration:none;color:var(--text)}
+.dlk:hover{border-color:var(--akzent2)}
+.dlk b{display:block;font-size:.92rem}
+.dlk span{display:block;color:var(--muted);font-size:.8rem;margin-top:2px}
+.dlk em{display:block;font-family:var(--mono);font-size:.72rem;color:var(--akzent);font-style:normal;margin-top:5px}
+.dlhaupt{display:inline-block;background:var(--cta);color:#fff;text-decoration:none;font-weight:700;
+  padding:11px 20px;border-radius:9px;margin-top:6px}
+.dlhaupt:hover{filter:brightness(1.12)}
+footer{color:var(--muted);font-size:.8rem;padding:26px 20px 0;border-top:1px solid var(--border);margin-top:40px}
+footer .fz{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:flex-start}
+footer a{color:var(--akzent);text-decoration:none}
+footer a:hover{text-decoration:underline}
+footer .ver{font-family:var(--mono);font-size:.72rem;color:var(--muted);margin-top:18px;text-align:center}
+
+.tb{width:100%;border-collapse:collapse;font-size:.83rem;margin:9px 0 4px;color:var(--text)}
+.tb th,.tb td{border:1px solid var(--border);padding:6px 9px;text-align:left;vertical-align:top}
+.tb th{background:var(--bg3);font-weight:650;font-size:.78rem}
+.tb td code{font-family:var(--mono);font-size:.85em;background:var(--bg3);padding:1px 5px;border-radius:4px}
+.pkoerper>.tb{margin:10px 0 6px}
+
+@media print{
+  header{position:static} .btn,.hdr{display:none}
+  .pkoerper{display:block!important} .phase{break-inside:avoid;border:1px solid #ccc}
+  body{background:#fff;color:#000;font-size:11pt}
+}
+@media (max-width:600px){ .hd h1{font-size:.95rem} .pzahl{display:none} .tb{display:block;overflow-x:auto} }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="hd">
+    <div class="logo"><i>G</i></div>
+    <div>
+      <h1>KI-Arbeitsplatz: das Arbeitsbuch</h1>
+      <div class="sub">Grundke IT-Service · von null auf arbeitsfähig mit Claude</div>
+    </div>
+    <div class="hdr">
+      <button class="btn" id="btnOffen">Nur offene</button>
+      <button class="btn" id="btnAlle">Alle aufklappen</button>
+      <button class="btn" id="btnTheme">Dunkel</button>
+      <button class="btn" id="btnReset">Zurücksetzen</button>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+
+<div class="fortschritt">
+  <div style="font-weight:650">Gesamtfortschritt</div>
+  <div class="balken"><i id="gbalken"></i></div>
+  <div class="fz"><span id="gtext">0 von 0 erledigt</span><span>Der Stand wird lokal im Browser gespeichert</span></div>
+</div>
+
+<div class="intro">
+  <h2>Was das hier ist</h2>
+  <p>Ein <b>Arbeitsbuch</b>, kein Handbuch. Es bringt Sie von null auf arbeitsfähig mit Claude: Konto,
+  Rechner, Wissensstruktur, Claude Code, Skills und Konnektoren, am Ende die ersten echten Aufgaben.
+  Vierzehn Phasen, jeder Punkt zum Abhaken. Der Stand bleibt in diesem Browser gespeichert, auch wenn Sie
+  zwischendurch schließen.</p>
+  <p>Arbeiten Sie von oben nach unten. Phase 0 entscheidet, welche Daten überhaupt hinein dürfen. Phase 3
+  und 5 legen fest, was Claude dauerhaft über Sie und Ihre Projekte weiß. Phase 7 erklärt, warum lange
+  Chats schlechter werden und welches Modell wofür taugt. Wer diese vier Phasen sauber macht, arbeitet
+  danach deutlich besser als jemand, der nur installiert und lostippt.</p>
+  <p><b>Legende:</b> <span class="mark pflicht">Pflicht</span> muss sitzen, bevor es weitergeht ·
+  <span class="mark opt">Optional</span> nach Bedarf · <span class="mark spaeter">Später</span> bewusst
+  auf einen zweiten Durchgang verschoben.</p>
+  <p>Menüs und Preise ändern sich bei Claude häufig. Die Angaben hier sind am 07.12.2026 gegen die
+  Dokumentation von Anthropic geprüft. Heißt ein Menüpunkt bei Ihnen anders, suchen Sie nach dem Begriff
+  in den Einstellungen. Vorlagen und Muster-Dateien stehen unten unter
+  <a href="#material">Material zum Herunterladen</a>.</p>
+</div>
+
+<div class="abschnitt">Teil A · Rahmen und Konto</div>
+
+<!-- ===================== PHASE 0 ===================== -->
+<div class="phase" data-p="0">
+  <div class="pkopf">
+    <div class="pnum">0</div>
+    <div><div class="ptitel">Rahmen klären, bevor irgendetwas installiert wird</div>
+      <div class="pmeta">Datenschutz, AVV und die Frage, welche Daten hinein dürfen</div></div>
+    <div class="pzahl"></div><div class="pfeil">›</div>
+  </div>
+  <div class="pkoerper">
+    <div class="pkt"><input type="checkbox" id="a0-1"><label class="txt" for="a0-1">
+      <div class="t1">Gerät festlegen<span class="mark pflicht">Pflicht</span></div>
+      <div class="t2">Privatgerät oder Firmengerät? Auf einem Firmengerät entscheidet die IT der Firma über
+      Installation, Konnektoren und Browserzugriff. Dann ist dieser Plan eine Antragsliste und kein
+      Selbstbau-Leitfaden.</div></label></div>
+
+    <div class="pkt"><input type="checkbox" id="a0-2"><label class="txt" for="a0-2">
+      <div class="t1">Verstehen, welcher Tarif welchen Vertrag hat<span class="mark pflicht">Pflicht</span></div>
+      <div class="t2">Davon hängt ab, was Sie mit Claude verarbeiten dürfen.</div>
+      <table class="tb">
+        <tr><th></th><th>Einzeltarife (Free, Pro, Max, Ultra)</th><th>Team, Enterprise, API</th></tr>
+        <tr><td>Vertragsgrundlage</td><td>Verbraucherbedingungen</td><td>Commercial Terms</td></tr>
+        <tr><td>Auftragsverarbeitung (AVV, Art. 28 DSGVO)</td><td><b>gibt es nicht</b></td><td>der AVV (englisch DPA) mit Standardvertragsklauseln ist Teil der Commercial Terms</td></tr>
+        <tr><td>Training mit Ihren Inhalten</td><td>nur wenn die Freigabe in den Einstellungen an ist (Phase 1)</td><td>nein, außer Sie nehmen ausdrücklich an einem Partnerprogramm teil</td></tr>
+        <tr><td>Speicherort</td><td colspan="2">Laut Anthropic liegen die Daten in den USA. Eine Speicherung nur in der EU bietet claude.ai nicht an.</td></tr>
+      </table>
+      <div class="hinweis stop"><b>Der wichtigste Satz im ganzen Kit:</b> Zu einem privaten Einzelabo gibt es
+      <b>keinen Auftragsverarbeitungsvertrag</b>. Wer Kunden-, Mitarbeiter- oder Arbeitgeberdaten mit
+      Personenbezug in ein solches Abo gibt, hat ein Rechtsproblem. Für Methodik, Struktur, Code und
+      Fachwissen braucht man diese Daten nicht.</div>
+      <div class="t2">Wer beruflich mit Personenbezug arbeiten will, braucht einen Team- oder
+      Enterprise-Tarif, muss den AVV in sein Verzeichnis der Verarbeitungstätigkeiten aufnehmen und die
+      Übermittlung in die USA bewerten. Das klärt man mit dem Datenschutzbeauftragten, nicht mit Claude.
+      Den Vertragstext finden Sie unter
+      <a href="https://www.anthropic.com/legal/data-processing-addendum" target="_blank" rel="noopener">anthropic.com/legal/data-processing-addendum</a>.</div></label></div>
+
+    <div class="pkt"><input type="checkbox" id="a0-3"><label class="txt" for="a0-3">
+      <div class="t1">Datenrahmen schriftlich festlegen<span class="mark pflicht">Pflicht</span></div>
+      <div class="t2">Eine Zeile genügt, aber sie muss existieren. Für ein Einzelabo zum Beispiel:
+      <i>„In dieses Konto gehen ausschließlich neutralisierte oder erfundene Daten sowie Strukturen ohne
+      Personenbezug.“</i> Diese Zeile kommt später in die persönlichen Anweisungen (Phase 3) und in jede
+      Projektdatei (Phase 5).</div>
+      <div class="hinweis">Nie hinein gehören, egal in welchem Tarif: Passwörter, API-Schlüssel,
+      Zugangsdaten, Gesundheitsdaten, Bankdaten Dritter. Zugangsdaten stehen im Passwortmanager und in
+      einer Konfigurationsdatei außerhalb des Codes.</div></label></div>
+
+    <div class="pkt"><input type="checkbox" id="a0-4"><label class="txt" for="a0-4">
+      <div class="t1">Bei Arbeitgeberbezug: Freigabe einholen<span class="mark pflicht">Pflicht</span></div>
+      <div class="t2">Sobald etwas aus der Arbeitswelt eine Rolle spielt, auch nur Schemanamen oder interne
+      Begriffe, gehört das vorher an IT-Sicherheit, Datenschutzbeauftragte und gegebenenfalls den
+      Betriebsrat. Ohne Antwort gilt: nur allgemeines Fachwissen, keine Hausinterna.</div></label></div>
+
+    <div class="pkt"><input type="checkbox" id="a0-5"><label class="txt" for="a0-5">
+      <div class="t1">Passwortmanager bereitstellen<span class="mark pflicht">Pflicht</span></div>
+      <div class="t2">Claude meldet Sie über einen Link an Ihre Mailadresse oder über ein Google-Konto an.
+      Wer Ihr Postfach übernimmt, hat damit auch Ihr Claude-Konto. Das Postfach braucht deshalb ein
+      starkes Passwort und einen zweiten Faktor.</div></label></div>
+  </div>
+</div>
+
+<!-- ===================== PHASE 1 ===================== -->
+<div class="phase" data-p="1">
+  <div class="pkopf">
+    <div class="pnum">1</div>
+    <div><div class="ptitel">Konto und Abo</div>
+      <div class="pmeta">Registrierung, Tarif, Datenschutzschalter</div></div>
+    <div class="pzahl"></div><div class="pfeil">›</div>
+  </div>
+  <div class="pkoerper">
+    <div class="pkt"><input type="checkbox" id="a1-1"><label class="txt" for="a1-1">
+      <div class="t1">Konto anlegen<span class="mark pflicht">Pflicht</span></div>
+      <div class="t2">Auf <a href="https://claude.ai" target="_blank" rel="noopener">claude.ai</a> registrieren.
+      Für ein privates Abo eine <b>private</b> Mailadresse nehmen, nicht die Firmenadresse. Sonst ist die
+      Trennung zwischen privat und Arbeitgeber von Anfang an verwaschen.</div></label></div>
+
+    <div class="pkt"><input type="checkbox" id="a1-2"><label class="txt" for="a1-2">
+      <div class="t1">Tarif wählen<span class="mark pflicht">Pflicht</span></div>
+      <table class="tb">
+        <tr><th>Tarif</th><th>Preis (Stand 12/2026)</th><th>Für wen</th></tr>
+        <tr><td>Free</td><td>kostenlos</td><td>Ausprobieren im Chat. <b>Ohne</b> Claude Code.</td></tr>
+        <tr><td>Pro</td><td>20 USD im Monat, 17 USD bei Jahreszahlung</td><td>Einstieg: Chat, Projekte, Claude Code, Cowork, Konnektoren</td></tr>
+        <tr><td>Max</td><td>100 USD im Monat</td><td>tägliche Arbeit mit Claude Code</td></tr>
+        <tr><td>Ultra</td><td>200 USD im Monat</td><td>mehrere Sitzungen parallel, lange Aufgaben</td></tr>
+        <tr><td>Team</td><td>ab 20 USD je Platz, mindestens 2 Plätze</td><td>Betriebe, die einen AVV brauchen</td></tr>
+        <tr><td>Enterprise</td><td>nach Vereinbarung</td><td>größere Organisationen</td></tr>
+      </table>
+      <div class="t2">Aktuelle Preise:
+      <a href="https://claude.com/pricing" target="_blank" rel="noopener">claude.com/pricing</a>.</div>
+      <div class="hinweis"><b>Empfehlung:</b> Mit Pro anfangen. Die Nutzung ist begrenzt durch ein
+      5-Stunden-Fenster und ein Wochenlimit. Wer mit Claude Code länger am Stück arbeitet, stößt daran.
+      Erst dann eine Stufe höher gehen, nicht vorher auf Verdacht.</div></label></div>
+
+    <div class="pkt"><input type="checkbox" id="a1-3"><label class="txt" for="a1-3">
+      <div class="t1">Trainingsfreigabe prüfen und ausschalten<span class="mark pflicht">Pflicht</span></div>
+      <div class="t2">Einstellungen → Datenschutz (Privacy) → Modellverbesserung (<i>Model
+      Improvement</i>, in manchen Ansichten <i>Help improve Claude</i>). Direkt:
+      <a href="https://claude.ai/settings/data-privacy-controls" target="_blank" rel="noopener">claude.ai/settings/data-privacy-controls</a>.
+      Ist der Schalter <b>aus</b>, werden Chats 30 Tage aufbewahrt. Ist er <b>an</b>, bis zu fünf Jahre,
+      und die Inhalte dürfen ins Training einfließen. Für alles mit Arbeitsbezug: aus.</div>
+      <div class="hinweis">Zwei Ausnahmen gelten auch bei ausgeschaltetem Schalter: Wer einen Daumen
+      vergibt oder in Claude Code <code>/feedback</code> benutzt, schickt den Verlauf an Anthropic, und
+      der wird fünf Jahre aufbewahrt. Also kein Feedback aus Chats mit heiklem Inhalt.</div></label></div>
+
+    <div class="pkt"><input type="checkbox" id="a1-4"><label class="txt" for="a1-4">
+      <div class="t1">Verlängerungsdatum notieren<span class="mark opt">Optional</span></div>
+      <div class="t2">Im Kalender eintragen, damit die Verlängerung eine Entscheidung bleibt.</div></label></div>
+  </div>
+</div>
+
+<div class="abschnitt">Teil B · Rechner einrichten</div>
+
+<!-- ===================== PHASE 2 ===================== -->
+<div class="phase" data-p="2">
+  <div class="pkopf">
+    <div class="pnum">2</div>
+    <div><div class="ptitel">Desktop-App installieren (Windows und macOS)</div>
+      <div class="pmeta">Die App ist die Zentrale: Chat, Cowork und Code in einem Fenster</div></div>
+    <div class="pzahl"></div><div class="pfeil">›</div>
+  </div>
+  <div class="pkoerper">
+    <div class="pkt"><input type="checkbox" id="a2-1"><label class="txt" for="a2-1">
+      <div class="t1">Systemvoraussetzung prüfen<span class="mark pflicht">Pflicht</span></div>
+      <div class="t2">Windows 10 oder neuer, macOS 13 (Ventura) oder neuer. Für Linux gibt es eine
+      Beta.</div></label></div>
+
+    <div class="pkt"><input type="checkbox" id="a2-2"><label class="txt" for="a2-2">
+      <div class="t1">App laden und installieren<span class="mark pflicht">Pflicht</span></div>
+      <div class="t2"><a href="https://claude.com/download" target="_blank" rel="noopener">claude.com/download</a>.
+      <b>Windows:</b> Installer ausführen, danach aus dem Startmenü öffnen.
+      <b>macOS:</b> DMG öffnen, Claude in „Programme“ ziehen, von dort starten. Mit dem Konto aus Phase 1
+      anmelden und die App an Taskleiste oder Dock heften.</div></label></div>
+
+    <div class="pkt"><input type="checkbox" id="a2-3"><label class="txt" for="a2-3">
+      <div class="t1">Die drei Bereiche der App kennen<span class="mark pflicht">Pflicht</span></div>
+      <table class="tb">
+        <tr><th>Bereich</th><th>Wofür</th><th>Wo es läuft</th></tr>
+        <tr><td><b>Chat</b></td><td>Fragen, Texte, Recherche, Projekte mit hochgeladenem Wissen</td><td>bei Anthropic</td></tr>
+        <tr><td><b>Cowork</b></td><td>Büroaufgaben in einem freigegebenen Ordner: Dateien sortieren, Tabellen und Dokumente erzeugen</td><td>auf Servern von Anthropic, mit Zugriff nur auf verbundene Ordner</td></tr>
+        <tr><td><b>Code</b></td><td>Claude Code: arbeitet direkt in einem Ordner auf Ihrem Rechner, liest und ändert Dateien, führt Befehle aus</td><td>lokal auf Ihrem Rechner (oder wahlweise in der Cloud)</td></tr>
+      </table>
+      <div class="t2">Dieses Arbeitsbuch führt zum Bereich <b>Code</b> als Hauptwerkzeug. Er ist nicht nur
+      für Programmierer: Alles, was in Dateien lebt, lässt sich dort am besten bearbeiten.</div></label></div>
+
+    <div class="pkt"><input type="checkbox" id="a2-4"><label class="txt" for="a2-4">
+      <div class="t1">Ordnerzugriff verstehen<span class="mark pflicht">Pflicht</span></div>
+      <div class="t2">Ein freigegebener Ordner heißt: Claude darf dort lesen <b>und schreiben</b>. Geben
+      Sie deshalb einen eigenen Arbeitsordner frei (Phase 5), nie das ganze Benutzerverzeichnis.</div></label></div>
+  </div>
+</div>
+
+<!-- ===================== PHASE 3 ===================== -->
+<div class="phase" data-p="3">
+  <div class="pkopf">
+    <div class="pnum">3</div>
+    <div><div class="ptitel">Persönliche Einstellungen: wer ich bin, wie wir arbeiten</div>
+      <div class="pmeta">Zehn Minuten, die in jedem Chat wirken</div></div>
+    <div class="pzahl"></div><div class="pfeil">›</div>
+  </div>
+  <div class="pkoerper">
+    <div class="pkt"><input type="checkbox" id="a3-1"><label class="txt" for="a3-1">
+      <div class="t1">Kontoweite Anweisungen ausfüllen<span class="mark pflicht">Pflicht</span></div>
+      <div class="t2">Initialen unten links → Einstellungen → <i>Your Claude</i> (in älteren Ansichten
+      <i>Account</i> oder <i>Profile</i>) → <i>Instructions</i>. Diese Anweisungen gelten in jedem Chat
+      und in Cowork. Vorlage zum Ausfüllen: <a href="dateien/persoenliche-anweisungen.md" download>persoenliche-anweisungen.md</a></div>
+      <div class="hinweis">Die Vorlage deckt fünf Dinge ab: wer Sie sind und was Sie fachlich machen, wie
+      Antworten aussehen sollen, wie mit Unsicherheit umzugehen ist (nachfragen statt raten), welche Daten
+      tabu sind, und wie Sie arbeiten.</div></label></div>
+
+    <div class="pkt"><input type="checkbox" id="a3-2"><label class="txt" for="a3-2">
+      <div class="t1">Gedächtnis prüfen<span class="mark pflicht">Pflicht</span></div>
+      <div class="t2">Am selben Ort: Schalter <i>Generate memory from chats</i>. Claude merkt sich über
+      Chats hinweg Dinge über Sie; bei Einzeltarifen ist das standardmäßig an. Sie können einsehen,
+      bearbeiten und löschen, was gemerkt wurde, oder das Gedächtnis ausschalten.</div>
+      <div class="hinweis">Sensible Themen (Gesundheit, Religion, Politik) bleiben ausgeschlossen, solange
+      Sie das nicht eigens einschalten. Lassen Sie es so. Geschäftliche Fakten gehören in die
+      Projektunterlagen (Phase 5), nicht ins persönliche Gedächtnis.</div></label></div>
+
+    <div class="pkt"><input type="checkbox" id="a3-3"><label class="txt" for="a3-3">
+      <div class="t1">Dateien erzeugen einschalten<span class="mark pflicht">Pflicht</span></div>
+      <div class="t2">Einstellungen → <i>Capabilities</i> → <i>Code execution and file creation</i> (in
+      der neuen Ansicht <i>Create and edit files</i>). Ohne diesen Schalter funktionieren Skills im Chat
+      nicht, und Claude kann keine Excel-, Word-, PowerPoint- oder PDF-Dateien erzeugen.</div></label></div>
+
+    <div class="pkt"><input type="checkbox" id="a3-4"><label class="txt" for="a3-4">
+      <div class="t1">Gegenprobe machen<span class="mark pflicht">Pflicht</span></div>
+      <div class="t2">Neuen Chat öffnen und fragen: <i>„Fasse in fünf Zeilen zusammen, wer ich bin, wie ich
+      Antworten haben will und welche Daten tabu sind.“</i> Stimmt die Antwort nicht, sind die Anweisungen
+      zu vage. Nachschärfen, bevor es weitergeht.</div></label></div>
+  </div>
+</div>
+
+<!-- ===================== PHASE 4 ===================== -->
+<div class="phase" data-p="4">
+  <div class="pkopf">
+    <div class="pnum">4</div>
+    <div><div class="ptitel">Design-System früh festlegen</div>
+      <div class="pmeta">Einmal am Anfang, sonst sieht später jedes Dokument anders aus</div></div>
+    <div class="pzahl"></div><div class="pfeil">›</div>
+  </div>
+  <div class="pkoerper">
+    <div class="hinweis"><b>Warum so früh?</b> Jedes Dashboard, jede Auswertung und jede Präsentation erbt
+    ab jetzt eine Optik. Legt man sie erst nach zwanzig Dokumenten fest, arbeitet man zwanzig Dokumente
+    nach. Ohne Vorgabe liefert Claude außerdem die immer gleiche Standardoptik, die man sofort als
+    KI-Erzeugnis erkennt.</div>
+
+    <div class="pkt"><input type="checkbox" id="a4-1"><label class="txt" for="a4-1">
+      <div class="t1">Design-System anlegen<span class="mark pflicht">Pflicht</span></div>
+      <div class="t2">In Claude Design (Seitenleiste der App) oder als einfache Textdatei festhalten:
+      Primär- und Akzentfarbe, Farben für gut, Warnung und kritisch, Schriftfamilie, Abstände, Tabellen-
+      und Diagrammstil, hell und dunkel. Gibt es im Haus eine Gestaltungsvorgabe, bilden Sie die ab,
+      statt etwas Neues zu erfinden.</div>
+      <div class="hinweis">Für Kennzahlen zusätzlich festlegen: Vorzeichenlogik (ist ein Minus rot oder
+      grün?), Tausendertrennung, Nachkommastellen, Währungsdarstellung. An diesen Punkten scheitern
+      Berichte in der Praxis häufiger als an der Schriftart.</div></label></div>
+
+    <div class="pkt"><input type="checkbox" id="a4-2"><label class="txt" for="a4-2">
+      <div class="t1">Design-System dort ablegen, wo Claude es findet<span class="mark pflicht">Pflicht</span></div>
+      <div class="t2">Als Datei in den Arbeitsordner (Phase 5) und als Projektwissen in die
+      claude.ai-Projekte. In der Projektdatei CLAUDE.md steht dann ein Satz wie: „Oberflächen und
+      Dokumente nach <code>design-system.md</code>.“ Erst damit greift es von selbst.</div></label></div>
+  </div>
+</div>
+
+<div class="abschnitt">Teil C · Wissen, Claude Code, Kontext</div>
+
+<!-- ===================== PHASE 5 ===================== -->
+<div class="phase" data-p="5">
+  <div class="pkopf">
+    <div class="pnum">5</div>
+    <div><div class="ptitel">Wissen in drei Ebenen: global, Projekt, Themenchat</div>
+      <div class="pmeta">Claude vergisst zwischen zwei Chats alles, was nicht aufgeschrieben ist</div></div>
+    <div class="pzahl"></div><div class="pfeil">›</div>
+  </div>
+  <div class="pkoerper">
+    <div class="hinweis"><b>Das Prinzip:</b> Ein neuer Chat beginnt bei null. Was Claude trotzdem weiß,
+    steht in Dateien und Einstellungen, die automatisch mitgeladen werden. Sie pflegen also kein
+    Gedächtnis im Kopf des Modells, sondern drei Ebenen aus Text.</div>
+
+    <table class="tb">
+      <tr><th>Ebene</th><th>Was hinein gehört</th><th>Im Chat (claude.ai)</th><th>In Claude Code</th></tr>
+      <tr><td><b>Global</b></td><td>Wer Sie sind, Sprache, Arbeitsweise, Datenrahmen. Gilt immer.</td>
+        <td>Einstellungen → Instructions (Phase 3)</td>
+        <td><code>~/.claude/CLAUDE.md</code><br>Windows: <code>C:\Users\&lt;Name&gt;\.claude\CLAUDE.md</code></td></tr>
+      <tr><td><b>Projekt</b></td><td>Ziel, Technik, Regeln, Stand, nächster Schritt eines Vorhabens</td>
+        <td>ein Projekt mit Projektanweisungen und hochgeladenem Projektwissen</td>
+        <td><code>CLAUDE.md</code> im Projektordner</td></tr>
+      <tr><td><b>Themenchat</b></td><td>eine Aufgabe, ein Thema</td>
+        <td>ein Chat im Projekt</td>
+        <td>eine Sitzung im Projektordner</td></tr>
+    </table>
+
+    <div class="pkt"><input type="checkbox" id="a5-1"><label class="txt" for="a5-1">
+      <div class="t1">Arbeitsordner anlegen<span class="mark pflicht">Pflicht</span></div>
+      <div class="t2">Ein Wurzelordner, darunter je Welt ein Zweig, darunter je Thema ein Ordner mit eigener
+      <code>CLAUDE.md</code>. Legen Sie ihn nicht in einen Cloud-Sync-Ordner (OneDrive, Dropbox), dort
+      kommt es mit vielen kleinen Dateien zu Konflikten.</div>
+      <pre>KI-Arbeit/
+  CLAUDE.md             gilt für alles darunter
+  01_Privat/
+    &lt;thema&gt;/            CLAUDE.md, daten/, ergebnisse/
+  02_Beruf/
+    &lt;thema&gt;/            CLAUDE.md, sql/, doku/, testdaten/
+  99_Vorlagen/          Muster, Design-System</pre>
+      <div class="t2">Claude Code lädt die <code>CLAUDE.md</code> des Ordners, in dem Sie starten, und die
+      der Ordner darüber. Dateien in Unterordnern kommen dazu, sobald Claude dort arbeitet.</div></label></div>
+
+    <div class="pkt"><input type="checkbox" id="a5-2"><label class="txt" for="a5-2">
+      <div class="t1">Globale CLAUDE.md schreiben<span class="mark pflicht">Pflicht</span></div>
+      <div class="t2">Dieselben Inhalte wie die persönlichen Anweisungen aus Phase 3, ergänzt um Ihre
+      Standardregeln (Phase 10). Vorlage: <code>CLAUDE_Ebene1_Global.md</code> im Paket
+      <a href="dateien/claude-md-vorlagen.zip" download>claude-md-vorlagen.zip</a>. Die Datei liegt im
+      Benutzerordner unter <code>.claude</code>, nicht im Arbeitsordner.</div></label></div>
+
+    <div class="pkt"><input type="checkbox" id="a5-3"><label class="txt" for="a5-3">
+      <div class="t1">Je Projekt eine CLAUDE.md<span class="mark pflicht">Pflicht</span></div>
+      <div class="t2">Inhalt: Was ist das, wozu, welche Technik, welche Regeln, <b>Stand</b> und
+      <b>nächster Schritt</b>. Die erste Zeile ist der Datenrahmen aus Phase 0. In Claude Code erzeugt
+      der Befehl <code>/init</code> einen ersten Entwurf aus dem, was im Ordner liegt.</div>
+      <div class="hinweis"><b>Kurz halten.</b> Unter 200 Zeilen je Datei. Je länger die Datei, desto
+      schlechter hält sich Claude an einzelne Zeilen darin. Fachwissen, das nur manchmal gebraucht wird,
+      gehört in eigene Dateien oder in einen Skill (Phase 8), und die CLAUDE.md verweist nur darauf.</div></label></div>
+
+    <div class="pkt"><input type="checkbox" id="a5-4"><label class="txt" for="a5-4">
+      <div class="t1">Projekte in claude.ai anlegen<span class="mark opt">Optional</span></div>
+      <div class="t2">Wer viel im Chat arbeitet: je Welt ein Projekt (Privat, Beruf), mit Projektanweisung
+      und den wichtigsten Dateien als Projektwissen. Vorlagen:
+      <a href="dateien/projektvorlagen.zip" download>projektvorlagen.zip</a>. Eine <code>CLAUDE.md</code>
+      wirkt nur in Claude Code. Im Chat übernehmen Projektanweisung und Projektwissen diese Rolle.</div></label></div>
+
+    <div class="pkt"><input type="checkbox" id="a5-5"><label class="txt" for="a5-5">
+      <div class="t1">Die Schlussroutine einüben<span class="mark pflicht">Pflicht</span></div>
+      <div class="t2">Am Ende jeder Sitzung ein Satz an Claude: <i>„Trag Stand und nächsten Schritt in die
+      CLAUDE.md ein. Ersetze, was nicht mehr gilt.“</i> Dann den Chat schließen. Die nächste Sitzung
+      beginnt dort, wo diese aufgehört hat, ohne dass Sie etwas erklären müssen.</div>
+      <div class="hinweis">Claude Code führt zusätzlich ein eigenes Notizbuch je Projekt (Auto-Memory,
+      einsehbar mit <code>/memory</code>). Das ist nützlich, ersetzt die CLAUDE.md aber nicht: Es liegt
+      nur auf diesem einen Rechner, und Sie bestimmen nicht, was hineinkommt.</div></label></div>
+  </div>
+</div>
+
+<!-- ===================== PHASE 6 ===================== -->
+<div class="phase" data-p="6">
+  <div class="pkopf">
+    <div class="pnum">6</div>
+    <div><div class="ptitel">Claude Code starten: Desktop-App, VS Code oder Terminal</div>
+      <div class="pmeta">Drei Wege zum selben Werkzeug. Einer reicht für den Anfang.</div></div>
+    <div class="pzahl"></div><div class="pfeil">›</div>
+  </div>
+  <div class="pkoerper">
+    <table class="tb">
+      <tr><th>Weg</th><th>Passt, wenn</th><th>Installation</th></tr>
+      <tr><td><b>Desktop-App, Bereich Code</b></td><td>Sie anfangen oder kein Entwickler sind. Mehrere Sitzungen nebeneinander, alles mit der Maus.</td><td>nichts weiter, ist in der App aus Phase 2 enthalten</td></tr>
+      <tr><td><b>VS Code</b></td><td>Sie die Dateien neben dem Chat sehen und selbst bearbeiten wollen</td><td>VS Code plus Erweiterung „Claude Code“</td></tr>
+      <tr><td><b>Terminal</b></td><td>Sie ohnehin in der Kommandozeile arbeiten oder auf Servern</td><td>ein Befehl, siehe unten</td></tr>
+    </table>
+    <div class="hinweis">Alle drei nutzen dieselben <code>CLAUDE.md</code>-Dateien, dieselben Skills und
+    dasselbe Abo. Sie können jederzeit wechseln.</div>
+
+    <div class="pkt"><input type="checkbox" id="a6-1"><label class="txt" for="a6-1">
+      <div class="t1">Weg 1: erste Sitzung in der Desktop-App<span class="mark pflicht">Pflicht</span></div>
+      <div class="t2">App öffnen → Bereich <b>Code</b> → Umgebung <i>Local</i> → einen Themenordner aus
+      Phase 5 wählen → Modell wählen → den Berechtigungsmodus neben dem Eingabefeld ansehen (dazu gleich
+      mehr). Node.js oder ein Terminal brauchen Sie dafür nicht.</div></label></div>
+
+    <div class="pkt"><input type="checkbox" id="a6-2"><label class="txt" for="a6-2">
+      <div class="t1">Berechtigungsmodus bewusst wählen<span class="mark pflicht">Pflicht</span></div>
+      <table class="tb">
+        <tr><th>Modus</th><th>Was Claude ohne Rückfrage tut</th></tr>
+        <tr><td><b>Plan</b></td><td>nichts ändern. Claude liest, überlegt und legt einen Plan vor.</td></tr>
+        <tr><td><b>Manual</b></td><td>nur lesen. Jede Änderung und jeder Befehl wird einzeln zur Freigabe gezeigt.</td></tr>
+        <tr><td><b>Accept edits</b></td><td>Dateien ändern. Befehle fragt er weiter an.</td></tr>
+        <tr><td><b>Auto</b></td><td>Dateien ändern und Befehle ausführen. Ein Prüfmechanismus im Hintergrund hält riskante Aktionen an.</td></tr>
+      </table>
+      <div class="hinweis stop"><b>Für den Anfang:</b> Terminal und VS Code starten in aktuellen Versionen
+      im Modus <b>Auto</b>. Stellen Sie in den ersten Wochen auf <b>Plan</b> oder <b>Manual</b>, bis Sie
+      einschätzen können, was Claude tut. Umschalten mit Umschalt+Tab oder über den Modus-Wähler am
+      Eingabefeld.</div></label></div>
+
+    <div class="pkt"><input type="checkbox" id="a6-3"><label class="txt" for="a6-3">
+      <div class="t1">Weg 2: VS Code mit Erweiterung<span class="mark opt">Optional</span></div>
+      <div class="t2"><a href="https://code.visualstudio.com/" target="_blank" rel="noopener">code.visualstudio.com</a>
+      installieren (Version 1.94 oder neuer). Dann Erweiterungen öffnen, nach <b>Claude Code</b> suchen
+      (Herausgeber Anthropic), installieren. Den Projektordner mit „Ordner öffnen“ laden und das
+      Claude-Symbol anklicken.</div>
+      <div class="hinweis">Die Erweiterung bringt Claude Code für ihr eigenes Fenster mit. Den Befehl
+      <code>claude</code> im Terminal gibt es dadurch nicht, das ist Weg 3.</div></label></div>
+
+    <div class="pkt"><input type="checkbox" id="a6-4"><label class="txt" for="a6-4">
+      <div class="t1">Weg 3: Terminal<span class="mark opt">Optional</span></div>
+      <div class="t2"><b>Windows</b> (PowerShell, ohne Administratorrechte):</div>
+      <pre>irm https://claude.ai/install.ps1 | iex</pre>
+      <div class="t2"><b>macOS, Linux, WSL:</b></div>
+      <pre>curl -fsSL https://claude.ai/install.sh | bash</pre>
+      <div class="t2">Danach in den Projektordner wechseln und <code>claude</code> starten. Beim ersten
+      Mal öffnet sich die Anmeldung im Browser. Prüfen mit <code>claude --version</code> und
+      <code>claude doctor</code>. Node.js ist nicht nötig. Unter Windows lohnt sich zusätzlich
+      <a href="https://git-scm.com/download/win" target="_blank" rel="noopener">Git für Windows</a>, weil
+      Claude dann auch die üblichen Unix-Befehle benutzen kann.</div>
+      <div class="hinweis">Steht in Ihrer Umgebung eine Variable <code>ANTHROPIC_API_KEY</code>, fragt
+      Claude Code, ob es diesen Schlüssel benutzen soll. Mit Ja rechnen Sie nach Verbrauch ab statt über
+      das Abo. Wer nur das Abo nutzt, entfernt die Variable.</div></label></div>
+
+    <div class="pkt"><input type="checkbox" id="a6-5"><label class="txt" for="a6-5">
+      <div class="t1">Die Handvoll Befehle, die man wirklich braucht<span class="mark pflicht">Pflicht</span></div>
+      <table class="tb">
+        <tr><th>Befehl</th><th>Wirkung</th></tr>
+        <tr><td><code>/init</code></td><td>schreibt eine erste CLAUDE.md für den Ordner</td></tr>
+        <tr><td><code>/model</code></td><td>Modell wählen</td></tr>
+        <tr><td><code>/effort</code></td><td>Denkaufwand einstellen</td></tr>
+        <tr><td><code>/context</code></td><td>zeigt, wie voll das Kontextfenster ist</td></tr>
+        <tr><td><code>/clear</code></td><td>leert den Verlauf, neues Thema</td></tr>
+        <tr><td><code>/compact</code></td><td>fasst den Verlauf zusammen und macht Platz</td></tr>
+        <tr><td><code>/plugin</code></td><td>Skills und Erweiterungen installieren (Phase 8)</td></tr>
+        <tr><td><code>/mcp</code></td><td>Konnektoren verwalten (Phase 9)</td></tr>
+        <tr><td><code>/memory</code></td><td>CLAUDE.md-Dateien und Notizbuch öffnen</td></tr>
+      </table></label></div>
+
+    <div class="pkt"><input type="checkbox" id="a6-6"><label class="txt" for="a6-6">
+      <div class="t1">Wissen, was auf dem Rechner liegen bleibt<span class="mark opt">Optional</span></div>
+      <div class="t2">Claude Code speichert die Verläufe 30 Tage lang im Klartext unter
+      <code>.claude/projects</code> im Benutzerordner. Auf einem geteilten oder unverschlüsselten Rechner
+      ist das ein Punkt für den Datenrahmen.</div></label></div>
+  </div>
+</div>
+
+<!-- ===================== PHASE 7 ===================== -->
+<div class="phase" data-p="7">
+  <div class="pkopf">
+    <div class="pnum">7</div>
+    <div><div class="ptitel">Kontextfenster und Modellwahl</div>
+      <div class="pmeta">Warum lange Chats schwammig werden und welches Modell wofür taugt</div></div>
+    <div class="pzahl"></div><div class="pfeil">›</div>
+  </div>
+  <div class="pkoerper">
+    <div class="hinweis"><b>Das Kontextfenster</b> ist alles, was Claude in einer Sitzung gleichzeitig vor
+    Augen hat: Ihre Anweisungen, die CLAUDE.md, jede gelesene Datei, jede Ausgabe, der ganze bisherige
+    Verlauf. Die aktuellen Modelle fassen rund eine Million Token, das sind mehrere dicke Bücher. Voll
+    wird es trotzdem, und die Qualität sinkt schon vorher.</div>
+
+    <div class="pkt"><input type="checkbox" id="a7-1"><label class="txt" for="a7-1">
+      <div class="t1">Verstehen, warum es schwammig wird<span class="mark pflicht">Pflicht</span></div>
+      <div class="t2">Je mehr im Fenster steht, desto weniger Gewicht hat jede einzelne Zeile. Nach zwei
+      Stunden und drei Themenwechseln konkurriert Ihre Anweisung vom Anfang mit hundert Seiten Verlauf.
+      Das merken Sie daran, dass Claude Vorgaben vergisst, alte Fehler wiederholt, Dinge aus einem
+      früheren Thema einmischt oder allgemeiner antwortet als am Anfang.</div></label></div>
+
+    <div class="pkt"><input type="checkbox" id="a7-2"><label class="txt" for="a7-2">
+      <div class="t1">Ein Thema, ein Chat<span class="mark pflicht">Pflicht</span></div>
+      <div class="t2">Neues Thema heißt neue Sitzung, in Claude Code mit <code>/clear</code> oder einem
+      neuen Fenster. Vorher die Schlussroutine aus Phase 5: Stand in die CLAUDE.md. Was dort steht, ist
+      in der neuen Sitzung sofort wieder da. Was nur im alten Chat stand, ist weg.</div></label></div>
+
+    <div class="pkt"><input type="checkbox" id="a7-3"><label class="txt" for="a7-3">
+      <div class="t1">Füllstand im Blick behalten<span class="mark pflicht">Pflicht</span></div>
+      <div class="t2"><code>/context</code> zeigt, wie voll das Fenster ist und was den Platz belegt. Ist
+      die Aufgabe noch nicht fertig, hilft <code>/compact</code>: Claude fasst den Verlauf zusammen und
+      arbeitet mit der Zusammenfassung weiter. Dabei gehen Einzelheiten verloren. Bei einem vollen
+      Fenster komprimiert Claude Code von selbst.</div>
+      <div class="hinweis">Faustregel: Lieber früh sauber übergeben (Stand aufschreiben, neue Sitzung) als
+      spät komprimieren. Eine Übergabe bestimmen Sie, eine Zusammenfassung nicht.</div></label></div>
+
+    <div class="pkt"><input type="checkbox" id="a7-4"><label class="txt" for="a7-4">
+      <div class="t1">Kontext sparsam füllen<span class="mark opt">Optional</span></div>
+      <div class="t2">Keine ganzen Ordner „zur Sicherheit“ lesen lassen. Sagen Sie, welche Dateien
+      wichtig sind. Große Recherchen kann Claude Code an Unteragenten abgeben: Die lesen in einem eigenen
+      Fenster und liefern nur das Ergebnis zurück. Ein Satz genügt: „Lass das einen Unteragenten
+      recherchieren.“</div></label></div>
+
+    <div class="pkt"><input type="checkbox" id="a7-5"><label class="txt" for="a7-5">
+      <div class="t1">Modell passend wählen<span class="mark pflicht">Pflicht</span></div>
+      <table class="tb">
+        <tr><th>Modell (Stand 12/2026)</th><th>Stärke</th><th>Nehmen für</th></tr>
+        <tr><td><b>Haiku 5.5</b></td><td>schnell, sparsam</td><td>Sortieren, Umformatieren, einfache Fragen</td></tr>
+        <tr><td><b>Sonnet 5.5</b></td><td>der Allrounder</td><td>Texte, Auskünfte, Umsetzung nach klarem Plan</td></tr>
+        <tr><td><b>Opus 5.5</b></td><td>gründlich</td><td>Planung, Fehlersuche, schwierige Analysen. Voreinstellung in den bezahlten Tarifen.</td></tr>
+        <tr><td><b>Fable 5.2</b></td><td>das stärkste</td><td>die härtesten und längsten Aufgaben</td></tr>
+      </table>
+      <div class="t2">Umschalten mit <code>/model</code> oder über den Modell-Wähler am Eingabefeld. Die
+      stärkeren Modelle verbrauchen mehr vom Kontingent. Wer für jede Kleinigkeit das stärkste nimmt,
+      steht am Mittwoch am Wochenlimit.</div></label></div>
+
+    <div class="pkt"><input type="checkbox" id="a7-6"><label class="txt" for="a7-6">
+      <div class="t1">Denkaufwand einstellen<span class="mark opt">Optional</span></div>
+      <div class="t2"><code>/effort</code> regelt, wie lange Claude vor der Antwort nachdenkt: low, medium
+      (Voreinstellung), high, xhigh, max. Für Planung und knifflige Fehler hochstellen, für Routine
+      unten lassen. Mehr Aufwand kostet Zeit und Kontingent.</div></label></div>
+  </div>
+</div>
+
+<div class="abschnitt">Teil D · Skills, Konnektoren, Arbeitsregeln</div>
+
+<!-- ===================== PHASE 8 ===================== -->
+<div class="phase" data-p="8">
+  <div class="pkopf">
+    <div class="pnum">8</div>
+    <div><div class="ptitel">Skills und Plugins</div>
+      <div class="pmeta">Fachwissen und Arbeitsweisen, die Claude von selbst anwendet</div></div>
+    <div class="pzahl"></div><div class="pfeil">›</div>
+  </div>
+  <div class="pkoerper">
+    <div class="hinweis"><b>Was ein Skill ist:</b> ein Ordner mit einer Datei <code>SKILL.md</code>, darin
+    eine Beschreibung und eine Anleitung. Claude sieht ständig nur die Beschreibung und lädt die Anleitung
+    erst, wenn das Thema vorkommt. So belastet ein Skill den Kontext nur, wenn er gebraucht wird. Ein
+    <b>Plugin</b> ist ein Paket aus Skills, Befehlen und teils Konnektoren, das man als Ganzes
+    installiert.</div>
+
+    <div class="pkt"><input type="checkbox" id="a8-1"><label class="txt" for="a8-1">
+      <div class="t1">Die eingebauten Dokument-Skills kennen<span class="mark pflicht">Pflicht</span></div>
+      <div class="t2">Excel (xlsx), Word (docx), PowerPoint (pptx) und PDF sind eingebaut und greifen von
+      selbst, sobald der Schalter aus Phase 3 an ist. Verwalten unter <i>Customize</i> → <i>Skills</i>.</div></label></div>
+
+    <div class="pkt"><input type="checkbox" id="a8-2"><label class="txt" for="a8-2">
+      <div class="t1">In Claude Code den offiziellen Marketplace öffnen<span class="mark pflicht">Pflicht</span></div>
+      <div class="t2"><code>/plugin</code> eingeben (in VS Code <code>/plugins</code>). Der offizielle
+      Marketplace von Anthropic ist schon eingetragen. Dort nach Namen suchen und installieren.</div>
+      <div class="hinweis stop">Ein Plugin kann Code ausführen und Konnektoren mitbringen. Installieren
+      Sie nur aus dem offiziellen Marketplace oder aus Quellen, die Sie gelesen haben. Marketplaces von
+      Dritten sind fremde Software mit Zugriff auf Ihren Arbeitsordner.</div></label></div>
+
+    <div class="pkt"><input type="checkbox" id="a8-3"><label class="txt" for="a8-3">
+      <div class="t1">Grundausstattung installieren<span class="mark pflicht">Pflicht</span></div>
+      <div class="t2">Diese nutzen wir täglich. Die Namen so im Marketplace suchen; das Angebot ändert
+      sich, im Zweifel gilt, was dort steht.</div>
+      <table class="tb">
+        <tr><th>Aufgabe</th><th>Skill oder Plugin</th><th>Was es bringt</th></tr>
+        <tr><td>Neues Vorhaben</td><td><b>superpowers</b></td><td>Erst Anforderungen klären, dann Plan schreiben, dann in kleinen Schritten bauen. Enthält auch eine feste Methode für die Fehlersuche: erst Ursache finden, dann ändern.</td></tr>
+        <tr><td>Prüfen vor dem Übernehmen</td><td><b>code-review</b></td><td>Ein zweiter Durchgang liest die Änderung und meldet Fehler, bevor sie in den Bestand kommen.</td></tr>
+        <tr><td>Oberflächen, HTML, UX/UI</td><td><b>frontend-design</b></td><td>Gestaltet mit Absicht statt mit der Standardoptik. Zusammen mit dem Design-System aus Phase 4.</td></tr>
+        <tr><td>Aktuelle Doku statt Raten</td><td><b>context7</b></td><td>Holt die geltende Dokumentation einer Bibliothek, statt aus dem Gedächtnis zu antworten.</td></tr>
+        <tr><td>Im Browser testen</td><td><b>playwright</b></td><td>Öffnet die gebaute Seite, klickt sie durch und macht Bildschirmfotos.</td></tr>
+        <tr><td>Sicherheit</td><td><b>security-guidance</b></td><td>Achtet beim Schreiben auf Anmeldung, Eingaben, Geheimnisse.</td></tr>
+        <tr><td>Eigene Skills bauen</td><td><b>skill-creator</b></td><td>Führt durch das Schreiben eines eigenen Skills.</td></tr>
+      </table></label></div>
+
+    <div class="pkt"><input type="checkbox" id="a8-4"><label class="txt" for="a8-4">
+      <div class="t1">Recherche: Websuche richtig einsetzen<span class="mark pflicht">Pflicht</span></div>
+      <div class="t2">Die Websuche ist eingebaut, im Chat wie in Claude Code. Für gründliche Fragen gibt
+      es im Chat den Recherche-Modus, der viele Quellen liest und einen Bericht mit Belegen schreibt.
+      Verlangen Sie bei Fakten immer Quellen und öffnen Sie die wichtigste selbst. Preise, Fristen,
+      Rechtliches und Versionsnummern nie ungeprüft übernehmen.</div></label></div>
+
+    <div class="pkt"><input type="checkbox" id="a8-5"><label class="txt" for="a8-5">
+      <div class="t1">Texte ohne KI-Tonfall<span class="mark opt">Optional</span></div>
+      <div class="t2">Für Texte, die ein Mensch lesen soll, gibt es Skills, die typische KI-Muster
+      entfernen (frei verfügbar zum Beispiel <code>humanizer</code>; ein Skill von Dritten, vor der
+      Übernahme lesen). Die wichtigsten Regeln stehen in Phase 10 und wirken auch ohne Skill, wenn sie in
+      der globalen CLAUDE.md stehen.</div></label></div>
+
+    <div class="pkt"><input type="checkbox" id="a8-6"><label class="txt" for="a8-6">
+      <div class="t1">Eigene Skills ablegen<span class="mark opt">Optional</span></div>
+      <div class="t2"><b>Claude Code:</b> Ordner unter <code>.claude/skills/&lt;name&gt;/SKILL.md</code> im
+      Benutzerordner (gilt überall) oder im Projektordner (gilt nur dort).
+      <b>Chat und Cowork:</b> <i>Customize</i> → <i>Skills</i> → <b>+</b> → <i>Upload a skill</i>, als
+      ZIP mit dem Skill-Ordner an oberster Stelle. Die beiden Bestände sind getrennt: Was Sie im Chat
+      hochladen, kennt Claude Code nicht, und umgekehrt.</div>
+      <div class="t2">Zwölf neutrale Fach-Skills zum Anpassen liegen im Paket
+      <a href="dateien/skills.zip" download>skills.zip</a>, darunter SQL- und DAX-Hausstil,
+      Berechtigungs-Audit, Testdaten, Fehlersuche und Dokumentation.</div></label></div>
+  </div>
+</div>
+
+<!-- ===================== PHASE 9 ===================== -->
+<div class="phase" data-p="9">
+  <div class="pkopf">
+    <div class="pnum">9</div>
+    <div><div class="ptitel">Konnektoren verbinden</div>
+      <div class="pmeta">So viele wie nötig, so wenige wie möglich, jeder mit klarem Zweck</div></div>
+    <div class="pzahl"></div><div class="pfeil">›</div>
+  </div>
+  <div class="pkoerper">
+    <div class="hinweis"><b>Was ein Konnektor ist:</b> eine Verbindung zu einem anderen Dienst, über die
+    Claude dort lesen und handeln kann: Postfach, Kalender, Dateiablage, Browser, Bildgenerator. Technisch
+    heißt das MCP. Ein Skill bringt Claude etwas bei, ein Konnektor gibt ihm Zugriff.</div>
+
+    <div class="pkt"><input type="checkbox" id="a9-1"><label class="txt" for="a9-1">
+      <div class="t1">Wissen, wo man sie einrichtet<span class="mark pflicht">Pflicht</span></div>
+      <div class="t2"><b>Chat, Cowork und der Bereich Code der App:</b> <i>Customize</i> →
+      <i>Connectors</i>, oder das <b>+</b> am Eingabefeld → <i>Add connectors</i>.
+      <b>Terminal:</b> <code>claude mcp add --transport http &lt;name&gt; &lt;url&gt;</code>, verwalten mit
+      <code>/mcp</code>.</div></label></div>
+
+    <div class="pkt"><input type="checkbox" id="a9-2"><label class="txt" for="a9-2">
+      <div class="t1">Die Prüffragen vor jedem Konnektor<span class="mark pflicht">Pflicht</span></div>
+      <div class="t2">Wozu genau? Welche Daten werden erreichbar? Lesend oder schreibend? Wer hat es
+      freigegeben? Wie nehme ich ihn wieder weg? Wer eine Frage nicht beantworten kann, verbindet noch
+      nicht. Vorlage: <a href="dateien/konnektoren-checkliste.md" download>konnektoren-checkliste.md</a></div>
+      <div class="hinweis stop">Alles, was ein Konnektor liest, landet im Chat und damit bei Anthropic.
+      Ein Postfach mit Kundenmails an ein privates Einzelabo zu hängen, ist genau der Fall aus Phase 0.
+      Außerdem kann ein gelesener Text versteckte Anweisungen enthalten. Lassen Sie Claude deshalb nichts
+      versenden, löschen oder bezahlen, ohne dass Sie es vorher gesehen haben.</div></label></div>
+
+    <div class="pkt"><input type="checkbox" id="a9-3"><label class="txt" for="a9-3">
+      <div class="t1">Die üblichen Konnektoren<span class="mark opt">Optional</span></div>
+      <table class="tb">
+        <tr><th>Konnektor</th><th>Wofür</th><th>Zu beachten</th></tr>
+        <tr><td><b>Google</b> (Gmail, Kalender, Drive)</td><td>Mails suchen, Entwürfe schreiben, Termine, Dateien finden</td><td>für die private Seite. Entwürfe statt Senden.</td></tr>
+        <tr><td><b>Microsoft 365</b></td><td>Outlook, OneDrive, SharePoint, Teams</td><td>Private Microsoft-Konten gehen in den Einzeltarifen ohne Administrator. Ein Geschäftskonto braucht die einmalige Zustimmung eines globalen Administrators in Entra.</td></tr>
+        <tr><td><b>Claude in Chrome</b></td><td>Seiten lesen, klicken, Formulare ausfüllen</td><td>Erweiterung aus dem Chrome Web Store, Freigabe je Website. Claude handelt mit den Rechten des angemeldeten Menschen.</td></tr>
+        <tr><td><b>GitHub</b></td><td>Code sichern, Änderungen nachvollziehen</td><td>erst, wenn Sie mit Versionen arbeiten</td></tr>
+        <tr><td><b>Higgsfield</b></td><td>Bilder und Videoclips erzeugen</td><td>nur anbinden, wenn wirklich Bild- oder Videomaterial entstehen soll. Rechnet über eigenes Guthaben ab, nicht über das Claude-Abo. Vor dem Erzeugen die Kosten nennen lassen.</td></tr>
+      </table></label></div>
+
+    <div class="pkt"><input type="checkbox" id="a9-4"><label class="txt" for="a9-4">
+      <div class="t1">Fachsysteme anbinden<span class="mark spaeter">Später</span></div>
+      <div class="t2">Datenbanken, Power BI, Warenwirtschaft: Das ist der Punkt, an dem aus „Werkzeug
+      ausprobieren“ ein genehmigungspflichtiges Vorhaben wird. Vorher lässt sich alles Fachliche an
+      exportierten Metadaten und erfundenen Daten erledigen, und das ist der empfohlene Einstieg.</div></label></div>
+
+    <div class="pkt"><input type="checkbox" id="a9-5"><label class="txt" for="a9-5">
+      <div class="t1">Liste führen<span class="mark pflicht">Pflicht</span></div>
+      <div class="t2">Festhalten, was verbunden ist, warum, und wer es freigegeben hat. Was drei Monate
+      ungenutzt bleibt, wird getrennt.</div></label></div>
+  </div>
+</div>
+
+<!-- ===================== PHASE 10 ===================== -->
+<div class="phase" data-p="10">
+  <div class="pkopf">
+    <div class="pnum">10</div>
+    <div><div class="ptitel">Arbeitsregeln: sauber arbeiten, kein KI-Einheitsbrei</div>
+      <div class="pmeta">Die Standardregeln, die in die globale CLAUDE.md gehören</div></div>
+    <div class="pzahl"></div><div class="pfeil">›</div>
+  </div>
+  <div class="pkoerper">
+    <div class="hinweis">Claude liefert ohne Vorgaben das Wahrscheinlichste: gefällige Texte, die
+    Standardoptik, Code, der plausibel aussieht. Gute Ergebnisse entstehen, wenn Sie sagen, wie gearbeitet
+    wird, und das Ergebnis prüfen lassen. Die folgenden Regeln schreiben Sie einmal in die globale
+    CLAUDE.md, danach gelten sie in jeder Sitzung.</div>
+
+    <div class="pkt"><input type="checkbox" id="a10-1"><label class="txt" for="a10-1">
+      <div class="t1">Erst planen, dann bauen<span class="mark pflicht">Pflicht</span></div>
+      <div class="t2">Bei allem, was über eine Kleinigkeit hinausgeht: Modus <b>Plan</b>, Plan lesen,
+      nachfragen, dann freigeben. Ein Plan nennt die betroffenen Dateien und woran man erkennt, dass es
+      fertig ist. Zehn Minuten Plan ersparen eine Stunde Aufräumen.</div></label></div>
+
+    <div class="pkt"><input type="checkbox" id="a10-2"><label class="txt" for="a10-2">
+      <div class="t1">Nachfragen statt raten, belegen statt behaupten<span class="mark pflicht">Pflicht</span></div>
+      <div class="t2">In die CLAUDE.md: <i>„Wenn etwas unklar ist, frag nach. Rate nicht. Kennzeichne
+      Annahmen. Sag, was du geprüft hast und was nicht.“</i> Und: <i>„Widersprich mir, wenn etwas fachlich
+      oder rechtlich nicht stimmt.“</i> Ohne diese Sätze bekommen Sie höfliche Zustimmung.</div></label></div>
+
+    <div class="pkt"><input type="checkbox" id="a10-3"><label class="txt" for="a10-3">
+      <div class="t1">Kleine Änderungen, nichts Ungefragtes<span class="mark pflicht">Pflicht</span></div>
+      <div class="t2"><i>„Ändere nur, was zur Aufgabe gehört. Kein Umbau nebenbei, keine Funktionen auf
+      Vorrat. Die einfachste Lösung, die funktioniert.“</i> Sonst wächst jede Aufgabe, und Sie können das
+      Ergebnis nicht mehr überblicken.</div></label></div>
+
+    <div class="pkt"><input type="checkbox" id="a10-4"><label class="txt" for="a10-4">
+      <div class="t1">„Fertig“ heißt geprüft<span class="mark pflicht">Pflicht</span></div>
+      <div class="t2">Lassen Sie sich zeigen, dass es läuft: Test ausgeführt, Seite im Browser geöffnet,
+      Zahl nachgerechnet. Danach ein Review mit dem Skill <code>code-review</code>, am besten in einer
+      frischen Sitzung, die den Entstehungsweg nicht kennt. Wer etwas gebaut hat, übersieht die eigenen
+      Fehler. Das gilt für Claude wie für Menschen.</div></label></div>
+
+    <div class="pkt"><input type="checkbox" id="a10-5"><label class="txt" for="a10-5">
+      <div class="t1">Texte, die nicht nach KI klingen<span class="mark pflicht">Pflicht</span></div>
+      <div class="t2">In die CLAUDE.md:</div>
+      <pre>Schreibstil: direkt und konkret, eigene Position.
+Keine Floskeln ("Gerne!", "Großartige Frage"), keine Werbesprache,
+kein Aufblähen ("spielt eine entscheidende Rolle"), keine Emojis.
+Keine Dreierlisten aus Gewohnheit, kein Fazit-Absatz, sparsam mit
+Gedankenstrichen und Fettdruck. Zahlen und Namen statt Adjektive.
+Nichts erfinden: keine Belege, Zitate oder Zahlen ohne Quelle.</pre></label></div>
+
+    <div class="pkt"><input type="checkbox" id="a10-6"><label class="txt" for="a10-6">
+      <div class="t1">Oberflächen mit Absicht<span class="mark opt">Optional</span></div>
+      <div class="t2">Für HTML, Dashboards und Apps: Design-System aus Phase 4 vorgeben, Skill
+      <code>frontend-design</code> nutzen, das Ergebnis im Browser am Handy und am Desktop ansehen
+      lassen. Typische Zeichen für ungeprüfte KI-Oberflächen sind lila Farbverläufe, überall gleiche
+      Karten mit Schatten, Emojis als Symbole und Text, der am Handy überläuft.</div></label></div>
+
+    <div class="pkt"><input type="checkbox" id="a10-7"><label class="txt" for="a10-7">
+      <div class="t1">Sicherheit und Sicherung<span class="mark pflicht">Pflicht</span></div>
+      <div class="t2">Zugangsdaten nie im Code oder im Chat, sondern in einer Datei <code>.env</code>
+      außerhalb der Versionsverwaltung. Nichts an Produktivsystemen ohne Ihre ausdrückliche Freigabe.
+      Und: Arbeiten Sie mit Git oder wenigstens mit einer Kopie. Claude ändert Dateien wirklich, ein
+      „Rückgängig“ für alles gibt es nur, wenn Sie vorher gesichert haben.</div></label></div>
+  </div>
+</div>
+
+<div class="abschnitt">Teil E · Ankommen</div>
+
+<!-- ===================== PHASE 11 ===================== -->
+<div class="phase" data-p="11">
+  <div class="pkopf">
+    <div class="pnum">11</div>
+    <div><div class="ptitel">Mobil einrichten</div>
+      <div class="pmeta">Diktieren unterwegs, nachlesen am Schreibtisch</div></div>
+    <div class="pzahl"></div><div class="pfeil">›</div>
+  </div>
+  <div class="pkoerper">
+    <div class="pkt"><input type="checkbox" id="a11-1"><label class="txt" for="a11-1">
+      <div class="t1">App auf dem Telefon installieren<span class="mark opt">Optional</span></div>
+      <div class="t2">App Store oder Play Store, mit demselben Konto anmelden. Projekte, Gedächtnis und
+      Verlauf sind sofort da. Lokale Dateien auf Ihrem Rechner erreicht das Telefon nicht.</div></label></div>
+
+    <div class="pkt"><input type="checkbox" id="a11-2"><label class="txt" for="a11-2">
+      <div class="t1">Diktieren ausprobieren<span class="mark opt">Optional</span></div>
+      <div class="t2">Gedanken unterwegs einsprechen und am Schreibtisch weiterverarbeiten. Auch am
+      Rechner lohnt sich Diktieren: Eine gesprochene Aufgabe ist meist ausführlicher als eine getippte,
+      und ausführliche Aufgaben bringen bessere Ergebnisse.</div></label></div>
+  </div>
+</div>
+
+<!-- ===================== PHASE 12 ===================== -->
+<div class="phase" data-p="12">
+  <div class="pkopf">
+    <div class="pnum">12</div>
+    <div><div class="ptitel">Erste Woche: an echten Aufgaben üben</div>
+      <div class="pmeta">Die eigene Arbeit statt Tutorials</div></div>
+    <div class="pzahl"></div><div class="pfeil">›</div>
+  </div>
+  <div class="pkoerper">
+    <div class="hinweis">Alle Übungen kommen ohne Echtdaten aus. Struktur, Metadaten und erfundene Werte
+    reichen.</div>
+
+    <div class="pkt"><input type="checkbox" id="a12-1"><label class="txt" for="a12-1">
+      <div class="t1">Übung 1: Etwas Geerbtes erklären lassen</div>
+      <div class="t2">Ein Skript, eine Formel oder eine Abfrage, die Sie übernommen haben, in den
+      Projektordner legen und fragen: „Erklär mir das in normalem Deutsch, mit den Fallstricken.“ Das
+      Ergebnis als Doku-Datei speichern lassen.</div></label></div>
+
+    <div class="pkt"><input type="checkbox" id="a12-2"><label class="txt" for="a12-2">
+      <div class="t1">Übung 2: Planen, bevor gebaut wird</div>
+      <div class="t2">Eine kleine Aufgabe im Modus Plan stellen. Den Plan lesen, zwei Rückfragen stellen,
+      dann freigeben. Achten Sie darauf, was der Plan besser macht als Ihr erster Satz.</div></label></div>
+
+    <div class="pkt"><input type="checkbox" id="a12-3"><label class="txt" for="a12-3">
+      <div class="t1">Übung 3: Testdaten erzeugen lassen</div>
+      <div class="t2">Nicht die Daten selbst, sondern <b>das Skript</b>, das sie erzeugt. Das ist
+      wiederholbar und prüfbar.</div></label></div>
+
+    <div class="pkt"><input type="checkbox" id="a12-4"><label class="txt" for="a12-4">
+      <div class="t1">Übung 4: Eine kleine Oberfläche im eigenen Design</div>
+      <div class="t2">Eine Übersicht als einzelne HTML-Datei bauen lassen, nach dem Design-System aus
+      Phase 4. Danach im Browser ansehen und ein Review anfordern. Zeigt sofort, ob Phase 4 und Phase 10
+      sitzen.</div></label></div>
+
+    <div class="pkt"><input type="checkbox" id="a12-5"><label class="txt" for="a12-5">
+      <div class="t1">Übung 5: Übergabe üben</div>
+      <div class="t2">Mitten in einer Aufgabe die Schlussroutine ausführen, <code>/clear</code>, und in
+      der neuen Sitzung nur schreiben: „Mach weiter.“ Findet Claude den Faden, ist Ihre CLAUDE.md gut.
+      Wenn nicht, wissen Sie, was fehlt.</div></label></div>
+
+    <div class="pkt"><input type="checkbox" id="a12-6"><label class="txt" for="a12-6">
+      <div class="t1">Übung 6: Einen eigenen Skill schreiben</div>
+      <div class="t2">Eine Hausregel, die Sie ständig erklären, einmal als <code>SKILL.md</code>
+      festhalten, mit Hilfe von <code>skill-creator</code>. Ab dann wendet Claude sie von selbst an.</div></label></div>
+  </div>
+</div>
+
+<!-- ===================== PHASE 13 ===================== -->
+<div class="phase" data-p="13">
+  <div class="pkopf">
+    <div class="pnum">13</div>
+    <div><div class="ptitel">Abschluss und Übergabe</div>
+      <div class="pmeta">Was steht, was fehlt, wie es weitergeht</div></div>
+    <div class="pzahl"></div><div class="pfeil">›</div>
+  </div>
+  <div class="pkoerper">
+    <div class="pkt"><input type="checkbox" id="a13-1"><label class="txt" for="a13-1">
+      <div class="t1">Stand festhalten<span class="mark pflicht">Pflicht</span></div>
+      <div class="t2">Diese Seite ausdrucken oder als PDF sichern. Offene Punkte mit Begründung notieren,
+      etwa: Microsoft 365 wartet auf die Administratorfreigabe.</div></label></div>
+
+    <div class="pkt"><input type="checkbox" id="a13-2"><label class="txt" for="a13-2">
+      <div class="t1">Nutzung nach zwei bis drei Wochen prüfen<span class="mark pflicht">Pflicht</span></div>
+      <div class="t2">Stoßen Sie regelmäßig an Nutzungsgrenzen, prüfen Sie zuerst die Modellwahl aus
+      Phase 7. Erst danach ist die höhere Abostufe die Antwort.</div></label></div>
+
+    <div class="pkt"><input type="checkbox" id="a13-3"><label class="txt" for="a13-3">
+      <div class="t1">Tarif und Datenrahmen noch einmal abgleichen<span class="mark pflicht">Pflicht</span></div>
+      <div class="t2">Hat sich in der Praxis gezeigt, dass Sie doch mit Kunden- oder Mitarbeiterdaten
+      arbeiten wollen? Dann ist jetzt der Zeitpunkt für den Wechsel in einen Team-Tarif mit AVV, nicht
+      für eine stille Ausnahme.</div></label></div>
+
+    <div class="pkt"><input type="checkbox" id="a13-4"><label class="txt" for="a13-4">
+      <div class="t1">Folgetermin vereinbaren<span class="mark opt">Optional</span></div>
+      <div class="t2">Ein kurzer Termin nach zwei Wochen bringt mehr als drei Stunden Schulung am ersten
+      Tag. Bis dahin sind die echten Fragen entstanden.</div></label></div>
+  </div>
+</div>
+
+<div class="abschnitt" id="material">Material</div>
+
+<div class="dl">
+  <h2>Material zum Herunterladen</h2>
+  <p style="margin:0;color:var(--muted)">Textbausteine zum Kopieren, Vorlagen für die CLAUDE.md in drei
+  Ebenen, zwei Projektvorlagen, zwölf neutrale Fach-Skills und die Konnektoren-Checkliste.</p>
+  <p><a class="dlhaupt" href="dateien/grundke-it-ki-arbeitsplatz-arbeitsbuch.zip" download>Komplettes Paket herunterladen (ZIP)</a></p>
+
+  <div class="dlgrid">
+    <a class="dlk" href="dateien/persoenliche-anweisungen.md" download>
+      <b>Persönliche Anweisungen</b>
+      <span>Vorlage für die kontoweiten Anweisungen, Phase 3</span>
+      <em>Markdown</em></a>
+    <a class="dlk" href="dateien/claude-md-vorlagen.zip" download>
+      <b>CLAUDE.md in drei Ebenen</b>
+      <span>Global, Projekt, Baustein, Phase 5</span>
+      <em>Markdown</em></a>
+    <a class="dlk" href="dateien/projektvorlagen.zip" download>
+      <b>Projektvorlagen</b>
+      <span>Privat und Beruf, je Anweisung und CLAUDE.md, Phase 5</span>
+      <em>ZIP</em></a>
+    <a class="dlk" href="dateien/skills.zip" download>
+      <b>Zwölf Fach-Skills</b>
+      <span>Neutral, zum Anpassen, Phase 8</span>
+      <em>ZIP</em></a>
+    <a class="dlk" href="dateien/konnektoren-checkliste.md" download>
+      <b>Konnektoren-Checkliste</b>
+      <span>Nachweis, was verbunden ist und wer freigegeben hat, Phase 9</span>
+      <em>Markdown</em></a>
+    <a class="dlk" href="dateien/anleitungen.zip" download>
+      <b>Langfassungen</b>
+      <span>Elf Anleitungen inklusive Lernkarten und Datenschutz</span>
+      <em>ZIP</em></a>
+  </div>
+</div>
+
+<div class="intro">
+  <h2>Wenn etwas klemmt</h2>
+  <p><b>Claude vergisst Vorgaben oder wird ungenau:</b> Das Kontextfenster ist voll oder das Thema hat
+  gewechselt. Stand aufschreiben lassen, neue Sitzung (Phase 7).</p>
+  <p><b>Skills greifen im Chat nicht, keine Dateien:</b> Der Schalter zum Erzeugen von Dateien ist aus
+  (Phase 3).</p>
+  <p><b>Claude ändert Dateien, ohne zu fragen:</b> Der Berechtigungsmodus steht auf Auto. Auf Plan oder
+  Manual stellen (Phase 6).</p>
+  <p><b>Abrechnung nach Verbrauch statt über das Abo:</b> In der Umgebung steht ein
+  <code>ANTHROPIC_API_KEY</code> (Phase 6).</p>
+  <p><b>Das Wochenlimit ist früh erreicht:</b> Für Routine ein kleineres Modell nehmen (Phase 7).</p>
+  <p>Alles andere: Melden Sie sich. Rückmeldungen fließen in die nächste Fassung dieses Arbeitsbuchs ein.</p>
+</div>
+
+<footer>
+  <div class="fz">
+    <div>
+      <b>Grundke IT-Service</b><br>
+      IT-Betreuung und KI-Anwendungen für kleine und mittlere Unternehmen<br>
+      <a href="https://grundke-it.de">grundke-it.de</a>
+    </div>
+    <div>
+      <a href="https://grundke-it.de/kontakt/">Kontakt</a> ·
+      <a href="https://grundke-it.de/impressum/">Impressum</a> ·
+      <a href="https://grundke-it.de/datenschutz/">Datenschutz</a>
+    </div>
+  </div>
+  <div class="ver">CI 2026.01 · Grundke IT-Service · KI-Arbeitsplatz-Arbeitsbuch v2.0.0 · Stand 2026-12-07</div>
+</footer>
+</div>
+
+<script src="/ki-arbeitsplatz-onboarding-kit/arbeitsbuch.js" defer></script>
+</body>
+</html>
