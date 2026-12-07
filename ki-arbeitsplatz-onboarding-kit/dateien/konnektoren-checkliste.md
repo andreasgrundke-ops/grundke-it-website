@@ -3,7 +3,7 @@
 Auszufüllen beim Einrichten. Zweck: jederzeit belegen können, was verbunden ist, warum, und wer es
 freigegeben hat. Diese Liste zu haben, bevor die IT danach fragt, macht den Unterschied.
 
-**Person:** [Name] · **Konto:** [Mailadresse] · **Plan:** [Pro / Max / Team] · **Stand:** [Datum]
+**Person:** [Name] · **Konto:** [Mailadresse] · **Plan:** [Pro / Max / Ultra / Team] · **Stand:** [Datum]
 
 ---
 
@@ -20,7 +20,7 @@ freigegeben hat. Diese Liste zu haben, bevor die IT danach fragt, macht den Unte
 
 | Konnektor | Warum nicht | Wiedervorlage |
 |---|---|---|
-| Microsoft 365 | Administratorzustimmung im Tenant nicht erteilt | [Datum] |
+| Microsoft 365 (Geschäftskonto) | Administratorzustimmung im Tenant nicht erteilt | [Datum] |
 | Power BI / Fabric | Vorabversion, Freigabe der Plattformadministration erforderlich | [Datum] |
 | | | |
 
@@ -56,4 +56,4 @@ Datum der letzten Durchsicht: ____________
 
 ---
 
-*CI 2026.01 · Grundke IT-Service · [grundke-it.de](https://grundke-it.de) · Arbeitsbuch v1.1.1*
+*CI 2026.01 · Grundke IT-Service · [grundke-it.de](https://grundke-it.de) · Arbeitsbuch v2.0.0*

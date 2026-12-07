@@ -157,10 +157,12 @@
  *                        RUNTIME_CACHE v49.
  *   2.3.4 / 2026-11-17 — /empfehlungen/: Dell-Notebook neu, Link zum USB-Kabel repariert;
  *                        RUNTIME_CACHE v50.
+ *   2.3.5 / 2026-12-07 — /ki-arbeitsplatz-onboarding-kit/: Arbeitsbuch 2.0.0 (unverlinkte Seite);
+ *                        RUNTIME_CACHE v51.
  */
 
-const CACHE_NAME    = 'grundke-it-v2.3.4';
-const RUNTIME_CACHE = 'grundke-it-runtime-v50';
+const CACHE_NAME    = 'grundke-it-v2.3.5';
+const RUNTIME_CACHE = 'grundke-it-runtime-v51';
 const ASSET_VER     = '2026.11.b';   // muss ASSET_VER im Generator entsprechen
 
 /* Pre-Cache: minimaler Kern fuer Offline-First-Boot */

@@ -43,7 +43,7 @@ die Dateien sind also auch ueber github.com sichtbar. Deshalb dort nur Material,
 unbedenklich ist: keine Kundennamen, keine Projektdaten, keine internen Notizen.
 
 `/ki-arbeitsplatz-onboarding-kit/` ist das Arbeitsbuch zum Onboarding neuer Claude-Nutzer
-(zwoelf Phasen, abhakbar, Fortschritt im localStorage des Besuchers). Downloads liegen unter
+(vierzehn Phasen, abhakbar, Fortschritt im localStorage des Besuchers). Downloads liegen unter
 `ki-arbeitsplatz-onboarding-kit/dateien/`. Die URL bleibt **ohne Versionsnummer** stabil; die
 Version steht nur in der Fusszeile, damit sich der Link jederzeit weitergeben laesst und Aenderungen
 ohne neue URL moeglich sind. Nicht in den Pre-Cache von `sw.js` aufnehmen.
@@ -98,7 +98,10 @@ geaendert hat, nicht wegen eines neuen Footer-Links.
 - **Release 2.3.4 (17.11.2026):** /empfehlungen/ mit Karte Dell 16 (Anker `#notebook`, Partnerlink mit Tag), toter Kurzlink
   zum USB-Kabel durch Direktlink ersetzt, Produkttexte gekuerzt (Laengenbudget 390 px bei 7.858 von 8.000). Amazon-Empfehlungen
   fuer Kunden kommen immer zuerst hierher, die Mail verlinkt nur die Seite (Gehirn-Regel amazon-partnerlinks-ueber-empfehlungsseite).
-- **Versionen jetzt (Release 2.3.4):** `sw.js` `CACHE_NAME` `grundke-it-v2.3.4`, `RUNTIME_CACHE` `grundke-it-runtime-v50`,
+- **Release 2.3.5 (07.12.2026):** `/ki-arbeitsplatz-onboarding-kit/` Arbeitsbuch 2.0.0 (vierzehn Phasen, Windows und
+  Desktop-App zuerst, Kontextfenster, Modellwahl, Skills, Konnektoren; Speicherschluessel `onb_v2_`). Der Zweig
+  `feat/fernwartung-android` trug dieselbe Nummer und bekommt beim Ausrollen 2.3.6.
+- **Versionen jetzt (Release 2.3.5):** `sw.js` `CACHE_NAME` `grundke-it-v2.3.5`, `RUNTIME_CACHE` `grundke-it-runtime-v51`,
   `ASSET_VER` 2026.11.b, `SITE_VERSION` 2.3.4 (Fuss "Version x.y.z · Stand TT.MM.JJJJ" aus dem Generator).
   `SITE_VERSION` bei jedem Release mit dem `CACHE_NAME`-Suffix gleichziehen, `check_static.py` prueft das.
   `check_static.py --ci` laeuft im Deploy und stoppt ihn bei Fehlern.

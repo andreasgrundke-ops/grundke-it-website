@@ -1,6 +1,7 @@
 # Persönliche Anweisungen — Vorlage
 
-Gehört in: **Einstellungen → Instructions for Claude** (Initialen unten links).
+Gehört in: **Einstellungen → Your Claude → Instructions** (Initialen unten links; in älteren Ansichten
+„Account“ oder „Profile“). Für Claude Code denselben Text in die globale `CLAUDE.md` übernehmen.
 Gilt kontoweit, in jedem Chat, in jedem Projekt, auch am Telefon.
 
 Eckige Klammern ersetzen, den Rest stehen lassen. Lieber knapp und wahr als lang und geraten.
@@ -84,4 +85,4 @@ danach jeden Tag.
 
 ---
 
-*CI 2026.01 · Grundke IT-Service · [grundke-it.de](https://grundke-it.de) · Arbeitsbuch v1.1.1*
+*CI 2026.01 · Grundke IT-Service · [grundke-it.de](https://grundke-it.de) · Arbeitsbuch v2.0.0*
