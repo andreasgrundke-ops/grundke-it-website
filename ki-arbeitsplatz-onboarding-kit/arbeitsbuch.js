@@ -4,7 +4,7 @@
  * Bewusst nicht im Pre-Cache von sw.js (Seite ist unverlinkt).
  */
 (function(){
-  var SP='onb_v1_';
+  var SP='onb_v2_'; // v2: neue Phasen und Punkte, alte Haken passen nicht mehr
   var kaesten=[].slice.call(document.querySelectorAll('.pkt input[type=checkbox]'));
   var phasen=[].slice.call(document.querySelectorAll('.phase'));
   var nurOffen=false;
