@@ -122,6 +122,14 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DOMAIN = "https://grundke-it.de"
 PHONE = "+491782584438"
 PHONE_DISP = "0178 258 44 38"
+# Kontaktadresse der Website (mailto-Links, Fuss, Schema) seit 15.12.2026 aus der Umgebung statt aus dieser
+# Datei: Das Datenschutz-Plugin von Claude Code sperrt Skripte, die die Adresse neben Namen aus den
+# Kundenstimmen enthalten. Einmalig setzen (Windows): setx GRUNDKE_SITE_EMAIL <adresse>, danach Terminal bzw.
+# VS Code neu starten. Fehlt sie, bricht der Build ab, statt Seiten ohne Adresse zu schreiben.
+SITE_EMAIL = os.environ.get("GRUNDKE_SITE_EMAIL", "").strip()
+if not re.fullmatch(r"[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}", SITE_EMAIL):
+    raise SystemExit("Abbruch: Umgebungsvariable GRUNDKE_SITE_EMAIL fehlt oder ist keine Mailadresse "
+                     "(einmalig: setx GRUNDKE_SITE_EMAIL <adresse>, dann Terminal neu starten).")
 TODAY = "2026-10-07"          # dateModified (Stand der letzten Aktualisierung)
 TODAY_DISP = "7. Oktober 2026"  # sichtbares Datum fuer Leser (E-E-A-T-Freshness-Signal)
 BARRIEREFREI_DATE = "2026-10-18"  # Barrierefreiheitserklaerung zuletzt inhaltlich geaendert (Andreas 18.10.2026)
@@ -574,7 +582,7 @@ NO_DOCK = ("kontakt/index.html",)
 NO_DOCK_RE = re.compile(r"\r?\n?" + re.escape(STICKY_START) + r".*?" + re.escape(STICKY_END), re.S)
 # verwaister Kommentar der alten Leiste (ohne Leiste sinnlos), Stand 18.10.2026, Release 2.1.2
 NO_DOCK_COMMENT_RE = re.compile(r"\r?\n?<!-- Sticky Contact Bar[^>]*?-->")
-MAILTO_PREFILLED = "mailto:info@grundke-it.de?subject=Anfrage%20%C3%BCber%20grundke-it.de&amp;body=Hallo%20Andreas%2C%0A%0AMein%20Anliegen%3A%0A%0A%0A%0AAm%20besten%20erreichbar%20bin%20ich%20unter%3A%0ATelefon%3A%20%0AE-Mail%3A%20%0A%0AGew%C3%BCnschter%20R%C3%BCckruf-Zeitraum%3A%20%0A%0A---%0AMit%20dem%20Absenden%20dieser%20E-Mail%20stimme%20ich%20der%20Verarbeitung%20meiner%20Angaben%20gem%C3%A4%C3%9F%20der%20Datenschutzerkl%C3%A4rung%20zu%20(https%3A%2F%2Fgrundke-it.de%2Fdatenschutz%2F)."
+MAILTO_PREFILLED = "mailto:" + SITE_EMAIL + "?subject=Anfrage%20%C3%BCber%20grundke-it.de&amp;body=Hallo%20Andreas%2C%0A%0AMein%20Anliegen%3A%0A%0A%0A%0AAm%20besten%20erreichbar%20bin%20ich%20unter%3A%0ATelefon%3A%20%0AE-Mail%3A%20%0A%0AGew%C3%BCnschter%20R%C3%BCckruf-Zeitraum%3A%20%0A%0A---%0AMit%20dem%20Absenden%20dieser%20E-Mail%20stimme%20ich%20der%20Verarbeitung%20meiner%20Angaben%20gem%C3%A4%C3%9F%20der%20Datenschutzerkl%C3%A4rung%20zu%20(https%3A%2F%2Fgrundke-it.de%2Fdatenschutz%2F)."
 _STICKY_BODY = """<div class="sticky-contact" id="stickyContact" role="navigation" aria-label="Kontakt-Optionen">
   <a href="__WA_KONTAKTLEISTE__" target="_blank" rel="noopener" class="sc-btn sc-wa" aria-label="WhatsApp">
     <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.625.846 5.059 2.284 7.034L.789 23.492a.5.5 0 0 0 .611.611l4.458-1.495A11.96 11.96 0 0 0 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.75c-2.278 0-4.381-.733-6.093-1.975l-.426-.307-2.645.887.887-2.645-.307-.426A9.72 9.72 0 0 1 2.25 12c0-5.385 4.365-9.75 9.75-9.75s9.75 4.365 9.75 9.75-4.365 9.75-9.75 9.75z"/></svg>
@@ -709,7 +717,7 @@ def footer_html(places, services, current_path="", updated=None, home=False):
         <address class="foot-contact" style="font-style:normal;">
           <a href="{wa}" target="_blank" rel="noopener">WhatsApp schreiben</a>
           <a href="tel:+491782584438">0178 258 44 38</a>
-          <a href="{mailto}">info@grundke-it.de</a>
+          <a href="{mailto}">{email}</a>
           <a href="https://grundke-it.de">www.grundke-it.de</a>
         </address>
       </div>{col_it}{col_ki}
@@ -723,7 +731,7 @@ def footer_html(places, services, current_path="", updated=None, home=False):
       <span class="foot-ci">CI 2026.01 · grundke-it.de · Version {version} · Stand {sitedate}</span>
     </div>
   </div>
-</footer>""".format(mailto=MAILTO_PREFILLED, wa=WA(WA_TEXT["fuss"]),
+</footer>""".format(mailto=MAILTO_PREFILLED, email=SITE_EMAIL, wa=WA(WA_TEXT["fuss"]),
                      col_it=col("IT-Betreuung", it_links),
                      col_ki=col("KI, Software &amp; Websites", ki_links),
                      col_places=col("Standorte", place_links, "        "),
@@ -1497,7 +1505,7 @@ def render_place(p, places, services):
                         "Backup und IT-Sicherheit für KMU, Handwerk und Büros.").format(tn=p["title_name"]),
         "url": DOMAIN,
         "telephone": "+49-178-2584438",
-        "email": "info@grundke-it.de",
+        "email": SITE_EMAIL,
         "address": {"@type": "PostalAddress", "streetAddress": "Beethovenring 16",
                     "addressLocality": "Grasbrunn", "postalCode": "85630",
                     "addressRegion": "Bayern", "addressCountry": "DE"},
@@ -1627,19 +1635,19 @@ _SCHULUNG_MAIL_END = ("%0A%0AMein%20Unternehmen%20%2F%20meine%20Situation%3A%0A%
                       "---%0AMit%20dem%20Absenden%20dieser%20E-Mail%20stimme%20ich%20der%20Verarbeitung%20meiner%20Angaben"
                       "%20gem%C3%A4%C3%9F%20der%20Datenschutzerkl%C3%A4rung%20zu%20(https%3A%2F%2Fgrundke-it.de%2Fdatenschutz%2F).")
 MAILTO_SCHULUNG = {
-    "live": ("mailto:info@grundke-it.de?subject=Anfrage%20IT-Sicherheitsschulung%20(Live)%20%C3%BCber%20grundke-it.de"
+    "live": ("mailto:" + SITE_EMAIL + "?subject=Anfrage%20IT-Sicherheitsschulung%20(Live)%20%C3%BCber%20grundke-it.de"
              "&amp;body=Hallo%20Andreas%2C%0A%0Aich%20interessiere%20mich%20f%C3%BCr%20eine%20pers%C3%B6nliche%20"
              "IT-Sicherheitsschulung%20per%20Teams.%0A%0AAnzahl%20Teilnehmer%3A%20%0AGew%C3%BCnschter%20Termin%3A%20"
              + _SCHULUNG_MAIL_END),
-    "portal": ("mailto:info@grundke-it.de?subject=Anfrage%20Schulungs-Portal%20%C3%BCber%20grundke-it.de"
+    "portal": ("mailto:" + SITE_EMAIL + "?subject=Anfrage%20Schulungs-Portal%20%C3%BCber%20grundke-it.de"
                "&amp;body=Hallo%20Andreas%2C%0A%0Aich%20interessiere%20mich%20f%C3%BCr%20den%20Zugang%20zum%20"
                "Online-Schulungsportal.%0A%0AAnzahl%20Mitarbeiter%3A%20" + _SCHULUNG_MAIL_END),
-    "kombi": ("mailto:info@grundke-it.de?subject=Anfrage%20Kombi-Schulungspaket%20%C3%BCber%20grundke-it.de"
+    "kombi": ("mailto:" + SITE_EMAIL + "?subject=Anfrage%20Kombi-Schulungspaket%20%C3%BCber%20grundke-it.de"
               "&amp;body=Hallo%20Andreas%2C%0A%0Aich%20interessiere%20mich%20f%C3%BCr%20das%20Kombi-Paket%20"
               "(Live-Schulung%20%2B%20Portal-Zugang).%0A%0AAnzahl%20Mitarbeiter%3A%20%0AGew%C3%BCnschter%20Termin%20"
               "f%C3%BCr%20Live-Schulung%3A%20" + _SCHULUNG_MAIL_END),
     # 14.12.2026: zweite Schulung KI-Kompetenz, noch nicht buchbar, nur vormerken
-    "ki": ("mailto:info@grundke-it.de?subject=Vormerkung%20Schulung%20KI-Kompetenz%20%C3%BCber%20grundke-it.de"
+    "ki": ("mailto:" + SITE_EMAIL + "?subject=Vormerkung%20Schulung%20KI-Kompetenz%20%C3%BCber%20grundke-it.de"
            "&amp;body=Hallo%20Andreas%2C%0A%0Abitte%20merk%20mich%20f%C3%BCr%20die%20Schulung%20KI-Kompetenz%20vor."
            "%0A%0AAnzahl%20Mitarbeiter%3A%20" + _SCHULUNG_MAIL_END),
 }

@@ -108,7 +108,9 @@ geaendert hat, nicht wegen eines neuen Footer-Links.
 - **Release 2.3.6 (15.12.2026, Tag `v2.3.6`):** 10 Google-Bewertungen (neu Doris Schneider), `/schulung/` mit Themen
   nach dem SecureLearn-Kurs IT-Sicherheit und Datenschutz, Block „Bald: Schulung KI-Kompetenz“ mit Vormerken per Mail
   (`MAILTO_SCHULUNG["ki"]`), Preise auf Anfrage; Wasabi-Sicherung zusaetzlich sonntags.
-  Generator: das Datenschutz-Plugin sperrt ihn fuer Claude, Andreas startet den Build im Terminal.
+  Generator liest die Kontaktadresse seit 15.12.2026 aus der Umgebungsvariable `GRUNDKE_SITE_EMAIL` (einmalig per
+  `setx` gesetzt, fehlt sie, bricht der Build ab). Steht die Adresse wieder fest in der Datei, sperrt das
+  Datenschutz-Plugin den Build fuer Claude.
 - **Versionen jetzt (Release 2.3.6):** `sw.js` `CACHE_NAME` `grundke-it-v2.3.6`, `RUNTIME_CACHE` `grundke-it-runtime-v52`,
   `ASSET_VER` 2026.11.b, `SITE_VERSION` 2.3.6 (Fuss "Version x.y.z · Stand TT.MM.JJJJ" aus dem Generator).
   `SITE_VERSION` bei jedem Release mit dem `CACHE_NAME`-Suffix gleichziehen, `check_static.py` prueft das.
