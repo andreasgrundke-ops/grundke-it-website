@@ -1,9 +1,11 @@
 name: Backup Source to Wasabi
 
 # Generische Backup-Vorlage für ALLE Grundke-IT-Projekte.
-# Triggert bei Tags (v*) und manuell ("Run workflow"). Push auf main triggert NICHT
-# damit es bei jedem Commit kein Mail-Spam gibt. Project-Name wird automatisch
-# aus dem Repository-Namen abgeleitet — keine Änderung pro Repo nötig.
+# Triggert bei Tags (v*, je Release), woechentlich (So 03:17 UTC) und manuell ("Run workflow").
+# Push auf main triggert NICHT, damit es bei jedem Commit kein Mail-Spam gibt. Project-Name wird
+# automatisch aus dem Repository-Namen abgeleitet — keine Änderung pro Repo nötig.
+# 14.12.2026: Zeitplan ergaenzt, vorher lief seit 08.11.2026 keine Sicherung (nur Tags/manuell).
+# Zweite Quelle zur Wiederherstellung neben GitHub selbst.
 #
 # Voraussetzung: Repo-Secrets WASABI_ACCESS_KEY / WASABI_SECRET_KEY / WASABI_BUCKET
 # Optional: BACKEND_NOTIFY_URL / BACKEND_NOTIFY_TOKEN für msp-manager Notify
@@ -11,6 +13,8 @@ name: Backup Source to Wasabi
 on:
   push:
     tags: ['v*']
+  schedule:
+    - cron: '17 3 * * 0'
   workflow_dispatch:
 
 jobs:

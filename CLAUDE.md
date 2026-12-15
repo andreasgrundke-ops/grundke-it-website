@@ -15,6 +15,10 @@ KI-Anwendungen fuer den Betrieb.
   bleiben, Rollback `rollback.sh --vorher`). GitHub Pages ist seit 08.11.2026 abgeschaltet.
   Startseite `Cache-Control: max-age=600`, `sw.js` `no-cache`. Betrieb, Rueckbau: `../_intern/vps/grundke-it-web/INSTALL.md`.
   Live pruefen mit `tools/checks/check_headers.py` und `check_csp.py --base https://grundke-it.de`.
+- **Sicherung, zwei Quellen:** GitHub (alle Branches pushen, auch Zwischenstände als `wip/…`) und Wasabi
+  (`backup-to-wasabi.yml`: sonntags 03:17 UTC, bei jedem Tag `v*`, manuell). **Bei jedem Release `git tag vX.Y.Z`
+  und pushen**, das löst die Release-Sicherung unter `releases/` aus. Bis 14.12.2026 lief der Workflow nur bei Tags
+  und von Hand, deshalb gab es seit 08.11.2026 keine Sicherung.
 - **Kanonische Domain: non-www** (`https://grundke-it.de`). Neue URLs immer non-www schreiben.
 - `assets/css/style.css` ist gemeinsam, seitenspezifische Styles liegen inline im `<style>`-Block.
 

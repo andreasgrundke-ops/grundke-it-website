@@ -161,8 +161,8 @@
  *                        RUNTIME_CACHE v51.
  */
 
-const CACHE_NAME    = 'grundke-it-v2.3.5';
-const RUNTIME_CACHE = 'grundke-it-runtime-v51';
+const CACHE_NAME    = 'grundke-it-v2.3.6';
+const RUNTIME_CACHE = 'grundke-it-runtime-v52';
 const ASSET_VER     = '2026.11.b';   // muss ASSET_VER im Generator entsprechen
 
 /* Pre-Cache: minimaler Kern fuer Offline-First-Boot */

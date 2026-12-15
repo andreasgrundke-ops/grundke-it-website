@@ -150,16 +150,16 @@ NEW_DATE_DISP = "7. Oktober 2026"
 ASSET_VER = "2026.11.b"
 # Sichtbare Website-Version im Fuss (seit 17.10.2026): gleicht dem Suffix von CACHE_NAME in sw.js
 # (check_static prueft das). SITE_DATE_DISP = Stand dieser Version im Fuss, Form TT.MM.JJJJ.
-SITE_VERSION = "2.3.5"
-SITE_DATE = "2026-12-07"
-SITE_DATE_DISP = "07.12.2026"
+SITE_VERSION = "2.3.6"
+SITE_DATE = "2026-12-14"
+SITE_DATE_DISP = "14.12.2026"
 # Stand der Seiten, deren sichtbarer Inhalt zuletzt geaendert wurde (dateModified, Sitemap, Abschluss).
 CONTENT_DATE = "2026-10-18"
 CONTENT_DATE_DISP = "18. Oktober 2026"
 # Bewertungen im Google-Unternehmensprofil (Stand 10.10.2026). Eine weitere Stimme kam
 # direkt und zaehlt hier nicht mit. Einzige Quelle fuer die Zahl auf allen Seiten (llms.txt
 # schreibt der Generator nicht; check_static vergleicht die Zahl dort).
-REVIEW_COUNT_GOOGLE = 9
+REVIEW_COUNT_GOOGLE = 10
 COUNT_WORDS = ("", "Eine", "Zwei", "Drei", "Vier", "Fünf", "Sechs", "Sieben", "Acht", "Neun", "Zehn", "Elf", "Zwölf")
 
 
@@ -173,7 +173,7 @@ def review_count_phrase(n):
 
 # Startseite: Stand fuer WebPage.dateModified, Sitemap und 'Zuletzt aktualisiert' im Fuss
 # (sync_home). Nur hochsetzen, wenn sich der Inhalt der Startseite wirklich aendert.
-HOME_DATE = "2026-11-07"       # 9 Google-Bewertungen, Kontaktkarten mobil (Inhalt geaendert)
+HOME_DATE = "2026-12-14"       # 10 Google-Bewertungen (Inhalt geaendert)
 HOME_DATE_DISP = ".".join(reversed(HOME_DATE.split("-")))  # TT.MM.JJJJ
 # Kontaktseite (Handseite): Stand fuer „Zuletzt aktualisiert“ im Abschluss (HAND_CLOSING) und lastmod der Sitemap
 # (STATIC_URLS). Nur hochsetzen, wenn sich der Inhalt der Kontaktseite wirklich aendert.
@@ -1619,14 +1619,8 @@ SCHULUNG_COURSE = {
         "url": "https://grundke-it.de",
     },
     "inLanguage": "de-DE",
-    # Preise netto: priceSpecification mit valueAddedTaxIncluded false, price am Offer bleibt
-    "offers": [
-        {"@type": "Offer", "name": "Live-Schulung per Microsoft Teams", "price": "135.00", "priceCurrency": "EUR",
-         "category": "Pauschale",
-         "priceSpecification": {"@type": "PriceSpecification", "price": "135.00", "priceCurrency": "EUR",
-                                "valueAddedTaxIncluded": False}},
-        # Online-Portal: Pilotphase, kein Preis ausgewiesen (Andreas 13.11.2026), deshalb kein Offer
-    ],
+    # Keine Preise im Schema: Pilotphase, Preise ab 2027 auf Anfrage (06.12.2026, vorher Offer 135 EUR fuer die
+    # Live-Schulung, Portal seit 13.11.2026 ohne Offer)
 }
 _SCHULUNG_MAIL_END = ("%0A%0AMein%20Unternehmen%20%2F%20meine%20Situation%3A%0A%0A%0AAm%20besten%20erreichbar%20bin%20ich"
                       "%20unter%3A%0ATelefon%3A%20%0AE-Mail%3A%20%0A%0AGew%C3%BCnschter%20R%C3%BCckruf-Zeitraum%3A%20%0A%0A"
@@ -1644,6 +1638,10 @@ MAILTO_SCHULUNG = {
               "&amp;body=Hallo%20Andreas%2C%0A%0Aich%20interessiere%20mich%20f%C3%BCr%20das%20Kombi-Paket%20"
               "(Live-Schulung%20%2B%20Portal-Zugang).%0A%0AAnzahl%20Mitarbeiter%3A%20%0AGew%C3%BCnschter%20Termin%20"
               "f%C3%BCr%20Live-Schulung%3A%20" + _SCHULUNG_MAIL_END),
+    # 14.12.2026: zweite Schulung KI-Kompetenz, noch nicht buchbar, nur vormerken
+    "ki": ("mailto:info@grundke-it.de?subject=Vormerkung%20Schulung%20KI-Kompetenz%20%C3%BCber%20grundke-it.de"
+           "&amp;body=Hallo%20Andreas%2C%0A%0Abitte%20merk%20mich%20f%C3%BCr%20die%20Schulung%20KI-Kompetenz%20vor."
+           "%0A%0AAnzahl%20Mitarbeiter%3A%20" + _SCHULUNG_MAIL_END),
 }
 
 
@@ -2292,7 +2290,7 @@ SERVICES = [
         <li><strong>Auftragsverarbeitung mit allen Dienstleistern</strong> prüfen und ablegen, nicht nur mit dem KI-Anbieter.</li>
         <li><strong>Technische Leitplanken:</strong> Zugriff nur über Firmenkonten, private KI-Konten auf Firmengeräten sperren, Rechte und Freigaben in Microsoft 365 aufräumen, bevor Copilot Dateien findet, die nie für alle gedacht waren.</li>
         <li><strong>Nutzungsrichtlinie:</strong> zwei Seiten, verständlich: was hineindarf, was nicht und wer Ansprechpartner ist.</li>
-        <li><strong>Mitarbeitende befähigen:</strong> die <a href="/schulung/">Schulung</a> „KI sicher nutzen“ als Maßnahme zur KI-Kompetenz nach Artikel 4 der KI-Verordnung, mit Teilnahmenachweis.</li>
+        <li><strong>Mitarbeitende befähigen:</strong> die <a href="/schulung/">Schulung KI-Kompetenz</a> zum Thema KI-Kompetenz nach Artikel 4 der KI-Verordnung, in Vorbereitung und schon vormerkbar.</li>
         <li><strong>Erste Anwendung im Alltag:</strong> Zusammenfassungen, Entwürfe für Dokumente und Mails, Auswertungen. Dort sieht das Team den Nutzen.</li>
       </ol>
       <!--/more-->
@@ -2563,37 +2561,53 @@ SERVICES = [
         "name": "IT-Sicherheitsschulung & Datenschutz",
         "service_type": "IT-Sicherheitsschulung für Mitarbeiter",
         # published: fruehester belegter Stand der Seite (erster Commit des Repos)
-        "published": "2026-04-10", "modified": CONTENT_DATE, "modified_disp": CONTENT_DATE_DISP,
+        # 14.12.2026: Themen nach Portal-Kurs, Schulung KI-Kompetenz vormerkbar, Preise ab 2027 auf Anfrage
+        "published": "2026-04-10", "modified": "2026-12-14", "modified_disp": "14. Dezember 2026",
         "cta2_href": "/it-sicherheit-backup/", "cta2_text": "IT-Sicherheit & Backup",
-        "desc": ("IT-Sicherheitsschulung für KMUs: Live per Teams, Online-Portal mit Quiz und Zertifikat in Vorbereitung. "
-                 "Ab 135 € pauschal. Grundke IT-Service, München Ost."),
+        "desc": ("IT-Sicherheitsschulung für KMUs: Live per Teams, Online-Portal mit Quiz und Teilnahmebescheinigung "
+                 "in der Pilotphase. Preise auf Anfrage. Grundke IT-Service, München Ost."),
         "meta_extra": {
             "og_title": "IT-Sicherheitsschulung – Grundke IT-Service",
-            "og_desc": ("IT-Sicherheitsschulung für KMUs: Live per Teams, Online-Portal mit Quiz und Zertifikat in "
-                        "Vorbereitung. Ab 135 € pauschal."),
+            "og_desc": ("IT-Sicherheitsschulung für KMUs: Live per Teams, Online-Portal mit Quiz und "
+                        "Teilnahmebescheinigung in der Pilotphase. Preise auf Anfrage."),
             "og_alt": "Grundke IT-Service – IT-Sicherheitsschulung",
-            "tw_desc": "IT-Sicherheitsschulung für KMUs: Live per Teams, Online-Portal mit Quiz und Zertifikat in Vorbereitung.",
+            "tw_desc": "IT-Sicherheitsschulung für KMUs: Live per Teams, Online-Portal mit Quiz und Teilnahmebescheinigung in der Pilotphase.",
             "tw_alt": "Grundke IT-Service – IT-Sicherheitsschulung",
         },
         "k": ("In der Schulung lernt euer Team, Phishing-Mails zu erkennen und KI-Werkzeuge zu nutzen, ohne Kundendaten "
               "preiszugeben."),
         "answer": ("Die IT-Sicherheitsschulung von Grundke IT-Service aus Grasbrunn läuft live per Microsoft Teams, dauert "
-                   "rund 1,5 Stunden, kostet 135 € netto pauschal und jeder Teilnehmer bekommt einen Teilnahmenachweis als "
-                   "PDF. Das Online-Portal ist in Vorbereitung und lässt sich vormerken."),
+                   "rund 1,5 Stunden und jeder Teilnehmer bekommt eine Teilnahmebescheinigung als PDF. Das Online-Portal "
+                   "läuft in der Pilotphase und lässt sich vormerken. Preise gibt es ab 2027 auf Anfrage."),
         # Beleg der Seite aus der FAQ „Hilft die Schulung bei der DSGVO …?“ („Organisatorische“ statt
         # „Anerkannte“, liest sich sonst wie eine Zertifizierung)
         "proof2": ("ico-shield", "Organisatorische Maßnahme nach Art. 32 DSGVO"),
-        "cards_h2": "Was dein Team lernt",
+        # 14.12.2026: Karten folgen den sieben Modulen des Portal-Kurses „IT-Sicherheit und Datenschutz 2026“
+        # (securelearn content/courses/securelearn-itsec-ds-2026); KI-Kompetenz ist eine eigene Schulung (extra)
+        "cards_h2": "IT-Sicherheit und Datenschutz: was dein Team lernt",
         "cards": [
-            ("Phishing erkennen", "Gefälschte E-Mails, Links und Anhänge identifizieren – mit echten Beispielen aus der Praxis.", "ico-mail"),
-            ("Passwort-Sicherheit", "Sichere Passwörter erstellen, Passwort-Manager nutzen, Zwei-Faktor-Authentifizierung einrichten.", "ico-key"),
-            ("Social Engineering", "Manipulationstechniken erkennen – am Telefon, per E-Mail und persönlich.", "ico-user-check"),
-            ("DSGVO-Grundlagen", "Personenbezogene Daten schützen, Meldepflichten kennen, datenschutzkonform arbeiten.", "ico-file-text"),
-            ("Sicherer Umgang mit Geräten", "Bildschirmsperre, USB-Sticks, öffentliches WLAN, Arbeiten unterwegs.", "ico-monitor"),
-            ("Notfall-Verhalten", "Was tun bei Verdacht auf einen Angriff? Richtig reagieren, richtig melden.", "ico-shield"),
-            ("KI sicher nutzen", "Was in ChatGPT, Copilot und andere KI-Werkzeuge hinein darf und was nicht, woran man falsche Antworten erkennt, was eine Nutzungsrichtlinie regelt. Zählt als Maßnahme zur KI-Kompetenz nach Artikel 4 der KI-Verordnung.", "ico-search-check"),
+            ("Die Lage 2026", "Was Betrieben gerade wirklich passiert, an Beispielen aus der Praxis statt mit Schreckensstatistik.", "ico-search-check"),
+            ("Phishing 2026", "KI-geschriebene Mails, QR-Codes und die „Hallo Mama“-Nachricht im Messenger erkennen.", "ico-mail"),
+            ("Anrufe, Deepfakes, Rechnungen", "Falsche Chefs am Telefon, gefälschte Stimmen und die angeblich neue Bankverbindung.", "ico-user-check"),
+            ("Passwörter und Passkeys", "Passwort-Manager, Passkeys und warum man die unerwartete Push-Anfrage nie bestätigt.", "ico-key"),
+            ("Datenschutz im Alltag", "Personenbezogene Daten schützen, falscher Empfänger, Arbeiten unterwegs und im Homeoffice.", "ico-file-text"),
+            ("Backup, Ransomware, Updates", "Was eine Sicherung wirklich schützt und warum Updates nicht warten sollten.", "ico-monitor"),
+            ("Der Ernstfall", "Angriff erkennen, richtig melden und wissen, wen man anruft.", "ico-shield"),
         ],
         "extra": """
+      <h2>Bald: Schulung KI-Kompetenz</h2>
+      <p>Die zweite Schulung ist in Vorbereitung. Sie richtet sich an alle im Betrieb, die mit ChatGPT, Copilot oder
+        anderen KI-Werkzeugen arbeiten, und behandelt das Thema KI-Kompetenz nach Artikel 4 der KI-Verordnung.
+        Ob das für euren Betrieb genügt, beurteilt ihr selbst.</p>
+      <ul class="lp-checklist">
+        <li>Was KI kann und was nicht</li>
+        <li>Firmendaten und KI: was hinein darf und was nicht</li>
+        <li>KI-Betrug erkennen und Regeln für den Betrieb</li>
+        <li>KI im Alltag gut nutzen</li>
+      </ul>
+      <div class="card-cta">
+        <a href=\"""" + MAILTO_SCHULUNG["ki"] + """\" class="btn-o">KI-Schulung vormerken</a>
+      </div>
       <h2>Das Online-Portal im Detail</h2>
       <p>Das Portal läuft derzeit in der Pilotphase mit einem ersten Betrieb. So ist es aufgebaut:</p>
       <h3>Für den Firmeninhaber</h3>
@@ -2617,13 +2631,13 @@ SERVICES = [
         # Abzeichen, Portal und Kombi ohne Hervorhebung und ohne Abzeichen („Beste Wahl“ entfaellt).
         "prices_before": "Das Online-Portal im Detail",
         "prices_wide": True,
-        "prices_intro": ("<strong>Das Online-Portal läuft in der Pilotphase.</strong> Preise für Portal und Kombi-Paket "
-                         "nenne ich nach der Pilotphase. Vormerken kannst du dich schon, ich melde mich dann. "
+        "prices_intro": ("<strong>Die Pilotphase läuft.</strong> Preise gibt es ab 2027 auf Anfrage. Das Online-Portal "
+                         "und das Kombi-Paket kannst du schon vormerken, ich melde mich dann. "
                          "Die Live-Schulung ist buchbar."),
         "prices": [
-            ("Live-Schulung", "135 €",
+            ("Live-Schulung", "Auf Anfrage",
              "Interaktive Schulung mit Präsentation, echten Beispielen und Raum für Fragen. Direkt auf dein Unternehmen "
-             "zugeschnitten – für Teams jeder Größe.", True, "pauschal (1,5h) · danach 110 € netto zzgl. MwSt. je Stunde",
+             "zugeschnitten – für Teams jeder Größe.", True, "Dauer rund 1,5 Stunden",
              {"badge": None,
               "feats": ["1:1 oder Gruppenformat per Microsoft Teams", "Phishing, Passwörter, Social Engineering, DSGVO",
                         "Empfohlene Dauer: 1,5 Stunden", "Unterlagen als PDF zum Nachschlagen"],
@@ -2631,43 +2645,46 @@ SERVICES = [
             # Portal und Kombi: Pilotphase, kein Preis ausgewiesen (Andreas 13.11.2026)
             ("Online-Portal (Pilotphase)", "Pilotphase",
              "Deine Mitarbeiter arbeiten die Schulung eigenständig durch, wann und wo sie wollen. Die Inhalte sollen "
-             "mindestens halbjährlich an aktuelle Bedrohungen angepasst werden.", False, "Preis folgt nach der Pilotphase",
+             "mindestens halbjährlich an aktuelle Bedrohungen angepasst werden.", False, "Preise ab 2027 auf Anfrage",
              {"feats": ["Eigener Firmenzugang mit Mitarbeiterverwaltung", "Inhalte mindestens alle 6 Monate aktualisiert",
                         "Quiz und Teilnahmebescheinigung je Teilnehmer", "Teilnahmeliste als Nachweis für den Inhaber"],
               "btn": ("Portal vormerken", MAILTO_SCHULUNG["portal"])}),
             ("Kombi-Paket (Pilotphase)", "Pilotphase",
              "Die Live-Schulung bringt alle auf denselben Stand, das Portal frischt das Wissen danach jedes Halbjahr auf.",
-             False, "Preis folgt nach der Pilotphase",
+             False, "Preise ab 2027 auf Anfrage",
              {"feats": ["Live-Schulung per Teams (1,5h)", "Portal-Zugang für alle Mitarbeiter",
                         "Quiz, Teilnahmebescheinigungen und Teilnahmeliste"],
               "btn": ("Kombi-Paket vormerken", MAILTO_SCHULUNG["kombi"])}),
         ],
         # Satz aus dem frueheren Abschluss „Noch Fragen?“ (Rechenbeispiel mit Portalpreis am 13.11.2026 entfernt)
         "prices_after": ('      <p><strong>Noch Fragen?</strong> Schreib mir – ich berate dich gerne, welche Variante für '
-                         'dein Team passt.</p>\n'),
+                         'dein Team passt.</p>\n'
+                         '      <p>Du hast als Teilnehmer oder Firmen-Admin schon einen Zugang?</p>\n'
+                         '      <div class="card-cta">\n'
+                         '        <a href="https://schulung.grundke-it.de" class="btn-p">Zur Schulungsplattform</a>\n'
+                         '      </div>\n'),
         "extra_schema": [SCHULUNG_COURSE],
         # „IT-Sicherheitsschulung“ bricht sonst nach „IT-“ um (.s-title .nowrap); seitlich ab 1024 px kleiner (aside_long)
         "faq_h2": 'Häufige Fragen zur <span class="nowrap">IT-Sicherheitsschulung</span>',
         "aside_long": True,
         "faqs": [
             ("Was kostet eine IT-Sicherheitsschulung?",
-             "Die Live-Schulung per Microsoft Teams kostet 135 € pauschal für rund 1,5 Stunden (jede weitere Stunde "
-             "110 € netto zzgl. MwSt.). Das Online-Portal läuft derzeit in der Pilotphase mit einem ersten Betrieb. "
-             "Preise für das Portal und das Kombi-Paket nenne ich nach der Pilotphase; vormerken kannst du dich schon."),
+             "Zurzeit läuft die Pilotphase, ein erster Betrieb nutzt das Online-Portal. Preise für die Live-Schulung, "
+             "das Portal und das Kombi-Paket gibt es ab 2027 auf Anfrage; vormerken oder anfragen kannst du schon jetzt."),
             ("Wie läuft die Live-Schulung ab?",
              "Die Live-Schulung findet interaktiv per Microsoft Teams statt und dauert rund 1,5 Stunden. Inhalte sind "
-             "unter anderem Phishing erkennen, sichere Passwörter, Social Engineering, DSGVO-Grundlagen und der sichere "
-             "Umgang mit KI-Werkzeugen – mit echten Beispielen und Raum für Fragen. Die Unterlagen erhältst du "
+             "unter anderem Phishing, Betrugsanrufe und Deepfakes, Passwörter und Passkeys, Datenschutz im Alltag, "
+             "Backup und das Verhalten im Ernstfall – mit echten Beispielen und Raum für Fragen. Die Unterlagen erhältst du "
              "anschließend als PDF zum Nachschlagen."),
             ("Bekommen die Mitarbeiter einen Nachweis?",
-             "Ja. Jeder Teilnehmer erhält ein PDF-Zertifikat als Teilnahmenachweis. Sobald das Online-Portal startet, kannst du dort als "
+             "Ja. Jeder Teilnehmer erhält eine Teilnahmebescheinigung als PDF. Sobald das Online-Portal startet, kannst du dort als "
              "Inhaber zusätzlich eine Teilnahmeliste herunterladen, als Nachweis für Versicherung und "
              "Audit."),
             ("Für wen ist die Schulung geeignet?",
              "Für kleine und mittlere Unternehmen, Handwerksbetriebe, Praxen, Kanzleien und Büros. Die Inhalte sind "
              "verständlich und praxisnah aufbereitet – ein IT-Fachwissen ist nicht nötig."),
             ("Wie aktuell sind die Schulungsinhalte?",
-             "Das Online-Portal ist in Vorbereitung. Seine Inhalte sollen mindestens alle sechs Monate an aktuelle Bedrohungen angepasst werden, "
+             "Das Online-Portal läuft in der Pilotphase. Seine Inhalte sollen mindestens alle sechs Monate an aktuelle Bedrohungen angepasst werden, "
              "damit dein Team über neue Betrugsmaschen und Angriffswege informiert bleibt."),
             ("Findet die Schulung online oder vor Ort statt?",
              "Die Live-Schulung findet online per Microsoft Teams statt – so sind alle Teilnehmer ortsunabhängig dabei, "
@@ -2677,9 +2694,10 @@ SERVICES = [
              "Die Live-Schulung dauert rund 1,5 Stunden. Im Online-Portal arbeiten deine Mitarbeiter später im "
              "eigenen Tempo, jederzeit unterbrechbar und ohne Zeitdruck."),
             ("Hilft die Schulung bei der DSGVO und anderen Compliance-Pflichten?",
-             "Ja. Die Sensibilisierung der Mitarbeiter ist eine anerkannte organisatorische Maßnahme nach Art. 32 DSGVO "
-             "und ein häufig geforderter Baustein für Cyber-Versicherungen und Audits. Mit dem PDF-Teilnahmenachweis hast du den "
-             "Nachweis schriftlich in der Hand; die Teilnahmeliste kommt mit dem Online-Portal dazu."),
+             "Die Schulung vermittelt Grundlagen. Die Sensibilisierung der Mitarbeiter gilt als organisatorische "
+             "Maßnahme nach Art. 32 DSGVO und wird von Cyber-Versicherungen und bei Audits häufig verlangt. Die Teilnahme "
+             "wird mit Teilnahmebescheinigung dokumentiert, im Online-Portal zusätzlich mit Quiz und Teilnahmeliste. "
+             "Ob damit eine Pflicht eures Betriebs erfüllt ist, beurteilt ihr selbst."),
         ],
     },
     {
@@ -3541,6 +3559,19 @@ def render_service(s, places, services):
 # Akkordeon und FAQPage-Schema (Antwort ohne Tags) kommen aus dieser Liste; die ersten
 # HOME_FAQ_SHOWN stehen in der Liste, der Rest unter "Weitere Fragen" (im HTML, ohne JS lesbar).
 REVIEWS = [
+    # 14.12.2026: eine neue Google-Bewertung (Profil hat jetzt 10, alle 5 Sterne), Wortlaut aus dem Profil.
+    {
+        'id': 'schneider',
+        'name': 'Doris Schneider',
+        'who': 'Doris Schneider',
+        'role': '',
+        'source': 'Google-Bewertung',
+        'author_type': 'Person',
+        'paragraphs': [
+            'Andreas Grundke unterstützt mich bei meinem Online-Shop und bei anderen technischen Fragen rund um mein Business. Er antwortet schnell und erklärt technische Themen so, dass ich sie gut verstehe. Die Kommunikation ist unkompliziert und auf Augenhöhe. Ich empfehle ihn sehr gerne weiter.',
+        ],
+        'date': '2026-11-22',
+    },
     # 07.11.2026: vier neue Google-Bewertungen (Profil hat jetzt 9, alle 5 Sterne), Wortlaut aus dem Profil.
     # Bei Peiser-Aubaret entfaellt nur die erste Zeile "⭐⭐⭐⭐⭐" (die Sterne zeigt die Karte), sonst ungekuerzt.
     {

@@ -47,7 +47,7 @@ Unternehmen.
 - E-Mail: info@grundke-it.de
 - Website: https://grundke-it.de
 - Gegründet: 2024
-- Google-Bewertung: 5,0 / 5 bei 9 Rezensionen, dazu eine direkt übermittelte Kundenstimme (Stand 07.11.2026)
+- Google-Bewertung: 5,0 / 5 bei 10 Rezensionen, dazu eine direkt übermittelte Kundenstimme (Stand 14.12.2026)
 - ProvenExpert: https://www.provenexpert.com/grundke-it-service/
 
 ## Leistungen
@@ -69,9 +69,9 @@ Unternehmen.
 - E-Rechnung: Auswahl, Einrichtung, Anpassung oder Wechsel des Rechnungsprogramms
   für Betriebe ohne passendes Werkzeug, Empfang, Ausstellung, Ablage und Weg zur
   Steuerberatung, eigener Export aus Fachanwendungen
-- IT-Sicherheitsschulung für KMU (Live per Microsoft Teams 135 EUR netto pauschal,
-  Online-Portal in der Pilotphase, Preis noch nicht festgelegt),
-  mit Modul „KI sicher nutzen“
+- Schulung IT-Sicherheit und Datenschutz für KMU (Live per Microsoft Teams,
+  Online-Portal in der Pilotphase, Preise ab 2027 auf Anfrage);
+  Schulung KI-Kompetenz in Vorbereitung
 
 ## Preise für Projekte (netto, Richtwerte, Stand 11.10.2026)
 
