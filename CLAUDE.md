@@ -130,6 +130,10 @@ geaendert hat, nicht wegen eines neuen Footer-Links.
   und `--heights --baseline`, `check_sw.py` mit `--upgrade`), Python 3.13 mit Playwright.
   check_static vergleicht die Rechtstexte je Seite mit ihrem Basis-Commit (`LEGAL_BASE_COMMITS`);
   Rechtstext nur mit Andreas' OK aendern und dann Basis-Commit und `legal_hash.json` nachziehen.
+- **Datenschutzerklaerung mitziehen (seit 15.12.2026):** Jede Neuerung, die einen Dienst einbindet oder wechselt
+  (Hoster, CDN/Proxy, Mail, Formular, Schriften, Video, Zaehlung, Chat, externe Skripte), bekommt im selben Release
+  den passenden Absatz in `/datenschutz/` (Anbieter, Zweck, Sitz, Drittland und Grundlage). Vor jedem Release
+  einmal abgleichen: was laedt die Seite wirklich, was nennt die Erklaerung. Register Nr. 25.
 - **Offen:** Ortsseiten-Fakten (Entwurf in `../_intern/o5-ortsfakten.md`), Linux-Fernwartung auf echtem
   Mint testen, Search Console um den 24.10. und 07.11.2026, Laengenbudgets fast voll (bei 390 px: `#preise` 4.994 von 5.000, software-nach-mass 7.968 von 8.000, Startseite 11.392 von 12.000; siehe STATUS).
 - Details in `STATUS.md`; Spec, Plan, Textblatt, Messungen und Fachwissen ausserhalb des Repos in
