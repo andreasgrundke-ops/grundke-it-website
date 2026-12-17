@@ -290,6 +290,7 @@ NAV_ITEMS = [
     ("KI im Betrieb", "/ki-fuer-kmu/", "/ki-fuer-kmu/", "ki"),
     ("Software", "/software-nach-mass/", "/software-nach-mass/", "software"),
     ("Websites", "/websites-fuer-betriebe/", "/websites-fuer-betriebe/", "websites"),
+    ("Schulungen", "/schulung/", "/schulung/", "schulung"),
     ("Preise", "/#preise", "#preise", "preise"),
 ]
 NAV_KONTAKT = ("Kontakt", "/kontakt/", "kontakt")
@@ -373,10 +374,10 @@ def nav_html(current=None, home=False):
 
 
 SECTION_PAGES = {"ki-fuer-kmu": "ki", "software-nach-mass": "software",
-                 "websites-fuer-betriebe": "websites"}
+                 "websites-fuer-betriebe": "websites", "schulung": "schulung"}
 SECTION_CHILDREN = {"e-rechnung": "ki"}
-# schulung (seit 10.10.2026 Generator-Seite) markiert wie zuvor als Handseite keinen Menuepunkt
-SECTION_NONE = ("digitalbonus-bayern", "ratgeber", "schulung")
+# schulung: seit 17.12.2026 eigener Menuepunkt "Schulungen" (Andreas)
+SECTION_NONE = ("digitalbonus-bayern", "ratgeber")
 
 
 def section_of(slug):
