@@ -39,6 +39,8 @@ jobs:
 
       - name: Statische Pruefungen (check_static --ci)
         run: python -B tools/checks/check_static.py --ci
+        env:
+          GRUNDKE_SITE_EMAIL: ${{ secrets.GRUNDKE_SITE_EMAIL }}
 
       # upload-pages-artifact packt mit --dereference: ein committeter Symlink wuerde durch den Inhalt seines
       # Ziels ersetzt und veroeffentlicht. Deshalb hier pruefen, bevor gepackt wird (Review 08.11.2026).
