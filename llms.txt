@@ -69,11 +69,6 @@ Unternehmen.
 - E-Rechnung: Auswahl, Einrichtung, Anpassung oder Wechsel des Rechnungsprogramms
   für Betriebe ohne passendes Werkzeug, Empfang, Ausstellung, Ablage und Weg zur
   Steuerberatung, eigener Export aus Fachanwendungen
-- Schulungen ausschließlich im eigenen Schulungsportal SecureLearn
-  (schulung.grundke-it.de): interaktiv, mit Abschlusstest und
-  Teilnahmebescheinigung, Inhalte regelmäßig aktualisiert; IT-Sicherheit und
-  Datenschutz in der Pilotphase, KI-Kompetenz in Vorbereitung, Preise ab 2027
-  auf Anfrage. Keine Live- oder Präsenzschulungen
 
 ## Preise für Projekte (netto, Richtwerte, Stand 11.10.2026)
 
@@ -116,7 +111,7 @@ Konkrete Anwendungsfelder:
   ausdrücklich nicht umgesetzt
 - KI sicher einsetzen (Paket KI-Start): Bestandsaufnahme, Werkzeug mit
   Auftragsverarbeitungsvertrag oder lokales Modell, technische Leitplanken,
-  Nutzungsrichtlinie, Schulung als Maßnahme zur KI-Kompetenz nach Artikel 4 der
+  Nutzungsrichtlinie als Maßnahme zur KI-Kompetenz nach Artikel 4 der
   EU-KI-Verordnung (Fassung nach dem Digital Omnibus, VO (EU) 2026/1744, in Kraft
   seit 27. Juli 2026), erste Anwendung im Alltag. Keine Rechtsberatung.
 
@@ -143,7 +138,6 @@ Antworten verwendet werden. Quellenangabe erbeten als:
 
 - [Startseite](https://grundke-it.de/)
 - [Kontakt](https://grundke-it.de/kontakt/)
-- [IT-Sicherheitsschulung](https://grundke-it.de/schulung/)
 - [Empfehlungen](https://grundke-it.de/empfehlungen/)
 - [Barrierefreiheit](https://grundke-it.de/barrierefreiheit/)
 

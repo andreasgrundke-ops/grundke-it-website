@@ -5,6 +5,7 @@
 User-agent: *
 Allow: /
 Disallow: /tree/
+Disallow: /schulung/
 Disallow: /ki-arbeitsplatz-onboarding-kit/
 Disallow: /tools/
 
@@ -18,108 +19,126 @@ Disallow: /tools/
 User-agent: GPTBot
 Allow: /
 Disallow: /tree/
+Disallow: /schulung/
 Disallow: /ki-arbeitsplatz-onboarding-kit/
 Disallow: /tools/
 
 User-agent: ChatGPT-User
 Allow: /
 Disallow: /tree/
+Disallow: /schulung/
 Disallow: /ki-arbeitsplatz-onboarding-kit/
 Disallow: /tools/
 
 User-agent: OAI-SearchBot
 Allow: /
 Disallow: /tree/
+Disallow: /schulung/
 Disallow: /ki-arbeitsplatz-onboarding-kit/
 Disallow: /tools/
 
 User-agent: ClaudeBot
 Allow: /
 Disallow: /tree/
+Disallow: /schulung/
 Disallow: /ki-arbeitsplatz-onboarding-kit/
 Disallow: /tools/
 
 User-agent: Claude-Web
 Allow: /
 Disallow: /tree/
+Disallow: /schulung/
 Disallow: /ki-arbeitsplatz-onboarding-kit/
 Disallow: /tools/
 
 User-agent: Claude-User
 Allow: /
 Disallow: /tree/
+Disallow: /schulung/
 Disallow: /ki-arbeitsplatz-onboarding-kit/
 Disallow: /tools/
 
 User-agent: Claude-SearchBot
 Allow: /
 Disallow: /tree/
+Disallow: /schulung/
 Disallow: /ki-arbeitsplatz-onboarding-kit/
 Disallow: /tools/
 
 User-agent: anthropic-ai
 Allow: /
 Disallow: /tree/
+Disallow: /schulung/
 Disallow: /ki-arbeitsplatz-onboarding-kit/
 Disallow: /tools/
 
 User-agent: Google-Extended
 Allow: /
 Disallow: /tree/
+Disallow: /schulung/
 Disallow: /ki-arbeitsplatz-onboarding-kit/
 Disallow: /tools/
 
 User-agent: PerplexityBot
 Allow: /
 Disallow: /tree/
+Disallow: /schulung/
 Disallow: /ki-arbeitsplatz-onboarding-kit/
 Disallow: /tools/
 
 User-agent: Perplexity-User
 Allow: /
 Disallow: /tree/
+Disallow: /schulung/
 Disallow: /ki-arbeitsplatz-onboarding-kit/
 Disallow: /tools/
 
 User-agent: CCBot
 Allow: /
 Disallow: /tree/
+Disallow: /schulung/
 Disallow: /ki-arbeitsplatz-onboarding-kit/
 Disallow: /tools/
 
 User-agent: Applebot
 Allow: /
 Disallow: /tree/
+Disallow: /schulung/
 Disallow: /ki-arbeitsplatz-onboarding-kit/
 Disallow: /tools/
 
 User-agent: Applebot-Extended
 Allow: /
 Disallow: /tree/
+Disallow: /schulung/
 Disallow: /ki-arbeitsplatz-onboarding-kit/
 Disallow: /tools/
 
 User-agent: Meta-ExternalAgent
 Allow: /
 Disallow: /tree/
+Disallow: /schulung/
 Disallow: /ki-arbeitsplatz-onboarding-kit/
 Disallow: /tools/
 
 User-agent: Bytespider
 Allow: /
 Disallow: /tree/
+Disallow: /schulung/
 Disallow: /ki-arbeitsplatz-onboarding-kit/
 Disallow: /tools/
 
 User-agent: DuckAssistBot
 Allow: /
 Disallow: /tree/
+Disallow: /schulung/
 Disallow: /ki-arbeitsplatz-onboarding-kit/
 Disallow: /tools/
 
 User-agent: YouBot
 Allow: /
 Disallow: /tree/
+Disallow: /schulung/
 Disallow: /ki-arbeitsplatz-onboarding-kit/
 Disallow: /tools/
 

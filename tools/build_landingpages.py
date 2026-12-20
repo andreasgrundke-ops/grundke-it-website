@@ -290,7 +290,6 @@ NAV_ITEMS = [
     ("KI im Betrieb", "/ki-fuer-kmu/", "/ki-fuer-kmu/", "ki"),
     ("Software", "/software-nach-mass/", "/software-nach-mass/", "software"),
     ("Websites", "/websites-fuer-betriebe/", "/websites-fuer-betriebe/", "websites"),
-    ("Schulungen", "/schulung/", "/schulung/", "schulung"),
     ("Preise", "/#preise", "#preise", "preise"),
 ]
 NAV_KONTAKT = ("Kontakt", "/kontakt/", "kontakt")
@@ -374,10 +373,10 @@ def nav_html(current=None, home=False):
 
 
 SECTION_PAGES = {"ki-fuer-kmu": "ki", "software-nach-mass": "software",
-                 "websites-fuer-betriebe": "websites", "schulung": "schulung"}
+                 "websites-fuer-betriebe": "websites"}
 SECTION_CHILDREN = {"e-rechnung": "ki"}
-# schulung: seit 17.12.2026 eigener Menuepunkt "Schulungen" (Andreas)
-SECTION_NONE = ("digitalbonus-bayern", "ratgeber")
+# schulung: 17.12.2026 eigener Menuepunkt, seit 20.12.2026 unverlinkt (unlisted, Andreas: nur fuer Bestandskunden)
+SECTION_NONE = ("digitalbonus-bayern", "ratgeber", "schulung")
 
 
 def section_of(slug):
@@ -623,7 +622,7 @@ def up(slug):
     return "../" * (slug.count("/") + 1)
 
 
-def head(title, desc, slug, og_title, og_desc, og_alt, tw_desc=None, tw_alt=None):
+def head(title, desc, slug, og_title, og_desc, og_alt, tw_desc=None, tw_alt=None, unlisted=False):
     """<head> bis einschliesslich style.css. tw_desc/tw_alt (seit 10.10.2026, aus meta_extra): eigene
     twitter:description und twitter:image:alt; ohne sie twitter:description = og_desc und kein Alt-Text."""
     canonical = DOMAIN + "/" + slug + "/"
@@ -636,7 +635,7 @@ def head(title, desc, slug, og_title, og_desc, og_alt, tw_desc=None, tw_alt=None
   <title>{title}</title>
   <meta name="description" content="{desc}"/>
   <meta name="author" content="Andreas Grundke"/>
-  <meta name="robots" content="index, follow, max-image-preview:large"/>
+  {robots}
   <link rel="canonical" href="{canonical}"/>
   <meta property="og:title" content="{og_title}"/>
   <meta property="og:description" content="{og_desc}"/>
@@ -665,7 +664,7 @@ def head(title, desc, slug, og_title, og_desc, og_alt, tw_desc=None, tw_alt=None
   <link rel="preload" as="font" type="font/woff2" crossorigin href="{up}assets/fonts/SpaceGrotesk-latin.woff2"/>
   {fonts}
   <link rel="stylesheet" href="{css}"/>
-""".format(title=esc(title), desc=esc_attr(desc), canonical=canonical,
+""".format(robots=('<meta name="robots" content="noindex, nofollow"/>' if unlisted else '<meta name="robots" content="index, follow, max-image-preview:large"/>'), title=esc(title), desc=esc_attr(desc), canonical=canonical,
            og_title=esc_attr(og_title), og_desc=esc_attr(og_desc), og_alt=esc_attr(og_alt),
            tw_desc=esc_attr(tw_desc or og_desc), tw_alt=tw_alt_html,
            domain=DOMAIN, up=up(slug), css=asset("css/style.css"), fonts=FONTS_STYLE)
@@ -699,7 +698,8 @@ def footer_html(places, services, current_path="", updated=None, home=False):
                 '\n{i}  <ul class="foot-links">{l}\n{i}  </ul>\n{i}</details>').format(
                     i=indent, t=title, l=links.replace("\n", "\n" + indent[6:]))
     def group_links(group):
-        return "".join(li(sv["nav"], "/" + sv["slug"] + "/") for sv in services if group_of(sv) == group)
+        return "".join(li(sv["nav"], "/" + sv["slug"] + "/") for sv in services
+                       if group_of(sv) == group and not sv.get("unlisted"))
     # IT-Sicherheitsschulung kommt seit 10.10.2026 als SERVICES-Eintrag (group "it", nach lizenzen) ueber group_links
     it_links = group_links("it") + li("Produktempfehlungen", "/empfehlungen/")
     ki_links = group_links("ki")
@@ -876,7 +876,7 @@ RATGEBER_KEYS = {"slug", "nav", "group", "kind", "title", "h1", "service_type", 
 SERVICE_KEYS = {"slug", "nav", "group", "kind", "title", "name", "h1", "h1_em", "h1_nowrap", "hero", "service_type",
                 "published", "modified", "modified_disp", "desc", "meta_extra", "k", "answer", "lead", "chat", "proof2",
                 "proof3", "intro", "raw_intro", "intro_h2", "intro_price", "cards", "cards_h2", "extra", "trust",
-                "voices", "voices_h2", "tail_blocks", "row", "prices", "prices_h2", "prices_intro", "prices_wide",
+                "voices", "voices_h2", "tail_blocks", "row", "prices", "prices_h2", "prices_intro", "prices_wide", "unlisted",
                 "prices_before", "prices_after", "price_line", "offers", "extra_schema", "faqs", "faq_h2", "aside_long",
                 "cta2_href", "cta2_text"}
 PLACE_KEYS = {"slug", "name", "title_name", "area", "k", "answer", "rows_order", "voice", "intro", "near_q", "near_a"}
@@ -1573,12 +1573,10 @@ POTENZIALCHECK_SCHEMA = {
 KI_START_TEXT = (
     '<p>Das Paket KI-Start kostet je nach Größe des Betriebs ab ' + eur(PRICES["ki_start"]) + ' netto. '
     'Microsoft 365 und Copilot bekommst du auf Wunsch über mich, ChatGPT- und Claude-Teamkonten schließt ihr '
-    'direkt beim Anbieter ab, ich richte sie ein und verwalte sie. Dazu auf Wunsch jedes Jahr eine Auffrischung '
-    'der Schulung im Portal SecureLearn. Mehr auf der Seite <a href="/lizenzen/">Lizenzen</a>.</p>'
+    'direkt beim Anbieter ab, ich richte sie ein und verwalte sie. Mehr auf der Seite <a href="/lizenzen/">Lizenzen</a>.</p>'
     if SHOW_FROM_PRICES else
     '<p>Microsoft 365 und Copilot bekommst du auf Wunsch über mich, ChatGPT- und Claude-Teamkonten schließt ihr '
-    'direkt beim Anbieter ab, ich richte sie ein und verwalte sie. Dazu auf Wunsch jedes Jahr eine Auffrischung '
-    'der Schulung im Portal SecureLearn. Mehr auf der Seite <a href="/lizenzen/">Lizenzen</a>.</p>')
+    'direkt beim Anbieter ab, ich richte sie ein und verwalte sie. Mehr auf der Seite <a href="/lizenzen/">Lizenzen</a>.</p>')
 
 
 def offer_from(name, min_price, desc, monthly=False, approx=False):
@@ -1796,7 +1794,6 @@ SERVICES = [
             ("Backup nach 3-2-1", "Drei Kopien, zwei Medien, eine außer Haus – inklusive Test der Rücksicherung.", "ico-cloud"),
             ("Virenschutz", "Zentral verwalteter Schutz (z. B. ESET) auf allen Geräten.", "ico-shield"),
             ("Firewall & VPN", "Abgesicherter Internetzugang und verschlüsselter Zugriff fürs Home-Office.", "ico-key"),
-            ("Awareness-Schulung", "Deine Mitarbeiter lernen im Schulungsportal SecureLearn, Phishing und Betrug zu erkennen.", "ico-user-check"),
         ],
         "faqs": [
             ("Reicht OneDrive oder eine externe Festplatte als Backup?",
@@ -1932,7 +1929,7 @@ SERVICES = [
             "paths": [
                 ("Abläufe automatisieren", "Schnittstellen, Dokumente auslesen, Berichte ohne Excel-Bastelei.", "/ki-automatisierung/"),
                 ("Videoanalyse und Auswertung", "Videoüberwachung mit KI: Fahrzeuge und Kennzeichen erkennen, Vorgänge zählen.", "/ki-videoanalyse/"),
-                ("KI sicher einsetzen", "Verträge, Regeln und Schulung, damit KI datenschutzgerecht läuft.", "/ki-dsgvo/"),
+                ("KI sicher einsetzen", "Verträge, Regeln und Leitplanken, damit KI datenschutzgerecht läuft.", "/ki-dsgvo/"),
                 ("Software nach Maß", "Kleine Anwendungen für Abläufe, die heute in Excel oder auf Zetteln laufen.", "/software-nach-mass/"),
             ],
         },
@@ -2036,7 +2033,7 @@ SERVICES = [
              "und sich ohne zusätzliches Personal zurückholen lassen."),
             ("Ist das für einen kleinen Betrieb nicht viel zu teuer?",
              "Du bekommst vor dem Start einen Festpreis. "
-             + ("Der Einstieg mit Verträgen, Regeln und Schulung (KI-Start) beginnt bei "
+             + ("Der Einstieg mit Verträgen und Regeln (KI-Start) beginnt bei "
                 + "{:,}".format(PRICES["ki_start"]).replace(",", ".") + " Euro netto, eine kleine Anwendung bei "
                 + "{:,}".format(PRICES["software_klein"]).replace(",", ".") + " Euro. "
                 if SHOW_FROM_PRICES else "")
@@ -2246,21 +2243,21 @@ SERVICES = [
     {
         "slug": "ki-dsgvo", "nav": "KI sicher einsetzen",
         "title": "KI sicher einsetzen: ChatGPT, Copilot & DSGVO | Grundke IT",
-        "h1": "KI sicher einsetzen: Verträge, Regeln und Schulung für den Betrieb",
+        "h1": "KI sicher einsetzen: Verträge, Regeln und Leitplanken für den Betrieb",
         "service_type": "Einführung von KI im Unternehmen, datenschutzgerecht umgesetzt",
         "published": KI_PUB_DATE, "modified": CONTENT_DATE, "modified_disp": CONTENT_DATE_DISP,
-        "cta2_href": "/schulung/", "cta2_text": "Schulung für dein Team",
+        "cta2_href": "/kontakt/", "cta2_text": "Erstgespräch vereinbaren",
         "offers": ([offer_from("KI-Start", PRICES["ki_start"],
-                               "Bestandsaufnahme, Werkzeug mit Vertrag, Leitplanken, Nutzungsrichtlinie, Schulung "
+                               "Bestandsaufnahme, Werkzeug mit Vertrag, Leitplanken, Nutzungsrichtlinie "
                                "und erste Anwendung, einmalig netto.")] if SHOW_FROM_PRICES else []),
-        "desc": ("ChatGPT, Copilot & Co. datenschutzgerecht im Betrieb: Verträge, Nutzungsrichtlinie und Schulung "
+        "desc": ("ChatGPT, Copilot & Co. datenschutzgerecht im Betrieb: Verträge, Nutzungsrichtlinie und Leitplanken "
                  "als Maßnahme zur KI-Kompetenz (Art. 4 KI-VO). Paket KI-Start."),
         # Kopf der Huelle; Beleg = Preis des Pakets KI-Start (KI_START_TEXT, FAQ), ohne
         # Projektpreise der Stundensatz wie in der FAQ „Was kostet die Einführung?“
         "k": ("Ich lege mit euch fest, welche KI-Werkzeuge erlaubt sind und welche Daten hineindürfen, in einer "
               "kurzen, verständlichen Richtlinie."),
         "answer": ("Als Grundke IT-Service aus Grasbrunn führe ich KI in Betrieben im Münchner Osten datenschutzgerecht "
-                   "ein: geschäftlicher Zugang mit Auftragsverarbeitungsvertrag, Nutzungsrichtlinie und Schulung als "
+                   "ein: geschäftlicher Zugang mit Auftragsverarbeitungsvertrag, Nutzungsrichtlinie und Leitplanken als "
                    "Maßnahme zur KI-Kompetenz nach Artikel 4 der KI-Verordnung, als Paket KI-Start zum Festpreis."),
         "proof2": (("ico-check", "Paket KI-Start ab " + eur(PRICES["ki_start"]) + " netto")
                    if SHOW_FROM_PRICES else PROOF_ADHOC),
@@ -2278,7 +2275,7 @@ SERVICES = [
             ("Wo das Modell läuft", "Eigene Hardware, EU-Rechenzentrum oder Anbieter mit Vertrag. Für jede Aufgabe die passende Stufe.", "ico-cloud"),
             ("Auftragsverarbeitungsvertrag", "Welcher Anbieter einen anbietet, was darin stehen muss und wo die Daten tatsächlich liegen.", "ico-file-text"),
             ("Nutzungsrichtlinie", "Eine verständliche Seite für die Belegschaft: erlaubte Werkzeuge, erlaubte Daten, Ansprechpartner.", "ico-list"),
-            ("Schulung der Mitarbeiter", "Artikel 4 der KI-Verordnung verlangt Maßnahmen, die die KI-Kompetenz im Unternehmen fördern. Die Schulung läuft im Portal SecureLearn.", "ico-user-check"),
+            ("KI-Kompetenz der Mitarbeiter", "Artikel 4 der KI-Verordnung verlangt Maßnahmen, die die KI-Kompetenz im Unternehmen fördern. Die Nutzungsrichtlinie ist ein Teil davon.", "ico-user-check"),
             ("Lokale KI-Server einrichten", "Ein Sprachmodell auf einem eigenen Server im Betrieb, das ohne Internetverbindung arbeitet. Für sensible Daten der sauberste Weg.", "ico-monitor"),
             ("Bestandsaufnahme", "Welche KI-Werkzeuge im Betrieb bereits benutzt werden, weiß meist niemand. Das lässt sich klären.", "ico-search-check"),
         ],
@@ -2292,7 +2289,6 @@ SERVICES = [
         <li><strong>Auftragsverarbeitung mit allen Dienstleistern</strong> prüfen und ablegen, nicht nur mit dem KI-Anbieter.</li>
         <li><strong>Technische Leitplanken:</strong> Zugriff nur über Firmenkonten, private KI-Konten auf Firmengeräten sperren, Rechte und Freigaben in Microsoft 365 aufräumen, bevor Copilot Dateien findet, die nie für alle gedacht waren.</li>
         <li><strong>Nutzungsrichtlinie:</strong> zwei Seiten, verständlich: was hineindarf, was nicht und wer Ansprechpartner ist.</li>
-        <li><strong>Mitarbeitende befähigen:</strong> die <a href="/schulung/">Schulung KI-Kompetenz</a> zum Thema KI-Kompetenz nach Artikel 4 der KI-Verordnung, in Vorbereitung und schon vormerkbar.</li>
         <li><strong>Erste Anwendung im Alltag:</strong> Zusammenfassungen, Entwürfe für Dokumente und Mails, Auswertungen. Dort sieht das Team den Nutzen.</li>
       </ol>
       <!--/more-->
@@ -2318,7 +2314,7 @@ SERVICES = [
       <p>Artikel 4 der europäischen KI-Verordnung gilt seit dem 2. Februar 2025. Mit dem sogenannten Digital Omnibus (Verordnung (EU) 2026/1744, in Kraft seit dem 27. Juli 2026) wurde er entschärft: Ein Unternehmen, das KI-Systeme einsetzt, muss nicht mehr sicherstellen, dass jeder Beschäftigte einen bestimmten Wissensstand erreicht. Es muss aber Maßnahmen ergreifen, die die KI-Kompetenz der Menschen fördern, die damit arbeiten. Das gilt für den Betrieb, in dem drei Leute ChatGPT benutzen, genauso wie für Entwickler von Hochrisiko-Anwendungen.</p>
       <p>Ein festes Schulungsprogramm schreibt die Verordnung nicht vor. Verlangt wird, dass die Maßnahmen zur Rolle und zur tatsächlichen Nutzung passen und dass das Unternehmen sie belegen kann. In Deutschland ist die Bundesnetzagentur als Aufsichtsbehörde vorgesehen. Ein eigener Bußgeldtatbestand für Artikel 4 besteht derzeit nicht, was die Sache aber nicht erledigt: Entsteht durch falsche KI-Nutzung ein Schaden, steht die Frage im Raum, ob eine angemessene Unterweisung ihn verhindert hätte.</p>
       <div class="ki-note">
-        <p>Praktisch heißt das zweierlei: eine kurze, verständliche Nutzungsrichtlinie und eine Unterweisung, die dokumentiert ist. Die Richtlinie mache ich zusammen mit dir, die Unterweisung läuft im Schulungsportal SecureLearn. Die <a href="/schulung/">IT-Sicherheitsschulung</a> enthält ein eigenes Modul zum sicheren und datenschutzgerechten Umgang mit KI-Werkzeugen und deckt damit den Teil ab, der die Belegschaft betrifft.</p>
+        <p>Praktisch heißt das zweierlei: eine kurze, verständliche Nutzungsrichtlinie und eine Unterweisung, die dokumentiert ist. Die Richtlinie mache ich zusammen mit dir.</p>
       </div>
 
       <h2>Was in eine Nutzungsrichtlinie gehört</h2>
@@ -2364,7 +2360,7 @@ SERVICES = [
              "rechtliche Frage, die ich nicht beantworte. Ich sage dir, welche Verarbeitungen bei dir "
              "tatsächlich stattfinden, damit die Frage überhaupt beurteilt werden kann."),
             ("Was kostet die Einführung?",
-             ("Das Paket KI-Start mit Bestandsaufnahme, Werkzeug, Leitplanken, Nutzungsrichtlinie, Schulung und "
+             ("Das Paket KI-Start mit Bestandsaufnahme, Werkzeug, Leitplanken, Nutzungsrichtlinie und "
               "erster Anwendung beginnt je nach Größe des Betriebs bei " + eur_txt(PRICES["ki_start"]) + " netto. Ein lokaler KI-Server "
               "hängt an der Hardware und bekommt einen eigenen Festpreis. Was in deinem Fall nötig ist, klären "
               "wir im kostenlosen Erstgespräch.")
@@ -2558,6 +2554,9 @@ SERVICES = [
         # Teilnahmenachweis, Andreas 10.10.2026), keine Kundenstimme. Text, Preise, FAQ und Course-Knoten
         # wortgleich aus der Handseite; Zahlen im deutschen Format, jeder Preis mit „zzgl. MwSt.“.
         "slug": "schulung", "nav": "IT-Sicherheitsschulung", "group": "it",
+        # 20.12.2026 (Andreas): vorerst nur fuer Bestandskunden, nicht online auffindbar: noindex, nicht in Menue,
+        # Fuss, Sitemap, llms.txt; robots.txt Disallow; keine Links von anderen Seiten
+        "unlisted": True,
         "title": "IT-Sicherheitsschulung & Datenschutz – Grundke IT-Service",
         "h1": "IT-Sicherheitsschulung<br>&amp; Datenschutz", "h1_em": "Datenschutz",
         "name": "IT-Sicherheitsschulung & Datenschutz",
@@ -3279,7 +3278,7 @@ SERVICES = [
         "h1": "Auf eine Phishing-Mail geklickt: was jetzt zu tun ist",
         "service_type": "Ratgeber",
         "published": NEW_DATE, "modified": NEW_DATE, "modified_disp": NEW_DATE_DISP,
-        "cta2_href": "/schulung/", "cta2_text": "Schulung für dein Team",
+        "cta2_href": "/kontakt/", "cta2_text": "Erstgespräch vereinbaren",
         "desc": ("Auf eine Phishing-Mail geklickt, Passwort eingegeben oder Anhang geöffnet? Was in den ersten "
                  "15 Minuten zu tun ist, je nachdem was passiert ist."),
         "lead": "Ruhe bewahren hilft mehr als Löschen. Was zu tun ist, hängt davon ab, was nach dem Klick passiert ist.",
@@ -3320,7 +3319,7 @@ SERVICES = [
       <div class="ki-note">
         <p><strong>Wenn Kundendaten betroffen sein können:</strong> Dann kann eine Meldung an die Datenschutzaufsicht innerhalb von 72 Stunden nötig sein (Art. 33 DSGVO). Ist Geld geflossen oder wurden Daten abgegriffen, kommt eine Anzeige bei der Polizei in Frage, in Bayern auch online. Beides klärst du mit deinem Datenschutzbeauftragten oder Anwalt; ich helfe, die technischen Spuren dafür zu sichern.</p>
       </div>
-      <p>Die beste Vorbeugung ist ein Team, das Phishing erkennt. Dafür gibt es die <a href="/schulung/">IT-Sicherheitsschulung</a>.</p>
+      <p>Die beste Vorbeugung ist ein Team, das Phishing erkennt.</p>
 """,
         "faqs": [
             ("Ich habe auf einen Phishing-Link geklickt, aber nichts eingegeben. Bin ich gehackt?",
@@ -3488,7 +3487,8 @@ def service_head_schema(s):
                          + ", ".join(sorted(set(mx) - META_EXTRA_KEYS)) + " auf " + slug)
     og_title = mx.get("og_title", h1_full + " – Andreas Grundke IT-Service")
     h = head(s["title"], s["desc"], slug, og_title, mx.get("og_desc", s["desc"]),
-             mx.get("og_alt", h1_full + " – Andreas Grundke IT-Service"), mx.get("tw_desc"), mx.get("tw_alt"))
+             mx.get("og_alt", h1_full + " – Andreas Grundke IT-Service"), mx.get("tw_desc"), mx.get("tw_alt"),
+             unlisted=bool(s.get("unlisted")))
 
     service_schema = {
         "@context": "https://schema.org",
@@ -3900,6 +3900,8 @@ def write_sitemap(places, services):
         urls.append((loc, mod, prio))
     urls.append(("/barrierefreiheit/", BARRIEREFREI_DATE, "0.3"))
     for s in services:
+        if s.get("unlisted"):   # z. B. schulung seit 20.12.2026: erreichbar, aber noindex und nicht gelistet
+            continue
         urls.append(("/" + s["slug"] + "/", s.get("modified", TODAY), "0.8"))
     for p in places:
         urls.append(("/it-service-" + p["slug"] + "/", PLACE_DATE, "0.8"))
