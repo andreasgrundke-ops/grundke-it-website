@@ -158,7 +158,7 @@ NEW_DATE_DISP = "7. Oktober 2026"
 ASSET_VER = "2026.11.b"
 # Sichtbare Website-Version im Fuss (seit 17.10.2026): gleicht dem Suffix von CACHE_NAME in sw.js
 # (check_static prueft das). SITE_DATE_DISP = Stand dieser Version im Fuss, Form TT.MM.JJJJ.
-SITE_VERSION = "2.3.8"
+SITE_VERSION = "2.3.9"
 SITE_DATE = "2026-12-14"
 SITE_DATE_DISP = "14.12.2026"
 # Stand der Seiten, deren sichtbarer Inhalt zuletzt geaendert wurde (dateModified, Sitemap, Abschluss).
@@ -2613,6 +2613,8 @@ SERVICES = [
         <a href=\"""" + MAILTO_SCHULUNG["ki"] + """\" class="btn-o">KI-Schulung unverbindlich anfragen</a>
       </div>
       <h2>Das Schulungsportal SecureLearn im Detail</h2>
+      <p>Das Portal wächst mit weiteren Themen. IT-Sicherheit und Datenschutz sowie die Unterweisung zur
+        KI-Kompetenz sind erst der Anfang.</p>
       <p>Alle Schulungen laufen im eigenen Portal unter schulung.grundke-it.de, zurzeit in der Erprobung mit
         Betrieben, die ich betreue. Die Inhalte sind interaktiv, werden regelmäßig aktualisiert und an neue
         Angriffsmaschen und Entwicklungen in der IT angepasst. Die Schulung lässt sich in Grenzen an euren Betrieb anpassen: Es gibt mehrere
@@ -2686,6 +2688,9 @@ SERVICES = [
              "In gewissem Umfang ja. Es gibt mehrere Schulungsbausteine und Beispiele zur Auswahl. Als Firmen-Admin "
              "wählst du die aus, die für euren Betrieb wichtig sind, etwa fünf bis zehn oder auch alle. Abschlusstest "
              "und Teilnahmebescheinigung richten sich nach deiner Auswahl."),
+            ("Welche Themen gibt es im Portal?",
+             "Zurzeit IT-Sicherheit und Datenschutz, die Schulung KI-Kompetenz ist in Vorbereitung. Das Portal ist für "
+             "verschiedene Themen angelegt, weitere Schulungen kommen nach und nach dazu."),
             ("Für wen ist die Schulung geeignet?",
              "Für kleine und mittlere Unternehmen, Handwerksbetriebe, Praxen, Kanzleien und Büros. Die Inhalte sind "
              "verständlich und praxisnah aufbereitet – ein IT-Fachwissen ist nicht nötig."),

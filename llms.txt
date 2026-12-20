@@ -72,7 +72,8 @@ Unternehmen.
 - Schulungen im eigenen Schulungsportal SecureLearn (schulung.grundke-it.de):
   interaktiv, mit Abschlusstest und Teilnahmebescheinigung, Inhalte regelmäßig
   aktualisiert; IT-Sicherheit und Datenschutz in der Erprobung, KI-Kompetenz in
-  Vorbereitung, Preise auf Anfrage. Keine Live- oder Präsenzschulungen
+  Vorbereitung, weitere Themen folgen; Preise auf Anfrage. Keine Live- oder
+  Präsenzschulungen
 
 ## Preise für Projekte (netto, Richtwerte, Stand 11.10.2026)
 
