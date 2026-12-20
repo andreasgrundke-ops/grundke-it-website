@@ -158,7 +158,7 @@ NEW_DATE_DISP = "7. Oktober 2026"
 ASSET_VER = "2026.11.b"
 # Sichtbare Website-Version im Fuss (seit 17.10.2026): gleicht dem Suffix von CACHE_NAME in sw.js
 # (check_static prueft das). SITE_DATE_DISP = Stand dieser Version im Fuss, Form TT.MM.JJJJ.
-SITE_VERSION = "2.3.9"
+SITE_VERSION = "2.3.10"
 SITE_DATE = "2026-12-14"
 SITE_DATE_DISP = "14.12.2026"
 # Stand der Seiten, deren sichtbarer Inhalt zuletzt geaendert wurde (dateModified, Sitemap, Abschluss).
@@ -1616,7 +1616,7 @@ SCHULUNG_COURSE = {
     "@type": "Course",
     "name": "IT-Sicherheitsschulung für Mitarbeiter (KMU)",
     "description": ("Praxisnahe IT-Sicherheits- und Datenschutz-Awareness-Schulung für kleine und mittlere Unternehmen: "
-                    "Phishing erkennen, sichere Passwörter, sicherer Umgang mit KI-Werkzeugen, richtiges Verhalten im "
+                    "Phishing und Betrugsanrufe erkennen, sichere Passwörter und Passkeys, Datenschutz im Alltag, richtiges Verhalten im "
                     "Arbeitsalltag. Im Online-Portal mit Abschlusstest und Teilnahmebescheinigung, zurzeit in der "
                     "Erprobung."),
     "provider": {
@@ -2577,15 +2577,15 @@ SERVICES = [
             "tw_desc": "IT-Sicherheitsschulung für KMUs im Online-Portal: kurze Etappen, Abschlusstest und Teilnahmebescheinigung, zurzeit in der Erprobung.",
             "tw_alt": "Grundke IT-Service – IT-Sicherheitsschulung",
         },
-        "k": ("In der Schulung lernt euer Team, Phishing-Mails zu erkennen und KI-Werkzeuge zu nutzen, ohne Kundendaten "
-              "preiszugeben."),
+        "k": ("In der Schulung lernt euer Team, Phishing-Mails und Betrugsanrufe zu erkennen und Kundendaten zu "
+              "schützen."),
         "answer": ("Schulungen von Grundke IT-Service aus Grasbrunn gibt es im eigenen Schulungsportal SecureLearn: "
                    "interaktiv, in rund 30 Minuten am Rechner, Tablet oder Handy, mit Abschlusstest und "
                    "Teilnahmebescheinigung als PDF. Die Inhalte werden regelmäßig aktualisiert und an neue "
                    "Angriffsmaschen angepasst. Das Portal ist in der Erprobung, Preise gibt es auf Anfrage."),
         # Beleg der Seite aus der FAQ „Hilft die Schulung bei der DSGVO …?“ („Organisatorische“ statt
         # „Anerkannte“, liest sich sonst wie eine Zertifizierung)
-        "proof2": ("ico-shield", "Organisatorische Maßnahme nach Art. 32 DSGVO"),
+        "proof2": ("ico-check", "In Erprobung, Preis auf Anfrage"),
         # 14.12.2026: Karten folgen den sieben Modulen des Portal-Kurses „IT-Sicherheit und Datenschutz 2026“
         # (securelearn content/courses/securelearn-itsec-ds-2026); KI-Kompetenz ist eine eigene Schulung (extra)
         "cards_h2": "IT-Sicherheit und Datenschutz: was dein Team lernt",
@@ -2613,17 +2613,18 @@ SERVICES = [
         <a href=\"""" + MAILTO_SCHULUNG["ki"] + """\" class="btn-o">KI-Schulung unverbindlich anfragen</a>
       </div>
       <h2>Das Schulungsportal SecureLearn im Detail</h2>
-      <p>Das Portal wächst mit weiteren Themen. IT-Sicherheit und Datenschutz sowie die Unterweisung zur
-        KI-Kompetenz sind erst der Anfang.</p>
+      <p>Das Portal wächst mit weiteren Themen. IT-Sicherheit und Datenschutz sowie eine Schulung zur
+        KI-Kompetenz (Art. 4 KI-Verordnung) sind erst der Anfang.</p>
       <p>Alle Schulungen laufen im eigenen Portal unter schulung.grundke-it.de, zurzeit in der Erprobung mit
-        Betrieben, die ich betreue. Die Inhalte sind interaktiv, werden regelmäßig aktualisiert und an neue
-        Angriffsmaschen und Entwicklungen in der IT angepasst. Die Schulung lässt sich in Grenzen an euren Betrieb anpassen: Es gibt mehrere
-        Schulungsbausteine und Beispiele zur Auswahl, und der Firmen-Admin nimmt die, die er für wichtig hält,
-        etwa fünf bis zehn oder auch alle. So ist es aufgebaut:</p>
+        einem Betrieb, den ich betreue. Die Inhalte sind interaktiv und sollen regelmäßig an neue
+        Angriffsmaschen und Entwicklungen in der IT angepasst werden. Geplant ist, dass sich die Schulung in Grenzen
+        an euren Betrieb anpassen lässt: Der Firmen-Admin wählt aus mehreren Schulungsbausteinen und Beispielen die aus,
+        die er für wichtig hält, und auf Wunsch erstelle ich eigene Bausteine aus eurem Arbeitsalltag. In der Erprobung
+        läuft die Schulung noch mit allen Etappen. So ist es aufgebaut:</p>
       <h3>Für den Firmeninhaber</h3>
       <ul class="lp-checklist">
         <li>Eigener Admin-Zugang</li>
-        <li>Schulung zuschneiden: Bausteine und Beispiele auswählen, die für euren Betrieb wichtig sind</li>
+        <li>Geplant: Bausteine und Beispiele auswählen, die für euren Betrieb wichtig sind</li>
         <li>Mitarbeiter einladen und verwalten</li>
         <li>Teilnahmeliste mit Bestätigung herunterladen</li>
         <li>Wöchentliche Erinnerung an alle, die noch offen sind</li>
@@ -2632,7 +2633,7 @@ SERVICES = [
       <ul class="lp-checklist">
         <li>Schulung im eigenen Tempo durcharbeiten</li>
         <li>Verständlich, praxisnah, kein IT-Fachwissen nötig</li>
-        <li>Abschlusstest am Ende, bestanden ab 80 %</li>
+        <li>Abschlussfragen am Ende, abgeschlossen mit 80 % richtigen Antworten</li>
         <li>Teilnahmebescheinigung als PDF</li>
       </ul>
 """,
@@ -2642,28 +2643,28 @@ SERVICES = [
         # Abzeichen, Portal und Kombi ohne Hervorhebung und ohne Abzeichen („Beste Wahl“ entfaellt).
         "prices_before": "Das Schulungsportal SecureLearn im Detail",
         "prices_wide": True,
-        "prices_intro": ("<strong>Das Portal ist in der Erprobung.</strong> Zurzeit nutzen es Betriebe, die ich betreue. "
-                         "Preise gibt es auf Anfrage. Deine Anfrage ist unverbindlich, ein Vertrag kommt erst nach "
-                         "Abschluss der Erprobung zustande. Ich melde mich, sobald es so weit ist."),
+        "prices_h2": "Stand und Anfrage",
+        "prices_intro": ("<strong>Das Portal ist in der Erprobung.</strong> Zurzeit erprobt es ein Betrieb, den ich betreue. "
+                         "Preise gibt es auf Anfrage. Deine Anfrage ist unverbindlich. Während der Erprobung schließe ich keine Verträge und nehme kein Geld. Ich melde mich, sobald ich das Portal anbieten kann."),
         "prices": [
             # Portal und Kombi: Pilotphase, kein Preis ausgewiesen (Andreas 13.11.2026)
             ("IT-Sicherheit und Datenschutz", "In Erprobung",
              "Deine Mitarbeiter arbeiten die Schulung eigenständig durch, wann und wo sie wollen. Die Inhalte sollen "
-             "mindestens halbjährlich an aktuelle Bedrohungen angepasst werden.", True, "Preis auf Anfrage",
+             "regelmäßig an aktuelle Bedrohungen angepasst werden.", True, "Preis auf Anfrage",
              {"badge": None,
-              "feats": ["Eigener Firmenzugang mit Mitarbeiterverwaltung", "Inhalte mindestens alle 6 Monate aktualisiert",
-                        "Abschlusstest und Teilnahmebescheinigung je Teilnehmer", "Teilnahmeliste als Nachweis für den Inhaber"],
+              "feats": ["Eigener Firmenzugang mit Mitarbeiterverwaltung", "Geplant: Aktualisierung zweimal im Jahr",
+                        "Abschlussfragen und Teilnahmebescheinigung je Teilnehmer", "Teilnahmeliste zum Herunterladen, für eure Unterlagen"],
               "btn": ("Unverbindlich anfragen", MAILTO_SCHULUNG["portal"])}),
             ("KI-Kompetenz", "In Vorbereitung",
              "Die zweite Schulung im Portal, für alle im Betrieb, die mit ChatGPT, Copilot oder anderen KI-Werkzeugen "
              "arbeiten.", False, "Preis auf Anfrage",
              {"feats": ["Was KI kann und was nicht", "Firmendaten und KI: was hinein darf",
-                        "Abschlusstest und Teilnahmebescheinigung je Teilnehmer"],
+                        "Abschlussfragen und Teilnahmebescheinigung je Teilnehmer"],
               "btn": ("Unverbindlich anfragen", MAILTO_SCHULUNG["ki"])}),
         ],
         # Satz aus dem frueheren Abschluss „Noch Fragen?“ (Rechenbeispiel mit Portalpreis am 13.11.2026 entfernt)
-        "prices_after": ('      <p><strong>Noch Fragen?</strong> Schreib mir – ich berate dich gerne, welche Variante für '
-                         'dein Team passt.</p>\n'
+        "prices_after": ('      <p><strong>Noch Fragen?</strong> Schreib mir, wenn du Fragen zum Portal hast. '
+                         'Über Verbesserungsvorschläge freue ich mich.</p>\n'
                          '      <p>Du hast als Teilnehmer oder Firmen-Admin schon einen Zugang?</p>\n'
                          '      <div class="card-cta">\n'
                          '        <a href="https://schulung.grundke-it.de" class="btn-p">Zur Schulungsplattform</a>\n'
@@ -2674,20 +2675,22 @@ SERVICES = [
         "aside_long": True,
         "faqs": [
             ("Was kostet eine IT-Sicherheitsschulung?",
-             "Preise gibt es auf Anfrage. Das Online-Portal ist zurzeit in der Erprobung und wird von Betrieben "
-             "genutzt, die ich betreue. Anfragen kannst du schon jetzt, unverbindlich; ein Vertrag kommt erst nach "
-             "Abschluss der Erprobung zustande."),
+             "Preise gibt es auf Anfrage. Das Online-Portal ist zurzeit in der Erprobung, ein Betrieb, den ich "
+             "betreue, nutzt es. Deine Anfrage ist unverbindlich. Während der Erprobung schließe ich keine Verträge und nehme kein Geld. Ich melde mich, sobald ich das Portal anbieten kann."),
             ("Wie läuft die Schulung im Portal ab?",
              "Deine Mitarbeiter bekommen einen persönlichen Link und arbeiten kurze Etappen durch, als Text oder "
              "Video: Phishing, Betrugsanrufe und Deepfakes, Passwörter und Passkeys, Datenschutz im Alltag, Backup "
-             "und das Verhalten im Ernstfall. Am Ende steht ein Abschlusstest, bestanden ab 80 %."),
+             "und das Verhalten im Ernstfall. Am Ende beantworten deine Mitarbeiter Abschlussfragen; "
+             "abgeschlossen ist die Schulung mit 80 % richtigen Antworten."),
             ("Bekommen die Mitarbeiter einen Nachweis?",
              "Ja. Jeder Teilnehmer erhält eine Teilnahmebescheinigung als PDF. Als Inhaber lädst du im Portal "
-             "zusätzlich eine Teilnahmeliste herunter, als Nachweis für Versicherung und Audit."),
+             "zusätzlich eine Teilnahmeliste herunter, damit ihr die Teilnahme belegen könnt, etwa gegenüber Versicherung "
+             "oder Prüfer."),
             ("Kann ich die Schulung an unseren Betrieb anpassen?",
-             "In gewissem Umfang ja. Es gibt mehrere Schulungsbausteine und Beispiele zur Auswahl. Als Firmen-Admin "
-             "wählst du die aus, die für euren Betrieb wichtig sind, etwa fünf bis zehn oder auch alle. Abschlusstest "
-             "und Teilnahmebescheinigung richten sich nach deiner Auswahl."),
+             "Geplant ist, dass du als Firmen-Admin aus mehreren Bausteinen und Beispielen die auswählst, die für "
+             "euren Betrieb wichtig sind. Auf Wunsch erstelle ich auch eigene Bausteine aus eurem Arbeitsalltag; dafür "
+             "brauche ich je Baustein das Thema, eine kurze Beschreibung und Beispiele aus eurem Betrieb. In der "
+             "Erprobung läuft die Schulung noch mit allen Etappen."),
             ("Welche Themen gibt es im Portal?",
              "Zurzeit IT-Sicherheit und Datenschutz, die Schulung KI-Kompetenz ist in Vorbereitung. Das Portal ist für "
              "verschiedene Themen angelegt, weitere Schulungen kommen nach und nach dazu."),
@@ -2695,7 +2698,7 @@ SERVICES = [
              "Für kleine und mittlere Unternehmen, Handwerksbetriebe, Praxen, Kanzleien und Büros. Die Inhalte sind "
              "verständlich und praxisnah aufbereitet – ein IT-Fachwissen ist nicht nötig."),
             ("Wie aktuell sind die Schulungsinhalte?",
-             "Das Online-Portal ist in der Erprobung. Seine Inhalte sollen mindestens alle sechs Monate an aktuelle Bedrohungen angepasst werden, "
+             "Das Online-Portal ist in der Erprobung. Seine Inhalte sollen regelmäßig an aktuelle Bedrohungen angepasst werden, geplant ist zweimal im Jahr, "
              "damit dein Team über neue Betrugsmaschen und Angriffswege informiert bleibt."),
             ("Findet die Schulung online oder vor Ort statt?",
              "Online. Das Portal läuft im Browser auf Rechner, Tablet oder Handy, auch im Home-Office: Deine "
@@ -2704,9 +2707,10 @@ SERVICES = [
              "Rund 30 Minuten. Deine Mitarbeiter arbeiten im eigenen Tempo, jederzeit unterbrechbar und ohne "
              "Zeitdruck."),
             ("Hilft die Schulung bei der DSGVO und anderen Compliance-Pflichten?",
-             "Die Schulung vermittelt Grundlagen. Die Sensibilisierung der Mitarbeiter gilt als organisatorische "
-             "Maßnahme nach Art. 32 DSGVO und wird von Cyber-Versicherungen und bei Audits häufig verlangt. Die Teilnahme "
-             "wird mit Teilnahmebescheinigung, Abschlusstest und Teilnahmeliste dokumentiert. "
+             "Die Schulung vermittelt Grundlagen. Die Sensibilisierung der Mitarbeiter kann Teil eurer technischen und "
+             "organisatorischen Maßnahmen nach Art. 32 DSGVO sein. Cyber-Versicherungen fragen in ihren Fragebögen oft "
+             "nach Schulungen. Die Teilnahme wird mit Teilnahmebescheinigung, Abschlussfragen und Teilnahmeliste "
+             "dokumentiert. "
              "Ob damit eine Pflicht eures Betriebs erfüllt ist, beurteilt ihr selbst."),
         ],
     },
