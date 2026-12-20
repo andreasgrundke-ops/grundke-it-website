@@ -69,9 +69,11 @@ Unternehmen.
 - E-Rechnung: Auswahl, Einrichtung, Anpassung oder Wechsel des Rechnungsprogramms
   für Betriebe ohne passendes Werkzeug, Empfang, Ausstellung, Ablage und Weg zur
   Steuerberatung, eigener Export aus Fachanwendungen
-- Schulung IT-Sicherheit und Datenschutz für KMU (Live per Microsoft Teams,
-  Online-Portal in der Pilotphase, Preise ab 2027 auf Anfrage);
-  Schulung KI-Kompetenz in Vorbereitung
+- Schulungen ausschließlich im eigenen Schulungsportal SecureLearn
+  (schulung.grundke-it.de): interaktiv, mit Abschlusstest und
+  Teilnahmebescheinigung, Inhalte regelmäßig aktualisiert; IT-Sicherheit und
+  Datenschutz in der Pilotphase, KI-Kompetenz in Vorbereitung, Preise ab 2027
+  auf Anfrage. Keine Live- oder Präsenzschulungen
 
 ## Preise für Projekte (netto, Richtwerte, Stand 11.10.2026)
 
