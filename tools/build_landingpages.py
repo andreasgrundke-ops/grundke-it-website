@@ -2615,10 +2615,13 @@ SERVICES = [
       <h2>Das Schulungsportal SecureLearn im Detail</h2>
       <p>Alle Schulungen laufen im eigenen Portal unter schulung.grundke-it.de, zurzeit in der Erprobung mit
         Betrieben, die ich betreue. Die Inhalte sind interaktiv, werden regelmäßig aktualisiert und an neue
-        Angriffsmaschen und Entwicklungen in der IT angepasst. So ist es aufgebaut:</p>
+        Angriffsmaschen und Entwicklungen in der IT angepasst. Die Schulung lässt sich in Grenzen an euren Betrieb anpassen: Es gibt mehrere
+        Schulungsbausteine und Beispiele zur Auswahl, und der Firmen-Admin nimmt die, die er für wichtig hält,
+        etwa fünf bis zehn oder auch alle. So ist es aufgebaut:</p>
       <h3>Für den Firmeninhaber</h3>
       <ul class="lp-checklist">
         <li>Eigener Admin-Zugang</li>
+        <li>Schulung zuschneiden: Bausteine und Beispiele auswählen, die für euren Betrieb wichtig sind</li>
         <li>Mitarbeiter einladen und verwalten</li>
         <li>Teilnahmeliste mit Bestätigung herunterladen</li>
         <li>Wöchentliche Erinnerung an alle, die noch offen sind</li>
@@ -2679,6 +2682,10 @@ SERVICES = [
             ("Bekommen die Mitarbeiter einen Nachweis?",
              "Ja. Jeder Teilnehmer erhält eine Teilnahmebescheinigung als PDF. Als Inhaber lädst du im Portal "
              "zusätzlich eine Teilnahmeliste herunter, als Nachweis für Versicherung und Audit."),
+            ("Kann ich die Schulung an unseren Betrieb anpassen?",
+             "In gewissem Umfang ja. Es gibt mehrere Schulungsbausteine und Beispiele zur Auswahl. Als Firmen-Admin "
+             "wählst du die aus, die für euren Betrieb wichtig sind, etwa fünf bis zehn oder auch alle. Abschlusstest "
+             "und Teilnahmebescheinigung richten sich nach deiner Auswahl."),
             ("Für wen ist die Schulung geeignet?",
              "Für kleine und mittlere Unternehmen, Handwerksbetriebe, Praxen, Kanzleien und Büros. Die Inhalte sind "
              "verständlich und praxisnah aufbereitet – ein IT-Fachwissen ist nicht nötig."),
