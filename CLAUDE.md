@@ -39,7 +39,7 @@ KI-Anwendungen fuer den Betrieb.
    alte Version, obwohl der Deploy durch ist. Das ist hier schon zweimal passiert.
 
 ### Unverlinkte Seiten
-`/tree/`, `/ki-arbeitsplatz-onboarding-kit/` und seit 20.12.2026 `/schulung/` (Andreas: Schulungsportal vorerst nur für Bestandskunden; im Generator `"unlisted": True`, dann noindex, nicht in Menü, Fuß, Sitemap, llms.txt) sind **bewusst nicht verlinkt**: kein Eintrag in
+`/tree/`, `/ki-arbeitsplatz-onboarding-kit/` sind **bewusst nicht verlinkt**. `/schulung/` ist seit 20.12.2026 abends wieder gelistet, aber ohne Verkauf: „in Erprobung“, Preis auf Anfrage, Anfrage unverbindlich (FernUSG-Klärung offen). Ausblenden ginge über `"unlisted": True` im SERVICES-Eintrag: kein Eintrag in
 Navigation, Footer oder `sitemap.xml`, `<meta name="robots" content="noindex, nofollow">` im Kopf und
 `Disallow` in `robots.txt` fuer alle Crawler einschliesslich der KI-Bots. Wer den Link hat, kommt
 ohne Zugangsdaten hinein — das ist so gewollt, ist aber **kein Zugriffsschutz**. Das Repo ist public,

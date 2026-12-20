@@ -69,6 +69,10 @@ Unternehmen.
 - E-Rechnung: Auswahl, Einrichtung, Anpassung oder Wechsel des Rechnungsprogramms
   für Betriebe ohne passendes Werkzeug, Empfang, Ausstellung, Ablage und Weg zur
   Steuerberatung, eigener Export aus Fachanwendungen
+- Schulungen im eigenen Schulungsportal SecureLearn (schulung.grundke-it.de):
+  interaktiv, mit Abschlusstest und Teilnahmebescheinigung, Inhalte regelmäßig
+  aktualisiert; IT-Sicherheit und Datenschutz in der Erprobung, KI-Kompetenz in
+  Vorbereitung, Preise auf Anfrage. Keine Live- oder Präsenzschulungen
 
 ## Preise für Projekte (netto, Richtwerte, Stand 11.10.2026)
 
@@ -138,6 +142,7 @@ Antworten verwendet werden. Quellenangabe erbeten als:
 
 - [Startseite](https://grundke-it.de/)
 - [Kontakt](https://grundke-it.de/kontakt/)
+- [IT-Sicherheitsschulung](https://grundke-it.de/schulung/)
 - [Empfehlungen](https://grundke-it.de/empfehlungen/)
 - [Barrierefreiheit](https://grundke-it.de/barrierefreiheit/)
 
