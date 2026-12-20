@@ -158,7 +158,7 @@ NEW_DATE_DISP = "7. Oktober 2026"
 ASSET_VER = "2026.11.b"
 # Sichtbare Website-Version im Fuss (seit 17.10.2026): gleicht dem Suffix von CACHE_NAME in sw.js
 # (check_static prueft das). SITE_DATE_DISP = Stand dieser Version im Fuss, Form TT.MM.JJJJ.
-SITE_VERSION = "2.3.7"
+SITE_VERSION = "2.3.8"
 SITE_DATE = "2026-12-14"
 SITE_DATE_DISP = "14.12.2026"
 # Stand der Seiten, deren sichtbarer Inhalt zuletzt geaendert wurde (dateModified, Sitemap, Abschluss).
@@ -1618,8 +1618,8 @@ SCHULUNG_COURSE = {
     "name": "IT-Sicherheitsschulung für Mitarbeiter (KMU)",
     "description": ("Praxisnahe IT-Sicherheits- und Datenschutz-Awareness-Schulung für kleine und mittlere Unternehmen: "
                     "Phishing erkennen, sichere Passwörter, sicherer Umgang mit KI-Werkzeugen, richtiges Verhalten im "
-                    "Arbeitsalltag. Live per Microsoft Teams; das Online-Portal mit Quiz und Teilnahmebescheinigung "
-                    "läuft in der Pilotphase."),
+                    "Arbeitsalltag. Im Online-Portal mit Abschlusstest und Teilnahmebescheinigung, zurzeit in der "
+                    "Pilotphase."),
     "provider": {
         "@type": "Organization",
         "@id": BUSINESS_ID,
@@ -1636,17 +1636,10 @@ _SCHULUNG_MAIL_END = ("%0A%0AMein%20Unternehmen%20%2F%20meine%20Situation%3A%0A%
                       "---%0AMit%20dem%20Absenden%20dieser%20E-Mail%20stimme%20ich%20der%20Verarbeitung%20meiner%20Angaben"
                       "%20gem%C3%A4%C3%9F%20der%20Datenschutzerkl%C3%A4rung%20zu%20(https%3A%2F%2Fgrundke-it.de%2Fdatenschutz%2F).")
 MAILTO_SCHULUNG = {
-    "live": ("mailto:" + SITE_EMAIL + "?subject=Anfrage%20IT-Sicherheitsschulung%20(Live)%20%C3%BCber%20grundke-it.de"
-             "&amp;body=Hallo%20Andreas%2C%0A%0Aich%20interessiere%20mich%20f%C3%BCr%20eine%20pers%C3%B6nliche%20"
-             "IT-Sicherheitsschulung%20per%20Teams.%0A%0AAnzahl%20Teilnehmer%3A%20%0AGew%C3%BCnschter%20Termin%3A%20"
-             + _SCHULUNG_MAIL_END),
+    # 20.12.2026: Live-Schulung und Kombi-Paket entfallen (Andreas: nur noch das Schulungsportal)
     "portal": ("mailto:" + SITE_EMAIL + "?subject=Anfrage%20Schulungs-Portal%20%C3%BCber%20grundke-it.de"
                "&amp;body=Hallo%20Andreas%2C%0A%0Aich%20interessiere%20mich%20f%C3%BCr%20den%20Zugang%20zum%20"
                "Online-Schulungsportal.%0A%0AAnzahl%20Mitarbeiter%3A%20" + _SCHULUNG_MAIL_END),
-    "kombi": ("mailto:" + SITE_EMAIL + "?subject=Anfrage%20Kombi-Schulungspaket%20%C3%BCber%20grundke-it.de"
-              "&amp;body=Hallo%20Andreas%2C%0A%0Aich%20interessiere%20mich%20f%C3%BCr%20das%20Kombi-Paket%20"
-              "(Live-Schulung%20%2B%20Portal-Zugang).%0A%0AAnzahl%20Mitarbeiter%3A%20%0AGew%C3%BCnschter%20Termin%20"
-              "f%C3%BCr%20Live-Schulung%3A%20" + _SCHULUNG_MAIL_END),
     # 14.12.2026: zweite Schulung KI-Kompetenz, noch nicht buchbar, nur vormerken
     "ki": ("mailto:" + SITE_EMAIL + "?subject=Vormerkung%20Schulung%20KI-Kompetenz%20%C3%BCber%20grundke-it.de"
            "&amp;body=Hallo%20Andreas%2C%0A%0Abitte%20merk%20mich%20f%C3%BCr%20die%20Schulung%20KI-Kompetenz%20vor."
@@ -2571,23 +2564,25 @@ SERVICES = [
         "service_type": "IT-Sicherheitsschulung für Mitarbeiter",
         # published: fruehester belegter Stand der Seite (erster Commit des Repos)
         # 14.12.2026: Themen nach Portal-Kurs, Schulung KI-Kompetenz vormerkbar, Preise ab 2027 auf Anfrage
-        "published": "2026-04-10", "modified": "2026-12-14", "modified_disp": "14. Dezember 2026",
+        # 20.12.2026: nur noch das Online-Portal, Live-Schulung per Teams entfaellt (Andreas)
+        "published": "2026-04-10", "modified": "2026-12-20", "modified_disp": "20. Dezember 2026",
         "cta2_href": "/it-sicherheit-backup/", "cta2_text": "IT-Sicherheit & Backup",
-        "desc": ("IT-Sicherheitsschulung für KMUs: Live per Teams, Online-Portal mit Quiz und Teilnahmebescheinigung "
-                 "in der Pilotphase. Preise auf Anfrage. Grundke IT-Service, München Ost."),
+        "desc": ("IT-Sicherheitsschulung für KMUs im Online-Portal: kurze Etappen, Abschlusstest und "
+                 "Teilnahmebescheinigung, zurzeit in der Pilotphase. Preise auf Anfrage. Grundke IT-Service, München Ost."),
         "meta_extra": {
             "og_title": "IT-Sicherheitsschulung – Grundke IT-Service",
-            "og_desc": ("IT-Sicherheitsschulung für KMUs: Live per Teams, Online-Portal mit Quiz und "
-                        "Teilnahmebescheinigung in der Pilotphase. Preise auf Anfrage."),
+            "og_desc": ("IT-Sicherheitsschulung für KMUs im Online-Portal: kurze Etappen, Abschlusstest und "
+                        "Teilnahmebescheinigung, zurzeit in der Pilotphase. Preise auf Anfrage."),
             "og_alt": "Grundke IT-Service – IT-Sicherheitsschulung",
-            "tw_desc": "IT-Sicherheitsschulung für KMUs: Live per Teams, Online-Portal mit Quiz und Teilnahmebescheinigung in der Pilotphase.",
+            "tw_desc": "IT-Sicherheitsschulung für KMUs im Online-Portal: kurze Etappen, Abschlusstest und Teilnahmebescheinigung, zurzeit in der Pilotphase.",
             "tw_alt": "Grundke IT-Service – IT-Sicherheitsschulung",
         },
         "k": ("In der Schulung lernt euer Team, Phishing-Mails zu erkennen und KI-Werkzeuge zu nutzen, ohne Kundendaten "
               "preiszugeben."),
-        "answer": ("Die IT-Sicherheitsschulung von Grundke IT-Service aus Grasbrunn läuft live per Microsoft Teams, dauert "
-                   "rund 1,5 Stunden und jeder Teilnehmer bekommt eine Teilnahmebescheinigung als PDF. Das Online-Portal "
-                   "läuft in der Pilotphase und lässt sich vormerken. Preise gibt es ab 2027 auf Anfrage."),
+        "answer": ("Die IT-Sicherheitsschulung von Grundke IT-Service aus Grasbrunn läuft im Online-Portal: Deine "
+                   "Mitarbeiter arbeiten sie in rund 30 Minuten am Rechner, Tablet oder Handy durch, mit Abschlusstest "
+                   "und Teilnahmebescheinigung als PDF. Das Portal läuft in der Pilotphase und lässt sich vormerken. "
+                   "Preise gibt es ab 2027 auf Anfrage."),
         # Beleg der Seite aus der FAQ „Hilft die Schulung bei der DSGVO …?“ („Organisatorische“ statt
         # „Anerkannte“, liest sich sonst wie eine Zertifizierung)
         "proof2": ("ico-shield", "Organisatorische Maßnahme nach Art. 32 DSGVO"),
@@ -2630,40 +2625,33 @@ SERVICES = [
       <ul class="lp-checklist">
         <li>Schulung im eigenen Tempo durcharbeiten</li>
         <li>Verständlich, praxisnah, kein IT-Fachwissen nötig</li>
-        <li>Quiz am Ende, bestanden ab 80 %</li>
+        <li>Abschlusstest am Ende, bestanden ab 80 %</li>
         <li>Teilnahmebescheinigung als PDF</li>
       </ul>
 """,
         # Hinweis zum Portal direkt ueber den Preiskarten (wie bisher in der Naehe der Preise). Nach dem Design-Review:
         # Preise vor „Das Online-Portal im Detail“, damit „in Vorbereitung“ vor der Beschreibung des Portals steht;
-        # Karten bis 1023 px untereinander (prices_wide); hervorgehoben ist das buchbare Angebot (Live-Schulung) ohne
+        # Karten bis 1023 px untereinander (prices_wide); hervorgehoben ist seit 20.12.2026 das Portal (IT-Sicherheit) ohne
         # Abzeichen, Portal und Kombi ohne Hervorhebung und ohne Abzeichen („Beste Wahl“ entfaellt).
         "prices_before": "Das Online-Portal im Detail",
         "prices_wide": True,
-        "prices_intro": ("<strong>Die Pilotphase läuft.</strong> Preise gibt es ab 2027 auf Anfrage. Das Online-Portal "
-                         "und das Kombi-Paket kannst du schon vormerken, ich melde mich dann. "
-                         "Die Live-Schulung ist buchbar."),
+        "prices_intro": ("<strong>Die Pilotphase läuft.</strong> Preise gibt es ab 2027 auf Anfrage. Beide Schulungen "
+                         "kannst du schon vormerken, ich melde mich dann."),
         "prices": [
-            ("Live-Schulung", "Auf Anfrage",
-             "Interaktive Schulung mit Präsentation, echten Beispielen und Raum für Fragen. Direkt auf dein Unternehmen "
-             "zugeschnitten – für Teams jeder Größe.", True, "Dauer rund 1,5 Stunden",
-             {"badge": None,
-              "feats": ["1:1 oder Gruppenformat per Microsoft Teams", "Phishing, Passwörter, Social Engineering, DSGVO",
-                        "Empfohlene Dauer: 1,5 Stunden", "Unterlagen als PDF zum Nachschlagen"],
-              "btn": ("Schulung anfragen", MAILTO_SCHULUNG["live"])}),
             # Portal und Kombi: Pilotphase, kein Preis ausgewiesen (Andreas 13.11.2026)
-            ("Online-Portal (Pilotphase)", "Pilotphase",
+            ("IT-Sicherheit und Datenschutz", "Pilotphase",
              "Deine Mitarbeiter arbeiten die Schulung eigenständig durch, wann und wo sie wollen. Die Inhalte sollen "
-             "mindestens halbjährlich an aktuelle Bedrohungen angepasst werden.", False, "Preise ab 2027 auf Anfrage",
-             {"feats": ["Eigener Firmenzugang mit Mitarbeiterverwaltung", "Inhalte mindestens alle 6 Monate aktualisiert",
-                        "Quiz und Teilnahmebescheinigung je Teilnehmer", "Teilnahmeliste als Nachweis für den Inhaber"],
+             "mindestens halbjährlich an aktuelle Bedrohungen angepasst werden.", True, "Preise ab 2027 auf Anfrage",
+             {"badge": None,
+              "feats": ["Eigener Firmenzugang mit Mitarbeiterverwaltung", "Inhalte mindestens alle 6 Monate aktualisiert",
+                        "Abschlusstest und Teilnahmebescheinigung je Teilnehmer", "Teilnahmeliste als Nachweis für den Inhaber"],
               "btn": ("Portal vormerken", MAILTO_SCHULUNG["portal"])}),
-            ("Kombi-Paket (Pilotphase)", "Pilotphase",
-             "Die Live-Schulung bringt alle auf denselben Stand, das Portal frischt das Wissen danach jedes Halbjahr auf.",
-             False, "Preise ab 2027 auf Anfrage",
-             {"feats": ["Live-Schulung per Teams (1,5h)", "Portal-Zugang für alle Mitarbeiter",
-                        "Quiz, Teilnahmebescheinigungen und Teilnahmeliste"],
-              "btn": ("Kombi-Paket vormerken", MAILTO_SCHULUNG["kombi"])}),
+            ("KI-Kompetenz", "In Vorbereitung",
+             "Die zweite Schulung im Portal, für alle im Betrieb, die mit ChatGPT, Copilot oder anderen KI-Werkzeugen "
+             "arbeiten.", False, "Preise ab 2027 auf Anfrage",
+             {"feats": ["Was KI kann und was nicht", "Firmendaten und KI: was hinein darf",
+                        "Abschlusstest und Teilnahmebescheinigung je Teilnehmer"],
+              "btn": ("KI-Schulung vormerken", MAILTO_SCHULUNG["ki"])}),
         ],
         # Satz aus dem frueheren Abschluss „Noch Fragen?“ (Rechenbeispiel mit Portalpreis am 13.11.2026 entfernt)
         "prices_after": ('      <p><strong>Noch Fragen?</strong> Schreib mir – ich berate dich gerne, welche Variante für '
@@ -2678,17 +2666,15 @@ SERVICES = [
         "aside_long": True,
         "faqs": [
             ("Was kostet eine IT-Sicherheitsschulung?",
-             "Zurzeit läuft die Pilotphase, ein erster Betrieb nutzt das Online-Portal. Preise für die Live-Schulung, "
-             "das Portal und das Kombi-Paket gibt es ab 2027 auf Anfrage; vormerken oder anfragen kannst du schon jetzt."),
-            ("Wie läuft die Live-Schulung ab?",
-             "Die Live-Schulung findet interaktiv per Microsoft Teams statt und dauert rund 1,5 Stunden. Inhalte sind "
-             "unter anderem Phishing, Betrugsanrufe und Deepfakes, Passwörter und Passkeys, Datenschutz im Alltag, "
-             "Backup und das Verhalten im Ernstfall – mit echten Beispielen und Raum für Fragen. Die Unterlagen erhältst du "
-             "anschließend als PDF zum Nachschlagen."),
+             "Zurzeit läuft die Pilotphase, ein erster Betrieb nutzt das Online-Portal. Preise gibt es ab 2027 auf "
+             "Anfrage; vormerken oder anfragen kannst du schon jetzt."),
+            ("Wie läuft die Schulung im Portal ab?",
+             "Deine Mitarbeiter bekommen einen persönlichen Link und arbeiten kurze Etappen durch, als Text oder "
+             "Video: Phishing, Betrugsanrufe und Deepfakes, Passwörter und Passkeys, Datenschutz im Alltag, Backup "
+             "und das Verhalten im Ernstfall. Am Ende steht ein Abschlusstest, bestanden ab 80 %."),
             ("Bekommen die Mitarbeiter einen Nachweis?",
-             "Ja. Jeder Teilnehmer erhält eine Teilnahmebescheinigung als PDF. Sobald das Online-Portal startet, kannst du dort als "
-             "Inhaber zusätzlich eine Teilnahmeliste herunterladen, als Nachweis für Versicherung und "
-             "Audit."),
+             "Ja. Jeder Teilnehmer erhält eine Teilnahmebescheinigung als PDF. Als Inhaber lädst du im Portal "
+             "zusätzlich eine Teilnahmeliste herunter, als Nachweis für Versicherung und Audit."),
             ("Für wen ist die Schulung geeignet?",
              "Für kleine und mittlere Unternehmen, Handwerksbetriebe, Praxen, Kanzleien und Büros. Die Inhalte sind "
              "verständlich und praxisnah aufbereitet – ein IT-Fachwissen ist nicht nötig."),
@@ -2696,16 +2682,15 @@ SERVICES = [
              "Das Online-Portal läuft in der Pilotphase. Seine Inhalte sollen mindestens alle sechs Monate an aktuelle Bedrohungen angepasst werden, "
              "damit dein Team über neue Betrugsmaschen und Angriffswege informiert bleibt."),
             ("Findet die Schulung online oder vor Ort statt?",
-             "Die Live-Schulung findet online per Microsoft Teams statt – so sind alle Teilnehmer ortsunabhängig dabei, "
-             "auch aus dem Home-Office. Auch das Online-Portal läuft, sobald es startet, im "
-             "Browser: Deine Mitarbeiter bearbeiten es, wann und wo es ihnen passt."),
+             "Online. Das Portal läuft im Browser auf Rechner, Tablet oder Handy, auch im Home-Office: Deine "
+             "Mitarbeiter bearbeiten die Schulung, wann und wo es ihnen passt."),
             ("Wie lange dauert eine Schulung?",
-             "Die Live-Schulung dauert rund 1,5 Stunden. Im Online-Portal arbeiten deine Mitarbeiter später im "
-             "eigenen Tempo, jederzeit unterbrechbar und ohne Zeitdruck."),
+             "Rund 30 Minuten. Deine Mitarbeiter arbeiten im eigenen Tempo, jederzeit unterbrechbar und ohne "
+             "Zeitdruck."),
             ("Hilft die Schulung bei der DSGVO und anderen Compliance-Pflichten?",
              "Die Schulung vermittelt Grundlagen. Die Sensibilisierung der Mitarbeiter gilt als organisatorische "
              "Maßnahme nach Art. 32 DSGVO und wird von Cyber-Versicherungen und bei Audits häufig verlangt. Die Teilnahme "
-             "wird mit Teilnahmebescheinigung dokumentiert, im Online-Portal zusätzlich mit Quiz und Teilnahmeliste. "
+             "wird mit Teilnahmebescheinigung, Abschlusstest und Teilnahmeliste dokumentiert. "
              "Ob damit eine Pflicht eures Betriebs erfüllt ist, beurteilt ihr selbst."),
         ],
     },
