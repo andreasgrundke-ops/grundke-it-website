@@ -1574,11 +1574,11 @@ KI_START_TEXT = (
     '<p>Das Paket KI-Start kostet je nach Größe des Betriebs ab ' + eur(PRICES["ki_start"]) + ' netto. '
     'Microsoft 365 und Copilot bekommst du auf Wunsch über mich, ChatGPT- und Claude-Teamkonten schließt ihr '
     'direkt beim Anbieter ab, ich richte sie ein und verwalte sie. Dazu auf Wunsch jedes Jahr eine Auffrischung '
-    'der Schulung. Mehr auf der Seite <a href="/lizenzen/">Lizenzen</a>.</p>'
+    'der Schulung im Portal SecureLearn. Mehr auf der Seite <a href="/lizenzen/">Lizenzen</a>.</p>'
     if SHOW_FROM_PRICES else
     '<p>Microsoft 365 und Copilot bekommst du auf Wunsch über mich, ChatGPT- und Claude-Teamkonten schließt ihr '
     'direkt beim Anbieter ab, ich richte sie ein und verwalte sie. Dazu auf Wunsch jedes Jahr eine Auffrischung '
-    'der Schulung. Mehr auf der Seite <a href="/lizenzen/">Lizenzen</a>.</p>')
+    'der Schulung im Portal SecureLearn. Mehr auf der Seite <a href="/lizenzen/">Lizenzen</a>.</p>')
 
 
 def offer_from(name, min_price, desc, monthly=False, approx=False):
@@ -1796,7 +1796,7 @@ SERVICES = [
             ("Backup nach 3-2-1", "Drei Kopien, zwei Medien, eine außer Haus – inklusive Test der Rücksicherung.", "ico-cloud"),
             ("Virenschutz", "Zentral verwalteter Schutz (z. B. ESET) auf allen Geräten.", "ico-shield"),
             ("Firewall & VPN", "Abgesicherter Internetzugang und verschlüsselter Zugriff fürs Home-Office.", "ico-key"),
-            ("Awareness-Schulung", "Deine Mitarbeiter lernen, Phishing und Betrug zu erkennen.", "ico-user-check"),
+            ("Awareness-Schulung", "Deine Mitarbeiter lernen im Schulungsportal SecureLearn, Phishing und Betrug zu erkennen.", "ico-user-check"),
         ],
         "faqs": [
             ("Reicht OneDrive oder eine externe Festplatte als Backup?",
@@ -2278,7 +2278,7 @@ SERVICES = [
             ("Wo das Modell läuft", "Eigene Hardware, EU-Rechenzentrum oder Anbieter mit Vertrag. Für jede Aufgabe die passende Stufe.", "ico-cloud"),
             ("Auftragsverarbeitungsvertrag", "Welcher Anbieter einen anbietet, was darin stehen muss und wo die Daten tatsächlich liegen.", "ico-file-text"),
             ("Nutzungsrichtlinie", "Eine verständliche Seite für die Belegschaft: erlaubte Werkzeuge, erlaubte Daten, Ansprechpartner.", "ico-list"),
-            ("Schulung der Mitarbeiter", "Artikel 4 der KI-Verordnung verlangt Maßnahmen, die die KI-Kompetenz im Unternehmen fördern.", "ico-user-check"),
+            ("Schulung der Mitarbeiter", "Artikel 4 der KI-Verordnung verlangt Maßnahmen, die die KI-Kompetenz im Unternehmen fördern. Die Schulung läuft im Portal SecureLearn.", "ico-user-check"),
             ("Lokale KI-Server einrichten", "Ein Sprachmodell auf einem eigenen Server im Betrieb, das ohne Internetverbindung arbeitet. Für sensible Daten der sauberste Weg.", "ico-monitor"),
             ("Bestandsaufnahme", "Welche KI-Werkzeuge im Betrieb bereits benutzt werden, weiß meist niemand. Das lässt sich klären.", "ico-search-check"),
         ],
@@ -2318,7 +2318,7 @@ SERVICES = [
       <p>Artikel 4 der europäischen KI-Verordnung gilt seit dem 2. Februar 2025. Mit dem sogenannten Digital Omnibus (Verordnung (EU) 2026/1744, in Kraft seit dem 27. Juli 2026) wurde er entschärft: Ein Unternehmen, das KI-Systeme einsetzt, muss nicht mehr sicherstellen, dass jeder Beschäftigte einen bestimmten Wissensstand erreicht. Es muss aber Maßnahmen ergreifen, die die KI-Kompetenz der Menschen fördern, die damit arbeiten. Das gilt für den Betrieb, in dem drei Leute ChatGPT benutzen, genauso wie für Entwickler von Hochrisiko-Anwendungen.</p>
       <p>Ein festes Schulungsprogramm schreibt die Verordnung nicht vor. Verlangt wird, dass die Maßnahmen zur Rolle und zur tatsächlichen Nutzung passen und dass das Unternehmen sie belegen kann. In Deutschland ist die Bundesnetzagentur als Aufsichtsbehörde vorgesehen. Ein eigener Bußgeldtatbestand für Artikel 4 besteht derzeit nicht, was die Sache aber nicht erledigt: Entsteht durch falsche KI-Nutzung ein Schaden, steht die Frage im Raum, ob eine angemessene Unterweisung ihn verhindert hätte.</p>
       <div class="ki-note">
-        <p>Praktisch heißt das zweierlei: eine kurze, verständliche Nutzungsrichtlinie und eine Unterweisung, die dokumentiert ist. Beides mache ich zusammen mit dir. Die <a href="/schulung/">IT-Sicherheitsschulung</a> enthält ein eigenes Modul zum sicheren und datenschutzgerechten Umgang mit KI-Werkzeugen und deckt damit den Teil ab, der die Belegschaft betrifft.</p>
+        <p>Praktisch heißt das zweierlei: eine kurze, verständliche Nutzungsrichtlinie und eine Unterweisung, die dokumentiert ist. Die Richtlinie mache ich zusammen mit dir, die Unterweisung läuft im Schulungsportal SecureLearn. Die <a href="/schulung/">IT-Sicherheitsschulung</a> enthält ein eigenes Modul zum sicheren und datenschutzgerechten Umgang mit KI-Werkzeugen und deckt damit den Teil ab, der die Belegschaft betrifft.</p>
       </div>
 
       <h2>Was in eine Nutzungsrichtlinie gehört</h2>
@@ -2579,10 +2579,10 @@ SERVICES = [
         },
         "k": ("In der Schulung lernt euer Team, Phishing-Mails zu erkennen und KI-Werkzeuge zu nutzen, ohne Kundendaten "
               "preiszugeben."),
-        "answer": ("Die IT-Sicherheitsschulung von Grundke IT-Service aus Grasbrunn läuft im Online-Portal: Deine "
-                   "Mitarbeiter arbeiten sie in rund 30 Minuten am Rechner, Tablet oder Handy durch, mit Abschlusstest "
-                   "und Teilnahmebescheinigung als PDF. Das Portal läuft in der Pilotphase und lässt sich vormerken. "
-                   "Preise gibt es ab 2027 auf Anfrage."),
+        "answer": ("Schulungen von Grundke IT-Service aus Grasbrunn gibt es im eigenen Schulungsportal SecureLearn: "
+                   "interaktiv, in rund 30 Minuten am Rechner, Tablet oder Handy, mit Abschlusstest und "
+                   "Teilnahmebescheinigung als PDF. Die Inhalte werden regelmäßig aktualisiert und an neue "
+                   "Angriffsmaschen angepasst. Das Portal läuft in der Pilotphase, Preise gibt es ab 2027 auf Anfrage."),
         # Beleg der Seite aus der FAQ „Hilft die Schulung bei der DSGVO …?“ („Organisatorische“ statt
         # „Anerkannte“, liest sich sonst wie eine Zertifizierung)
         "proof2": ("ico-shield", "Organisatorische Maßnahme nach Art. 32 DSGVO"),
@@ -2600,7 +2600,7 @@ SERVICES = [
         ],
         "extra": """
       <h2>Bald: Schulung KI-Kompetenz</h2>
-      <p>Die zweite Schulung ist in Vorbereitung. Sie richtet sich an alle im Betrieb, die mit ChatGPT, Copilot oder
+      <p>Die zweite Schulung im Portal ist in Vorbereitung. Sie richtet sich an alle im Betrieb, die mit ChatGPT, Copilot oder
         anderen KI-Werkzeugen arbeiten, und behandelt das Thema KI-Kompetenz nach Artikel 4 der KI-Verordnung.
         Ob das für euren Betrieb genügt, beurteilt ihr selbst.</p>
       <ul class="lp-checklist">
@@ -2612,8 +2612,10 @@ SERVICES = [
       <div class="card-cta">
         <a href=\"""" + MAILTO_SCHULUNG["ki"] + """\" class="btn-o">KI-Schulung vormerken</a>
       </div>
-      <h2>Das Online-Portal im Detail</h2>
-      <p>Das Portal läuft derzeit in der Pilotphase mit einem ersten Betrieb. So ist es aufgebaut:</p>
+      <h2>Das Schulungsportal SecureLearn im Detail</h2>
+      <p>Alle Schulungen laufen im eigenen Portal unter schulung.grundke-it.de, zurzeit in der Pilotphase mit
+        einem ersten Betrieb. Die Inhalte sind interaktiv, werden regelmäßig aktualisiert und an neue
+        Angriffsmaschen und Entwicklungen in der IT angepasst. So ist es aufgebaut:</p>
       <h3>Für den Firmeninhaber</h3>
       <ul class="lp-checklist">
         <li>Eigener Admin-Zugang</li>
@@ -2633,7 +2635,7 @@ SERVICES = [
         # Preise vor „Das Online-Portal im Detail“, damit „in Vorbereitung“ vor der Beschreibung des Portals steht;
         # Karten bis 1023 px untereinander (prices_wide); hervorgehoben ist seit 20.12.2026 das Portal (IT-Sicherheit) ohne
         # Abzeichen, Portal und Kombi ohne Hervorhebung und ohne Abzeichen („Beste Wahl“ entfaellt).
-        "prices_before": "Das Online-Portal im Detail",
+        "prices_before": "Das Schulungsportal SecureLearn im Detail",
         "prices_wide": True,
         "prices_intro": ("<strong>Die Pilotphase läuft.</strong> Preise gibt es ab 2027 auf Anfrage. Beide Schulungen "
                          "kannst du schon vormerken, ich melde mich dann."),
