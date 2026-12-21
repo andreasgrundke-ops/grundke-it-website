@@ -110,6 +110,8 @@ Aenderungen:
               Course.provider mit @id des Unternehmens, Offers mit valueAddedTaxIncluded false; sync_home setzt die
               Bewertungszahl im Herkunftshinweis (review_count_phrase); sync_shared versioniert auch fernwartung.js;
               KI_DATE/KI_DATE_DISP entfernt. Asset-Version 2026.10.e (style.css ohne tote Klassen, fernwartung.js).
+  2026-12-21  Eigenes Vorschaubild je Seite (og_image_url, Bilder aus tools/build_og_images.py) fuer og:image,
+              twitter:image und Article-Schema; Handseiten ueber OG_IMAGE_RE in sync_shared.
 """
 
 import os
@@ -158,9 +160,9 @@ NEW_DATE_DISP = "7. Oktober 2026"
 ASSET_VER = "2026.11.b"
 # Sichtbare Website-Version im Fuss (seit 17.10.2026): gleicht dem Suffix von CACHE_NAME in sw.js
 # (check_static prueft das). SITE_DATE_DISP = Stand dieser Version im Fuss, Form TT.MM.JJJJ.
-SITE_VERSION = "2.3.10"
-SITE_DATE = "2026-12-14"
-SITE_DATE_DISP = "14.12.2026"
+SITE_VERSION = "2.3.11"
+SITE_DATE = "2026-12-21"
+SITE_DATE_DISP = "21.12.2026"
 # Stand der Seiten, deren sichtbarer Inhalt zuletzt geaendert wurde (dateModified, Sitemap, Abschluss).
 CONTENT_DATE = "2026-10-18"
 CONTENT_DATE_DISP = "18. Oktober 2026"
@@ -528,6 +530,9 @@ def sync_shared(places, services):
         fm = FONTS_CSS_RE.search(html_new)
         font_prefix = fm.group(2) if fm else ("/" if rel == "404.html" else "../" * rel.count("/"))
         html_new = inline_fonts(html_new)
+        if rel.endswith("/index.html"):
+            og_image = og_image_url(rel[:-len("/index.html")])
+            html_new = OG_IMAGE_RE.sub(lambda m: m.group(1) + og_image + m.group(2), html_new)
         if not home:
             sprite = ICON_SPRITE.replace("\n", nl)
             if SPRITE_RE.search(html_new):
@@ -623,6 +628,18 @@ def up(slug):
     return "../" * (slug.count("/") + 1)
 
 
+def og_image_url(slug):
+    """Vorschaubild der Seite (tools/build_og_images.py). Fehlt es, das gemeinsame Bild der Website."""
+    name = "assets/img/og/" + slug.replace("/", "-") + ".jpg"
+    if os.path.exists(os.path.join(ROOT, *name.split("/"))):
+        return DOMAIN + "/" + name
+    return DOMAIN + "/assets/img/og-image.png"
+
+
+# og:image und twitter:image im Kopf der Handseiten mit eigenem Vorschaubild (sync_shared)
+OG_IMAGE_RE = re.compile(r'(<meta (?:property="og:image"|name="twitter:image") content=")[^"]*(")')
+
+
 def head(title, desc, slug, og_title, og_desc, og_alt, tw_desc=None, tw_alt=None, unlisted=False):
     """<head> bis einschliesslich style.css. tw_desc/tw_alt (seit 10.10.2026, aus meta_extra): eigene
     twitter:description und twitter:image:alt; ohne sie twitter:description = og_desc und kein Alt-Text."""
@@ -644,14 +661,14 @@ def head(title, desc, slug, og_title, og_desc, og_alt, tw_desc=None, tw_alt=None
   <meta property="og:type" content="website"/>
   <meta property="og:locale" content="de_DE"/>
   <meta property="og:site_name" content="Grundke IT-Service"/>
-  <meta property="og:image" content="{domain}/assets/img/og-image.png"/>
+  <meta property="og:image" content="{og_image}"/>
   <meta property="og:image:width" content="1200"/>
   <meta property="og:image:height" content="630"/>
   <meta property="og:image:alt" content="{og_alt}"/>
   <meta name="twitter:card" content="summary_large_image"/>
   <meta name="twitter:title" content="{og_title}"/>
   <meta name="twitter:description" content="{tw_desc}"/>
-  <meta name="twitter:image" content="{domain}/assets/img/og-image.png"/>{tw_alt}
+  <meta name="twitter:image" content="{og_image}"/>{tw_alt}
   <link rel="icon" type="image/x-icon" href="/favicon.ico"/>
   <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png"/>
   <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png"/>
@@ -665,7 +682,7 @@ def head(title, desc, slug, og_title, og_desc, og_alt, tw_desc=None, tw_alt=None
   <link rel="preload" as="font" type="font/woff2" crossorigin href="{up}assets/fonts/SpaceGrotesk-latin.woff2"/>
   {fonts}
   <link rel="stylesheet" href="{css}"/>
-""".format(robots=('<meta name="robots" content="noindex, nofollow"/>' if unlisted else '<meta name="robots" content="index, follow, max-image-preview:large"/>'), title=esc(title), desc=esc_attr(desc), canonical=canonical,
+""".format(og_image=og_image_url(slug), robots=('<meta name="robots" content="noindex, nofollow"/>' if unlisted else '<meta name="robots" content="index, follow, max-image-preview:large"/>'), title=esc(title), desc=esc_attr(desc), canonical=canonical,
            og_title=esc_attr(og_title), og_desc=esc_attr(og_desc), og_alt=esc_attr(og_alt),
            tw_desc=esc_attr(tw_desc or og_desc), tw_alt=tw_alt_html,
            domain=DOMAIN, up=up(slug), css=asset("css/style.css"), fonts=FONTS_STYLE)
@@ -3541,7 +3558,7 @@ def service_head_schema(s):
             "dateModified": s.get("modified", NEW_DATE),
             "author": {"@type": "Person", "@id": PERSON_ID, "name": "Andreas Grundke", "url": DOMAIN + "/"},
             "publisher": {"@type": "Organization", "@id": BUSINESS_ID, "name": "Andreas Grundke IT-Service"},
-            "image": DOMAIN + "/assets/img/og-image.png",
+            "image": og_image_url(slug),
         }
     elif s.get("kind") == "ratgeber-hub":
         main_schema = None
