@@ -111,8 +111,11 @@ geaendert hat, nicht wegen eines neuen Footer-Links.
   Generator liest die Kontaktadresse seit 15.12.2026 aus der Umgebungsvariable `GRUNDKE_SITE_EMAIL` (einmalig per
   `setx` gesetzt, fehlt sie, bricht der Build ab). Steht die Adresse wieder fest in der Datei, sperrt das
   Datenschutz-Plugin den Build fuer Claude.
-- **Versionen jetzt (Release 2.3.6):** `sw.js` `CACHE_NAME` `grundke-it-v2.3.6`, `RUNTIME_CACHE` `grundke-it-runtime-v52`,
-  `ASSET_VER` 2026.11.b, `SITE_VERSION` 2.3.6 (Fuss "Version x.y.z · Stand TT.MM.JJJJ" aus dem Generator).
+- **Release 2.3.11 (21.12.2026, Tag `v2.3.11`):** eigenes Vorschaubild je Seite (`og:image`, `assets/img/og/<slug>.jpg`).
+  Neue Seite oder geaenderte H1: `tools/build_og_images.py` laufen lassen, danach den Generator. Hauptmenue passt wieder
+  ab 1024 px (`--nav-gap` in `style.css`); neuer Menuepunkt heisst dort nachmessen (`check_design.py` AK-R1-03).
+- **Versionen jetzt (Release 2.3.11):** `sw.js` `CACHE_NAME` `grundke-it-v2.3.11`, `RUNTIME_CACHE` `grundke-it-runtime-v57`,
+  `ASSET_VER` 2026.12.a, `SITE_VERSION` 2.3.11 (Fuss "Version x.y.z · Stand TT.MM.JJJJ" aus dem Generator).
   `SITE_VERSION` bei jedem Release mit dem `CACHE_NAME`-Suffix gleichziehen, `check_static.py` prueft das.
   `check_static.py --ci` laeuft im Deploy und stoppt ihn bei Fehlern.
 - **Kontaktleiste (Dock):** kommt aus einer Quelle im Generator (`STICKY`-Marken), nur bis 1279 px sichtbar,

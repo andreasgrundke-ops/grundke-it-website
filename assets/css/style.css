@@ -211,7 +211,7 @@ button { font-family: var(--fb); cursor: pointer; }
   .logo-img { height: clamp(2.6rem, 3vw, 3.1rem); }
 }
 /* margin-left haelt den ersten Menuepunkt vom Logo fern, wenn es eng wird (die Ortspille ist entfallen). */
-.nav-links { display:none; align-items:center; gap:clamp(1rem,2vw,2rem); list-style:none; margin-left:1.5rem; }
+.nav-links { --nav-gap:clamp(1rem,2vw,2rem); display:none; align-items:center; gap:var(--nav-gap); list-style:none; margin-left:1.5rem; }
 .nav-links a { font-size:.875rem; font-weight:500; color:var(--text2); transition:color .2s; white-space:nowrap; }
 .nav-links a:hover { color:var(--cyan); }
 /* Aktiver Bereich: Unterstrich in Cyan statt Farbwechsel, damit er sich vom Hover abhebt */
@@ -220,7 +220,7 @@ button { font-family: var(--fb); cursor: pointer; }
 /* Kontakt in der Kopfzeile (Stand 18.10.2026): WhatsApp als Hauptaktion (gruen), daneben Telefon getoent mit Kontur.
    1024-1279 px zeigt der Telefon-Knopf nur das Symbol (Text bleibt fuer Screenreader), damit die Zeile nicht umbricht.
    Trefferflaeche je 44 px hoch. */
-.nav-links li:has(> .nav-tel) { margin-left:calc(.6rem - clamp(1rem,2vw,2rem)); }   /* die zwei Knoepfe stehen als Paar enger */
+.nav-links li:has(> .nav-tel) { margin-left:calc(.6rem - var(--nav-gap)); }   /* die zwei Knoepfe stehen als Paar enger */
 .nav-links a.nav-wa, .nav-links a.nav-tel {
   display:inline-flex; align-items:center; justify-content:center; gap:.45rem;
   min-height:44px; padding:0 1rem; border-radius:var(--r-m);
@@ -236,6 +236,11 @@ button { font-family: var(--fb); cursor: pointer; }
 @media (max-width:1279px) {
   .nav-links a.nav-tel { width:44px; padding:0; }
   .nav-tel-t { position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; border:0; }
+}
+/* 1024-1119 px: acht Menuepunkte plus zwei Knoepfe waren hier bis zu 63 px zu breit, der Telefon-Knopf stand halb im Aus */
+@media (max-width:1119px) {
+  .nav-links { --nav-gap:.9rem; margin-left:1rem; }
+  .nav-links a.nav-wa { padding:0 .8rem; }
 }
 /* Trefferflaeche 44x44 (Daumenbedienung) — Balken bleiben optisch gleich gross */
 .hamburger { display:flex; flex-direction:column; align-items:center; justify-content:center; gap:5px; background:none; border:none; padding:.4rem; min-width:44px; min-height:44px; cursor:pointer; }

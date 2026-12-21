@@ -159,12 +159,13 @@
  *                        RUNTIME_CACHE v50.
  *   2.3.5 / 2026-12-07 — /ki-arbeitsplatz-onboarding-kit/: Arbeitsbuch 2.0.0 (unverlinkte Seite);
  *                        RUNTIME_CACHE v51.
- *   2.3.11 / 2026-12-21 — eigenes Vorschaubild je Seite; RUNTIME_CACHE v57.
+ *   2.3.11 / 2026-12-21 — eigenes Vorschaubild je Seite; Menü passt ab 1024 px;
+ *                        Asset-Version 2026.12.a, RUNTIME_CACHE v57.
  */
 
 const CACHE_NAME    = 'grundke-it-v2.3.11';
 const RUNTIME_CACHE = 'grundke-it-runtime-v57';
-const ASSET_VER     = '2026.11.b';   // muss ASSET_VER im Generator entsprechen
+const ASSET_VER     = '2026.12.a';   // muss ASSET_VER im Generator entsprechen
 
 /* Pre-Cache: minimaler Kern fuer Offline-First-Boot */
 const PRECACHE_URLS = [
