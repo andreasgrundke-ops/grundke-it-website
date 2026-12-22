@@ -160,9 +160,9 @@ NEW_DATE_DISP = "7. Oktober 2026"
 ASSET_VER = "2026.12.a"
 # Sichtbare Website-Version im Fuss (seit 17.10.2026): gleicht dem Suffix von CACHE_NAME in sw.js
 # (check_static prueft das). SITE_DATE_DISP = Stand dieser Version im Fuss, Form TT.MM.JJJJ.
-SITE_VERSION = "2.3.11"
-SITE_DATE = "2026-12-21"
-SITE_DATE_DISP = "21.12.2026"
+SITE_VERSION = "2.3.12"
+SITE_DATE = "2026-12-22"
+SITE_DATE_DISP = "22.12.2026"
 # Stand der Seiten, deren sichtbarer Inhalt zuletzt geaendert wurde (dateModified, Sitemap, Abschluss).
 CONTENT_DATE = "2026-10-18"
 CONTENT_DATE_DISP = "18. Oktober 2026"
