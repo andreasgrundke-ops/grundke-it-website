@@ -121,8 +121,12 @@ geaendert hat, nicht wegen eines neuen Footer-Links.
 - **Release 2.3.14 (22.12.2026, Tag `v2.3.14`):** neues Icon für Tab und Handy: Sprechblase mit „IT“, weiße Blase auf Cyan
   (Markenprüfung `../_intern/2026-12-22-marke-pruefung.md`, M2). Quelle `assets/img/icon-grundke-it.svg`; Änderung am Icon
   heißt `python tools/build_icons.py`, danach Cache-Namen in `sw.js` erhöhen. Android hat eigene maskable-Dateien.
-- **Versionen jetzt (Release 2.3.14):** `sw.js` `CACHE_NAME` `grundke-it-v2.3.14`, `RUNTIME_CACHE` `grundke-it-runtime-v60`,
-  `ASSET_VER` 2026.12.a, `SITE_VERSION` 2.3.14 (Fuss "Version x.y.z · Stand TT.MM.JJJJ" aus dem Generator).
+- **Release 2.3.15 (22.12.2026, Tag `v2.3.15`):** Wortmarke als Vektor neu aufgebaut (Geraden und Kreisbögen, Ober- und
+  Unterkanten durchgehend, d und k oben gleich hoch, „IT-Service“ mit festen Strichstärken). Quelle `assets/img/logo-grundke-it.svg`;
+  Änderung heißt `python tools/build_logos.py` (SVG weiß/schwarz, alle PNG/WebP/JPG/GIF, Badge, gleiche Namen und Größen),
+  danach `tools/build_og_images.py`, Cache-Namen in `sw.js` erhöhen. Bauskript der Formen: `../_intern/marke/`.
+- **Versionen jetzt (Release 2.3.15):** `sw.js` `CACHE_NAME` `grundke-it-v2.3.15`, `RUNTIME_CACHE` `grundke-it-runtime-v61`,
+  `ASSET_VER` 2026.12.a, `SITE_VERSION` 2.3.15 (Fuss "Version x.y.z · Stand TT.MM.JJJJ" aus dem Generator).
   `SITE_VERSION` bei jedem Release mit dem `CACHE_NAME`-Suffix gleichziehen, `check_static.py` prueft das.
   `check_static.py --ci` laeuft im Deploy und stoppt ihn bei Fehlern.
 - **Kontaktleiste (Dock):** kommt aus einer Quelle im Generator (`STICKY`-Marken), nur bis 1279 px sichtbar,

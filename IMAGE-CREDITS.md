@@ -23,6 +23,12 @@ Repo entfernt; sie stehen nur noch in der Git-Historie.
 Das Bild zeigt nicht Andreas Grundke. Es wird nicht als `Person.image` verwendet, und kein Text auf der
 Seite behauptet etwas anderes.
 
+## Logo (Wortmarke) seit Release 2.3.15
+
+Wortmarke „grundke IT-Service“ mit Eckklammern, 22.12.2026 geometrisch neu aufgebaut nach Maß und Form des
+bisherigen Logos (eigene Marke, keine Fremdschrift). Quelle `assets/img/logo-grundke-it.svg`, alle Fassungen
+erzeugt `tools/build_logos.py`; die bisherigen Pixel-Dateien sind daraus neu gerendert.
+
 ## Icon (Favicon, Apple, Android) seit Release 2.3.14
 
 Sprechblase mit „IT“, weiße Blase auf Cyan `#26bdef`, Schrift `#07285c`. Selbst gezeichnet (SVG),
