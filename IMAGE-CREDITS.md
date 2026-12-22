@@ -1,6 +1,6 @@
 # Bildnachweis / Image Credits
 
-**Stand:** 2026-11-06
+**Stand:** 2026-12-22
 
 ## Startseite
 
@@ -22,6 +22,13 @@ Repo entfernt; sie stehen nur noch in der Git-Historie.
 
 Das Bild zeigt nicht Andreas Grundke. Es wird nicht als `Person.image` verwendet, und kein Text auf der
 Seite behauptet etwas anderes.
+
+## Icon (Favicon, Apple, Android) seit Release 2.3.14
+
+Sprechblase mit „IT“, weiße Blase auf Cyan `#26bdef`, Schrift `#07285c`. Selbst gezeichnet (SVG),
+keine Fremdquelle. Quelle `assets/img/icon-grundke-it.svg`, alle Größen erzeugt
+`tools/build_icons.py` (Favicon 16/32/48, Apple 180, Android 192/512, eigene maskable-Fassung
+mit Schutzrand). Das vorherige Headset-Icon hatte keinen Herkunftsnachweis und ist ersetzt.
 
 ## Offen
 

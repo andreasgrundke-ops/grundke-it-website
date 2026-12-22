@@ -118,8 +118,11 @@ geaendert hat, nicht wegen eines neuen Footer-Links.
   (Caddy-Protokoll ohne IP und Browserkennung, Tagessummen in Mission Control; Betrieb `../_intern/vps/grundke-it-web/statistik/`).
 - **Release 2.3.13 (22.12.2026, Tag `v2.3.13`):** `/datenschutz/` gegen die tatsächlichen Dienste abgeglichen (Fehlerprotokoll,
   Microsoft 365 für Mail, Drittstaaten, Wasabi-Sicherung Frankfurt, localStorage); Befunde `../_intern/2026-12-22-dse-abgleich-dienste.md`.
-- **Versionen jetzt (Release 2.3.13):** `sw.js` `CACHE_NAME` `grundke-it-v2.3.13`, `RUNTIME_CACHE` `grundke-it-runtime-v59`,
-  `ASSET_VER` 2026.12.a, `SITE_VERSION` 2.3.13 (Fuss "Version x.y.z · Stand TT.MM.JJJJ" aus dem Generator).
+- **Release 2.3.14 (22.12.2026, Tag `v2.3.14`):** neues Icon für Tab und Handy: Sprechblase mit „IT“, weiße Blase auf Cyan
+  (Markenprüfung `../_intern/2026-12-22-marke-pruefung.md`, M2). Quelle `assets/img/icon-grundke-it.svg`; Änderung am Icon
+  heißt `python tools/build_icons.py`, danach Cache-Namen in `sw.js` erhöhen. Android hat eigene maskable-Dateien.
+- **Versionen jetzt (Release 2.3.14):** `sw.js` `CACHE_NAME` `grundke-it-v2.3.14`, `RUNTIME_CACHE` `grundke-it-runtime-v60`,
+  `ASSET_VER` 2026.12.a, `SITE_VERSION` 2.3.14 (Fuss "Version x.y.z · Stand TT.MM.JJJJ" aus dem Generator).
   `SITE_VERSION` bei jedem Release mit dem `CACHE_NAME`-Suffix gleichziehen, `check_static.py` prueft das.
   `check_static.py --ci` laeuft im Deploy und stoppt ihn bei Fehlern.
 - **Kontaktleiste (Dock):** kommt aus einer Quelle im Generator (`STICKY`-Marken), nur bis 1279 px sichtbar,
