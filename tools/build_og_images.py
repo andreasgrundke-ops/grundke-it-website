@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
 Titel:        Vorschaubilder je Seite (og:image)
-Version:      1.0.0
+Version:      1.1.0
 Autor:        Andreas Grundke
 Datum:        2026-12-21
 Beschreibung: Erzeugt fuer jede Generator-Seite sowie Kontakt und Empfehlungen ein eigenes Vorschaubild
@@ -13,12 +13,18 @@ Ablauf:       1. Bausteine aus assets/img/og/og-image-generate.py laden
 Aufruf:       python tools/build_og_images.py, danach python tools/build_landingpages.py
               (der Generator verlinkt ein Bild nur, wenn die Datei da ist)
 Historie:     1.0.0 (2026-12-21) erste Fassung
+              1.1.0 (2026-12-22) Schrift wie die Website: Space Grotesk 700 (Ueberschrift), Manrope 700
+                    (Zeilen), aus den lokalen Webschriften geschnitten statt Arial Black/Bold
 """
 import html
 import importlib.util
 import re
 from pathlib import Path
 
+import tempfile
+
+from fontTools.ttLib import TTFont
+from fontTools.varLib import instancer
 from PIL import Image, ImageDraw, ImageFont
 
 import build_landingpages as gen
@@ -37,6 +43,22 @@ AREAS = (("ratgeber", "Ratgeber"), ("ki-", "KI im Betrieb"))
 LINE_HEIGHT = 1.16
 HAND = {"kontakt": ("Kontakt", "WhatsApp, Anruf oder E-Mail: So erreichst du mich"),
         "empfehlungen": ("Empfehlungen", "Technik, die ich empfehle und selbst einrichte")}
+
+
+FONT_CACHE = Path(tempfile.gettempdir()) / "grundke-og-fonts"
+
+
+def webfont(name: str, weight: int) -> str:
+    """Statische TTF aus der lokalen Variable-Webschrift (assets/fonts/<name>-latin.woff2) schneiden,
+    damit die Vorschaubilder dieselbe Schrift tragen wie die Website (Markenpruefung M6)."""
+    out = FONT_CACHE / f"{name}-{weight}.ttf"
+    if not out.exists():
+        FONT_CACHE.mkdir(exist_ok=True)
+        font = TTFont(ROOT / "assets/fonts" / f"{name}-latin.woff2")
+        static = instancer.instantiateVariableFont(font, {"wght": weight})
+        static.flavor = None
+        static.save(out)
+    return str(out)
 
 
 def plain(text):
@@ -58,7 +80,7 @@ def wrap(draw, text, font):
 def fit(draw, text):
     """Groesste Schrift, mit der die Ueberschrift in Breite, Hoehe und Zeilenzahl passt."""
     for size in SIZES:
-        font = ImageFont.truetype(og.F_BLACK, size)
+        font = ImageFont.truetype(webfont("SpaceGrotesk", 700), size)
         lines = wrap(draw, text, font)
         fits = max(draw.textlength(l, font=font) for l in lines) <= TEXT_WIDTH
         if fits and len(lines) <= MAX_LINES and len(lines) * size * LINE_HEIGHT <= TEXT_BOTTOM - TEXT_TOP:
@@ -72,7 +94,7 @@ def render(background, tag, headline, out):
     logo = Image.open(og.LOGO).convert("RGBA")
     logo = logo.resize((LOGO_WIDTH, int(logo.height * LOGO_WIDTH / logo.width)), Image.LANCZOS)
     img.paste(logo, ((og.W - LOGO_WIDTH) // 2, LOGO_TOP), logo)
-    small = ImageFont.truetype(og.F_BOLD, 24)
+    small = ImageFont.truetype(webfont("Manrope", 700), 24)
     draw.text((og.W / 2, TAG_TOP), tag.upper(), font=small, fill=og.CYAN, anchor="ma")
     font, lines, step = fit(draw, headline)
     y = (TEXT_TOP + TEXT_BOTTOM) / 2 - step * (len(lines) - 1) / 2

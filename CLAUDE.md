@@ -135,8 +135,11 @@ geaendert hat, nicht wegen eines neuen Footer-Links.
 - **Release 2.3.17 (22.12.2026, Tag `v2.3.17`):** Mail-Signatur kompakt (ohne Logo, mit QR-Code auf /tree/ und anklickbaren
   Kanälen); Bilder `assets/img/signatur/qr-tree.png` (Markenblau) und `sig-wa/tel/mail/web.png` (32 px, angezeigt 16 px).
   Diese Dateien nie umbenennen: verschickte Mails verweisen darauf. Quelle der Signatur `../email-signatur/`.
-- **Versionen jetzt (Release 2.3.17):** `sw.js` `CACHE_NAME` `grundke-it-v2.3.17`, `RUNTIME_CACHE` `grundke-it-runtime-v63`,
-  `ASSET_VER` 2026.12.a, `SITE_VERSION` 2.3.17 (Fuss "Version x.y.z · Stand TT.MM.JJJJ" aus dem Generator).
+- **Release 2.3.18 (22.12.2026, Tag `v2.3.18`, Markenprüfung M6/M7):** Icon-Striche überall 1,75 (Ausnahme Haken
+  `ico-check` 2,5 und der Beispiel-Chat), Vorschaubilder in Space Grotesk 700 und Manrope 700, geschnitten aus den
+  lokalen Webschriften (`tools/build_og_images.py` 1.1.0, braucht fontTools). Markenregeln: `../_intern/marke/MARKE.md`.
+- **Versionen jetzt (Release 2.3.18):** `sw.js` `CACHE_NAME` `grundke-it-v2.3.18`, `RUNTIME_CACHE` `grundke-it-runtime-v64`,
+  `ASSET_VER` 2026.12.a, `SITE_VERSION` 2.3.18 (Fuss "Version x.y.z · Stand TT.MM.JJJJ" aus dem Generator).
   `SITE_VERSION` bei jedem Release mit dem `CACHE_NAME`-Suffix gleichziehen, `check_static.py` prueft das.
   `check_static.py --ci` laeuft im Deploy und stoppt ihn bei Fehlern.
 - **Kontaktleiste (Dock):** kommt aus einer Quelle im Generator (`STICKY`-Marken), nur bis 1279 px sichtbar,
