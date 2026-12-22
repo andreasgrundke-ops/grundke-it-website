@@ -61,7 +61,7 @@ Automatisierung aus einer Hand. Vor Ort im Münchner Osten (Radius 25 km), remot
   mit blauer Kontur, E-Mail neutral; gilt für Dock (bis 1279 px), Kopfzeile, Seitenkopf, Abschluss, Preise und Fuß.
   Cyan nur mit Bedeutung (Links, Fokus), nicht als Dekor. Logo unter `assets/img/logo-grundke-it*`, Quelle `logo-grundke-it.svg` (Vektor), erzeugt mit `tools/build_logos.py`.
   Fußzeile „CI 2026.01 · Grundke IT-Service · www.grundke-it.de".
-- Icon (Tab, Handy): Sprechblase mit „IT“, weiße Blase auf Cyan (seit 2.3.14, Quelle
+- Icon (Tab, Handy): weißes „IT“ auf Markenblau `#0c4da2`, ohne Sprechblase (seit 2.3.16, Quelle
   `assets/img/icon-grundke-it.svg`, erzeugt mit `tools/build_icons.py`). Logo unter 120 px Breite nicht
   verwenden, dort das Icon.
 - Keine Stockfotos von Menschen, die man für Andreas halten könnte. Figuren und Illustrationen

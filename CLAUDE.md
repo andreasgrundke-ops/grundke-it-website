@@ -118,15 +118,22 @@ geaendert hat, nicht wegen eines neuen Footer-Links.
   (Caddy-Protokoll ohne IP und Browserkennung, Tagessummen in Mission Control; Betrieb `../_intern/vps/grundke-it-web/statistik/`).
 - **Release 2.3.13 (22.12.2026, Tag `v2.3.13`):** `/datenschutz/` gegen die tatsächlichen Dienste abgeglichen (Fehlerprotokoll,
   Microsoft 365 für Mail, Drittstaaten, Wasabi-Sicherung Frankfurt, localStorage); Befunde `../_intern/2026-12-22-dse-abgleich-dienste.md`.
-- **Release 2.3.14 (22.12.2026, Tag `v2.3.14`):** neues Icon für Tab und Handy: Sprechblase mit „IT“, weiße Blase auf Cyan
+- **Release 2.3.14 (22.12.2026, Tag `v2.3.14`):** neues Icon für Tab und Handy: Sprechblase mit „IT“, weiße Blase auf Cyan (seit 2.3.16 ersetzt, siehe unten)
   (Markenprüfung `../_intern/2026-12-22-marke-pruefung.md`, M2). Quelle `assets/img/icon-grundke-it.svg`; Änderung am Icon
   heißt `python tools/build_icons.py`, danach Cache-Namen in `sw.js` erhöhen. Android hat eigene maskable-Dateien.
 - **Release 2.3.15 (22.12.2026, Tag `v2.3.15`):** Wortmarke als Vektor neu aufgebaut (Geraden und Kreisbögen, Ober- und
   Unterkanten durchgehend, d und k oben gleich hoch, „IT-Service“ mit festen Strichstärken). Quelle `assets/img/logo-grundke-it.svg`;
   Änderung heißt `python tools/build_logos.py` (SVG weiß/schwarz, alle PNG/WebP/JPG/GIF, Badge, gleiche Namen und Größen),
   danach `tools/build_og_images.py`, Cache-Namen in `sw.js` erhöhen. Bauskript der Formen: `../_intern/marke/`.
-- **Versionen jetzt (Release 2.3.15):** `sw.js` `CACHE_NAME` `grundke-it-v2.3.15`, `RUNTIME_CACHE` `grundke-it-runtime-v61`,
-  `ASSET_VER` 2026.12.a, `SITE_VERSION` 2.3.15 (Fuss "Version x.y.z · Stand TT.MM.JJJJ" aus dem Generator).
+- **Release 2.3.16 (22.12.2026, Tag `v2.3.16`):** `/tree/` neu: blaues Band mit Logo (ohne Kreis), Cyan-Streifen links und
+  rechts, WhatsApp als großer Hauptknopf, darunter vier Kacheln in Kanalfarben (Anrufen Blau, E-Mail Orange, Kontakt speichern
+  Cyan, Website mit IT-Icon), Kasten „Zufrieden mit meiner Arbeit?“ (Empfehlen grün, Bewerten Google-weiß), Fuß nur Rechtliches.
+  Am Handy hochkant passt die Seite ohne Scrollen (Höhen mit `dvh`, geprüft 360×740 bis 430×932 und 375×667; unter 760 px Höhe
+  Kacheln quer). Keine Zeitzusage, keine Dauer-Animation; eigene Ansichten für Handy quer (zwei Spalten), Tablet und Rechner
+  (Karte mit QR-Code). Drehen lässt sich im Browser nicht sperren, deshalb die Queransicht. Icon jetzt weißes IT auf Markenblau (ohne Sprechblase, im Reiter
+  lesbarer). Signatur-Logo `assets/img/signatur/logo-badge.png` aus der neuen Wortmarke.
+- **Versionen jetzt (Release 2.3.16):** `sw.js` `CACHE_NAME` `grundke-it-v2.3.16`, `RUNTIME_CACHE` `grundke-it-runtime-v62`,
+  `ASSET_VER` 2026.12.a, `SITE_VERSION` 2.3.16 (Fuss "Version x.y.z · Stand TT.MM.JJJJ" aus dem Generator).
   `SITE_VERSION` bei jedem Release mit dem `CACHE_NAME`-Suffix gleichziehen, `check_static.py` prueft das.
   `check_static.py --ci` laeuft im Deploy und stoppt ihn bei Fehlern.
 - **Kontaktleiste (Dock):** kommt aus einer Quelle im Generator (`STICKY`-Marken), nur bis 1279 px sichtbar,

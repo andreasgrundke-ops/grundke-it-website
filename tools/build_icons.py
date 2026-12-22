@@ -1,13 +1,13 @@
 #!/usr/bin/env python3
 # ====================================================================
 # Titel:        tools/build_icons.py
-# Version:      1.0.0
+# Version:      1.1.0
 # Autor:        Andreas Grundke / Grundke IT-Service
 # Datum:        2026-12-22
 # Beschreibung: Erzeugt Favicon, Apple- und Android-Icons der Website aus
-#               EINER Quelle: assets/img/icon-grundke-it.svg (Sprechblase
-#               mit "IT", weisse Blase auf Cyan, Andreas 22.12.2026,
-#               Markenpruefung M2).
+#               EINER Quelle: assets/img/icon-grundke-it.svg (weisses
+#               "IT" auf Markenblau #0c4da2, seit 1.1.0; vorher Sprechblase
+#               auf Cyan; Markenpruefung M2).
 #               Ablauf: 1. SVG lesen
 #                       2. je Ziel eine Fassung bauen: "any" (abgerundete
 #                          Kachel, Ecken transparent), "apple" (volles
@@ -20,6 +20,7 @@
 #               <Python313>\python.exe tools/build_icons.py
 #               Danach: CACHE_NAME/RUNTIME_CACHE in sw.js erhoehen.
 # Aenderungen:  1.0.0  2026-12-22  Grundke  erste Fassung (Release 2.3.14)
+#               1.1.0  2026-12-22  Grundke  Kachel Markenblau, IT ohne Sprechblase (Release 2.3.16)
 # ====================================================================
 """Website-Icons aus assets/img/icon-grundke-it.svg erzeugen."""
 import io
@@ -32,7 +33,7 @@ from playwright.sync_api import sync_playwright
 
 WURZEL = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'))
 QUELLE = os.path.join(WURZEL, 'assets', 'img', 'icon-grundke-it.svg')
-KACHEL_FARBE = '#26bdef'
+KACHEL_FARBE = '#0c4da2'
 MASKABLE_ANTEIL = 0.76   # Motiv innerhalb der sicheren Zone (Kreis 80 %)
 
 # Ziel -> (Pixel, Fassung)

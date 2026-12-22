@@ -29,9 +29,10 @@ Wortmarke „grundke IT-Service“ mit Eckklammern, 22.12.2026 geometrisch neu a
 bisherigen Logos (eigene Marke, keine Fremdschrift). Quelle `assets/img/logo-grundke-it.svg`, alle Fassungen
 erzeugt `tools/build_logos.py`; die bisherigen Pixel-Dateien sind daraus neu gerendert.
 
-## Icon (Favicon, Apple, Android) seit Release 2.3.14
+## Icon (Favicon, Apple, Android) seit Release 2.3.14, Fassung 2.3.16
 
-Sprechblase mit „IT“, weiße Blase auf Cyan `#26bdef`, Schrift `#07285c`. Selbst gezeichnet (SVG),
+Weißes „IT“ auf Markenblau `#0c4da2`, ohne Sprechblase (seit 2.3.16; 2.3.14 hatte eine weiße
+Sprechblase auf Cyan, im Browser-Reiter zu schwach). Selbst gezeichnet (SVG),
 keine Fremdquelle. Quelle `assets/img/icon-grundke-it.svg`, alle Größen erzeugt
 `tools/build_icons.py` (Favicon 16/32/48, Apple 180, Android 192/512, eigene maskable-Fassung
 mit Schutzrand). Das vorherige Headset-Icon hatte keinen Herkunftsnachweis und ist ersetzt.

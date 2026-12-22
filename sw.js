@@ -165,10 +165,11 @@
  *   2.3.13 / 2026-12-22 — Datenschutzerklaerung mit den tatsaechlichen Diensten abgeglichen; RUNTIME_CACHE v59.
  *   2.3.14 / 2026-12-22 — neues Icon (Sprechblase mit IT auf Cyan) fuer Favicon, Apple und Android; RUNTIME_CACHE v60.
  *   2.3.15 / 2026-12-22 — Wortmarke als Vektor neu aufgebaut, alle Logo-Dateien und Vorschaubilder daraus; RUNTIME_CACHE v61.
+ *   2.3.16 / 2026-12-22 — /tree/ neu (ruhig, WhatsApp zuerst, quer/Tablet/Rechner), Icon IT auf Markenblau, Signatur-Logo neu; RUNTIME_CACHE v62.
  */
 
-const CACHE_NAME    = 'grundke-it-v2.3.15';
-const RUNTIME_CACHE = 'grundke-it-runtime-v61';
+const CACHE_NAME    = 'grundke-it-v2.3.16';
+const RUNTIME_CACHE = 'grundke-it-runtime-v62';
 const ASSET_VER     = '2026.12.a';   // muss ASSET_VER im Generator entsprechen
 
 /* Pre-Cache: minimaler Kern fuer Offline-First-Boot */
