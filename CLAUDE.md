@@ -132,8 +132,11 @@ geaendert hat, nicht wegen eines neuen Footer-Links.
   Kacheln quer). Keine Zeitzusage, keine Dauer-Animation; eigene Ansichten für Handy quer (zwei Spalten), Tablet und Rechner
   (Karte mit QR-Code). Drehen lässt sich im Browser nicht sperren, deshalb die Queransicht. Icon jetzt weißes IT auf Markenblau (ohne Sprechblase, im Reiter
   lesbarer). Signatur-Logo `assets/img/signatur/logo-badge.png` aus der neuen Wortmarke.
-- **Versionen jetzt (Release 2.3.16):** `sw.js` `CACHE_NAME` `grundke-it-v2.3.16`, `RUNTIME_CACHE` `grundke-it-runtime-v62`,
-  `ASSET_VER` 2026.12.a, `SITE_VERSION` 2.3.16 (Fuss "Version x.y.z · Stand TT.MM.JJJJ" aus dem Generator).
+- **Release 2.3.17 (22.12.2026, Tag `v2.3.17`):** Mail-Signatur kompakt (ohne Logo, mit QR-Code auf /tree/ und anklickbaren
+  Kanälen); Bilder `assets/img/signatur/qr-tree.png` (Markenblau) und `sig-wa/tel/mail/web.png` (32 px, angezeigt 16 px).
+  Diese Dateien nie umbenennen: verschickte Mails verweisen darauf. Quelle der Signatur `../email-signatur/`.
+- **Versionen jetzt (Release 2.3.17):** `sw.js` `CACHE_NAME` `grundke-it-v2.3.17`, `RUNTIME_CACHE` `grundke-it-runtime-v63`,
+  `ASSET_VER` 2026.12.a, `SITE_VERSION` 2.3.17 (Fuss "Version x.y.z · Stand TT.MM.JJJJ" aus dem Generator).
   `SITE_VERSION` bei jedem Release mit dem `CACHE_NAME`-Suffix gleichziehen, `check_static.py` prueft das.
   `check_static.py --ci` laeuft im Deploy und stoppt ihn bei Fehlern.
 - **Kontaktleiste (Dock):** kommt aus einer Quelle im Generator (`STICKY`-Marken), nur bis 1279 px sichtbar,
