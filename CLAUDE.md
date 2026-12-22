@@ -116,8 +116,10 @@ geaendert hat, nicht wegen eines neuen Footer-Links.
   ab 1024 px (`--nav-gap` in `style.css`); neuer Menuepunkt heisst dort nachmessen (`check_design.py` AK-R1-03).
 - **Release 2.3.12 (22.12.2026, Tag `v2.3.12`):** `/datenschutz/` §1 und §5 mit der Zählung der Seitenaufrufe ohne IP
   (Caddy-Protokoll ohne IP und Browserkennung, Tagessummen in Mission Control; Betrieb `../_intern/vps/grundke-it-web/statistik/`).
-- **Versionen jetzt (Release 2.3.12):** `sw.js` `CACHE_NAME` `grundke-it-v2.3.12`, `RUNTIME_CACHE` `grundke-it-runtime-v58`,
-  `ASSET_VER` 2026.12.a, `SITE_VERSION` 2.3.12 (Fuss "Version x.y.z · Stand TT.MM.JJJJ" aus dem Generator).
+- **Release 2.3.13 (22.12.2026, Tag `v2.3.13`):** `/datenschutz/` gegen die tatsächlichen Dienste abgeglichen (Fehlerprotokoll,
+  Microsoft 365 für Mail, Drittstaaten, Wasabi-Sicherung Frankfurt, localStorage); Befunde `../_intern/2026-12-22-dse-abgleich-dienste.md`.
+- **Versionen jetzt (Release 2.3.13):** `sw.js` `CACHE_NAME` `grundke-it-v2.3.13`, `RUNTIME_CACHE` `grundke-it-runtime-v59`,
+  `ASSET_VER` 2026.12.a, `SITE_VERSION` 2.3.13 (Fuss "Version x.y.z · Stand TT.MM.JJJJ" aus dem Generator).
   `SITE_VERSION` bei jedem Release mit dem `CACHE_NAME`-Suffix gleichziehen, `check_static.py` prueft das.
   `check_static.py --ci` laeuft im Deploy und stoppt ihn bei Fehlern.
 - **Kontaktleiste (Dock):** kommt aus einer Quelle im Generator (`STICKY`-Marken), nur bis 1279 px sichtbar,

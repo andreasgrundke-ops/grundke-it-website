@@ -162,10 +162,11 @@
  *   2.3.11 / 2026-12-21 — eigenes Vorschaubild je Seite; Menü passt ab 1024 px;
  *                        Asset-Version 2026.12.a, RUNTIME_CACHE v57.
  *   2.3.12 / 2026-12-22 — Datenschutzerklaerung: Zaehlung der Seitenaufrufe ohne IP; RUNTIME_CACHE v58.
+ *   2.3.13 / 2026-12-22 — Datenschutzerklaerung mit den tatsaechlichen Diensten abgeglichen; RUNTIME_CACHE v59.
  */
 
-const CACHE_NAME    = 'grundke-it-v2.3.12';
-const RUNTIME_CACHE = 'grundke-it-runtime-v58';
+const CACHE_NAME    = 'grundke-it-v2.3.13';
+const RUNTIME_CACHE = 'grundke-it-runtime-v59';
 const ASSET_VER     = '2026.12.a';   // muss ASSET_VER im Generator entsprechen
 
 /* Pre-Cache: minimaler Kern fuer Offline-First-Boot */
