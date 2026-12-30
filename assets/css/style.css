@@ -1022,3 +1022,41 @@ body.is-home main :is(.testi-source, .pkg-monthly, .k3-school, .geo-remote p, .m
 .btn-p:active, .btn-g:active, .btn-wa:active, .btn-email:active, .btn-tel:active, .price-btn:active,
 .hc-wa:active, .hc-call:active, .hc-call:not(.btn-p):active, .nav-links a.nav-wa:active, .nav-links a.nav-tel:active,
 .mobile-menu .m-wa:active, .mobile-menu .m-cta:active, .sc-btn:active { transform:scale(.97); }
+
+/* ── Bewegung: Seitenwechsel, Kopfzeile, ein Abschnittswechsel ──
+   Nur CSS, kein Skript. Kann ein Browser das nicht, bleibt die Seite wie bisher (Chrome 126, Safari 18.2/26, Firefox
+   159/162). Alles steht hinter prefers-reduced-motion: no-preference. */
+@media (prefers-reduced-motion: no-preference) {
+  /* Seitenwechsel: Kopfzeile und Kontaktleiste bleiben stehen, nur der Inhalt blendet kurz ueber. */
+  @view-transition { navigation: auto; }
+  .site-header nav { view-transition-name: kopfzeile; }
+  .sticky-contact { view-transition-name: kontaktleiste; }
+  ::view-transition-old(root) { animation-duration: 120ms; }
+  ::view-transition-new(root) { animation-duration: 200ms; }
+  ::view-transition-group(kopfzeile), ::view-transition-group(kontaktleiste) { z-index: 1; animation-duration: 200ms; }
+
+  @supports (animation-timeline: scroll()) {
+    /* Kopfzeile am Rechner: wird auf den ersten 160 px Scrollweg 14 px niedriger. Bewegt wird nur transform (die Leiste
+       rutscht nach oben, der Inhalt die Haelfte zurueck), deshalb kein Neuberechnen des Layouts. Knoepfe bleiben 44 px. */
+    @media (min-width: 1024px) {
+      .site-header nav, .nav-inner, .logo-img {
+        animation: kopf-leiste linear both;
+        animation-timeline: scroll(root block);
+        animation-range: 0 160px;
+      }
+      .nav-inner { animation-name: kopf-inhalt; }
+      .logo-img { animation-name: kopf-logo; transform-origin: left center; }
+    }
+    /* Der einzige gestaltete Abschnittswechsel: dunkel zu hell beim Schnellcheck. Der helle Abschnitt kommt als Blatt mit
+       runden Ecken herein und legt sich gerade. border-radius statt clip-path, sonst wuerden die Fenster darin beschnitten. */
+    main .sec--light {
+      animation: blatt-legt-sich linear backwards;
+      animation-timeline: view(block);
+      animation-range: entry 0% entry-crossing 55%;
+    }
+  }
+}
+@keyframes kopf-leiste { to { transform: translateY(-14px); } }
+@keyframes kopf-inhalt { to { transform: translateY(7px); } }
+@keyframes kopf-logo { to { transform: scale(.88); } }
+@keyframes blatt-legt-sich { from { border-radius: 48px 48px 0 0; } to { border-radius: 0; } }
