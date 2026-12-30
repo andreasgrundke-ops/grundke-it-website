@@ -138,8 +138,12 @@ geaendert hat, nicht wegen eines neuen Footer-Links.
 - **Release 2.3.18 (22.12.2026, Tag `v2.3.18`, Markenprüfung M6/M7):** Icon-Striche überall 1,75 (Ausnahme Haken
   `ico-check` 2,5 und der Beispiel-Chat), Vorschaubilder in Space Grotesk 700 und Manrope 700, geschnitten aus den
   lokalen Webschriften (`tools/build_og_images.py` 1.1.0, braucht fontTools). Markenregeln: `../_intern/marke/MARKE.md`.
-- **Versionen jetzt (Release 2.3.18):** `sw.js` `CACHE_NAME` `grundke-it-v2.3.18`, `RUNTIME_CACHE` `grundke-it-runtime-v64`,
-  `ASSET_VER` 2026.12.a, `SITE_VERSION` 2.3.18 (Fuss "Version x.y.z · Stand TT.MM.JJJJ" aus dem Generator).
+- **Release 2.3.19 (30.12.2026, Tag `v2.3.19` beim Ausrollen), Bewegung nur mit CSS** (Ende von `style.css`, alles hinter
+  `prefers-reduced-motion: no-preference`): Seitenübergang per View Transitions (Kopfzeile und Kontaktleiste bleiben
+  stehen), ab 1024 px schrumpft die Kopfzeile beim Scrollen (nur `transform`), der helle Abschnitt `.sec--light` legt sich
+  als Blatt ein. Browser ohne Unterstützung zeigen die Seite wie bisher.
+- **Versionen jetzt (Release 2.3.19):** `sw.js` `CACHE_NAME` `grundke-it-v2.3.19`, `RUNTIME_CACHE` `grundke-it-runtime-v65`,
+  `ASSET_VER` 2026.12.b, `SITE_VERSION` 2.3.19 (Fuss "Version x.y.z · Stand TT.MM.JJJJ" aus dem Generator).
   `SITE_VERSION` bei jedem Release mit dem `CACHE_NAME`-Suffix gleichziehen, `check_static.py` prueft das.
   `check_static.py --ci` laeuft im Deploy und stoppt ihn bei Fehlern.
 - **Kontaktleiste (Dock):** kommt aus einer Quelle im Generator (`STICKY`-Marken), nur bis 1279 px sichtbar,

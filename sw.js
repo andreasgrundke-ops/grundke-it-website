@@ -168,11 +168,12 @@
  *   2.3.16 / 2026-12-22 — /tree/ neu (ruhig, WhatsApp zuerst, quer/Tablet/Rechner), Icon IT auf Markenblau, Signatur-Logo neu; RUNTIME_CACHE v62.
  *   2.3.17 / 2026-12-22 — Mail-Signatur: QR-Code in Markenblau und Kanal-Symbole unter assets/img/signatur/; RUNTIME_CACHE v63.
  *   2.3.18 / 2026-12-22 — Marke: Icon-Striche einheitlich 1,75, Vorschaubilder in Space Grotesk/Manrope; RUNTIME_CACHE v64.
+ *   2.3.19 / 2026-12-30 — Seitenuebergang, schrumpfende Kopfzeile und Abschnittswechsel nur mit CSS; Asset-Version 2026.12.b, RUNTIME_CACHE v65.
  */
 
-const CACHE_NAME    = 'grundke-it-v2.3.18';
-const RUNTIME_CACHE = 'grundke-it-runtime-v64';
-const ASSET_VER     = '2026.12.a';   // muss ASSET_VER im Generator entsprechen
+const CACHE_NAME    = 'grundke-it-v2.3.19';
+const RUNTIME_CACHE = 'grundke-it-runtime-v65';
+const ASSET_VER     = '2026.12.b';   // muss ASSET_VER im Generator entsprechen
 
 /* Pre-Cache: minimaler Kern fuer Offline-First-Boot */
 const PRECACHE_URLS = [
